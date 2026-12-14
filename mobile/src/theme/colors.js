@@ -1,0 +1,7 @@
+export const colors = {
+  background: ['#D6C4FF', '#FFE2D3', '#BBDDFB'],
+  text: '#291B42',
+  plum: '#432478',
+  white: '#FFFFFF',
+  glass: 'rgba(255, 255, 255, 0.54)',
+};
