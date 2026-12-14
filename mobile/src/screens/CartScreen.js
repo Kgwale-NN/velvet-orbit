@@ -8,9 +8,11 @@ import GlassCard from '../components/GlassCard';
 import { colors } from '../theme/colors';
 import { getCartTotal, removeMeal, updateMeal } from '../utils/cart';
 import ItemScreen from './ItemScreen';
+import AuthScreen from './AuthScreen';
 
-export default function CartScreen({ cart, setCart, onClose }) {
+export default function CartScreen({ cart, setCart, onClose, session, onSignIn }) {
   const [editing, setEditing] = useState(null);
+  const [showAuth, setShowAuth] = useState(false);
   const total = getCartTotal(cart);
 
   function saveChanges(changes) {
@@ -26,7 +28,11 @@ export default function CartScreen({ cart, setCart, onClose }) {
   }
 
   function requestCheckout() {
-    Alert.alert('Sign in required', 'You need an account to check out. Your meals are still in your cart.');
+    if (!session) {
+      setShowAuth(true);
+      return;
+    }
+    Alert.alert('Signed in', 'Checkout is coming in Section 8. Your meals are saved in this cart.');
   }
 
   return (
@@ -72,7 +78,7 @@ export default function CartScreen({ cart, setCart, onClose }) {
                 <Text style={styles.total}>Total</Text>
                 <Text accessibilityLiveRegion="polite" style={styles.total}>R{total}</Text>
               </View>
-              <AppButton title="Checkout" onPress={requestCheckout} />
+              <AppButton title={session ? 'Checkout' : 'Sign in to check out'} onPress={requestCheckout} />
             </View>
           )}
           {editing && (
@@ -82,6 +88,12 @@ export default function CartScreen({ cart, setCart, onClose }) {
               onSave={saveChanges}
               onClose={() => setEditing(null)}
             />
+          )}
+          {showAuth && (
+            <AuthScreen onClose={() => setShowAuth(false)} onSuccess={result => {
+              onSignIn(result);
+              setShowAuth(false);
+            }} />
           )}
         </SafeAreaView>
       </LinearGradient>

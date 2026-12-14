@@ -6,11 +6,17 @@ A React Native restaurant ordering app and a separate dashboard for restaurant s
 
 ## Progress
 
-Section 5 adds a shopping cart. Guests can edit meals, change quantities, remove a meal or clear the cart. Checkout shows a sign-in reminder. Accounts and checkout are planned for later sections. The cart stays in memory until the app reloads.
+Section 6 adds email and password accounts. Guests can browse and fill a cart before signing in. The cart stays in memory until the app reloads. Profile editing and checkout are planned for Sections 7 and 8.
 
 ## Run the mobile app
 
-Install Node.js with npm. Open a terminal in the project folder and run these commands.
+Install Node.js 24 with npm. In a terminal at the project root, start the local account server and leave it running.
+
+```sh
+node server/start.mjs
+```
+
+In a second terminal at the project root, start Expo.
 
 ```sh
 cd mobile
@@ -18,7 +24,27 @@ npm ci
 npm start
 ```
 
-Open the QR code on a phone with a compatible version of Expo Go on the same Wi-Fi network.
+Use an Android emulator or iOS simulator on the same computer. For a physical phone, follow the steps below first.
+
+### Testing on a phone
+
+Use only made-up information and a unique demo password. This local development server uses HTTP without encryption. Keep it on a trusted private network and never expose it to the internet.
+
+1. Connect the phone and computer to the same private Wi-Fi. Run `ipconfig` in PowerShell and find the Wi-Fi IPv4 address.
+2. Stop the server with Ctrl+C. Replace the example address in `$env:HOST = "192.168.1.20"` with your computer's address and run that command in PowerShell. Run `node server/start.mjs` again in that terminal.
+3. Create `mobile/.env.local` with the line `EXPO_PUBLIC_API_URL=http://192.168.1.20:4000` using the same address. Restart Expo and scan the QR code with a compatible Expo Go app.
+4. Stop the development server after testing. Remove the local URL override when switching back to the emulator.
+
+## Try registration and login
+
+Add a burger, tap **View cart**, then **Sign in to check out** and **New here? Create account**. Fill in the form with made-up details and select a test card. The same burger should be there when you return. Go back to the menu, sign out and sign in again with the same email and password.
+
+- [AuthScreen.js](mobile/src/screens/AuthScreen.js) uses one form for registration and sign-in. [auth.js](mobile/src/services/auth.js) sends the form to the local server.
+- [accounts.mjs](server/accounts.mjs) assigns a unique user ID and stores a salted password hash. The test card is saved as a label ID. Never enter real payment information.
+- [api.mjs](server/api.mjs) issues a temporary session token. Signing out invalidates it on the server. Restarting the server or waiting an hour ends the session. Reloading the app forgets the token.
+- Accounts stay in `server/velvet.sqlite`, which Git ignores. A different computer will have its own database.
+
+Run `node server/tests/accounts.test.mjs` from the project root to test registration, login, session access and account persistence using temporary data.
 
 ## Try the first screen
 
@@ -79,6 +105,7 @@ We will add these folders as we build.
 | mobile/src/data/ | Sample menu items |
 | mobile/src/theme/ | Colours, spacing and text styles |
 | mobile/src/services/ | Code that talks to the database |
+| server/ | Local account server and SQLite database |
 | mobile/src/utils/ | Small calculations such as order totals |
 | mobile/assets/ | Local pictures and icons |
 | admin/ | Separate staff dashboard |

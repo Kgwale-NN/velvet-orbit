@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { FlatList, Pressable, StatusBar, StyleSheet, Text, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { Alert, FlatList, Pressable, StatusBar, StyleSheet, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import CategoryFilter from '../components/CategoryFilter';
@@ -7,6 +7,8 @@ import FoodCard from '../components/FoodCard';
 import { menu } from '../data/menu';
 import { colors } from '../theme/colors';
 import { addMeal } from '../utils/cart';
+import { signOut } from '../services/auth';
+import AuthScreen from './AuthScreen';
 import CartScreen from './CartScreen';
 import ItemScreen from './ItemScreen';
 import WelcomeScreen from './WelcomeScreen';
@@ -20,6 +22,25 @@ export default function HomeScreen() {
   const [showGuide, setShowGuide] = useState(false);
   const [cart, setCart] = useState([]);
   const [showCart, setShowCart] = useState(false);
+  const [session, setSession] = useState(null);
+  const [showAuth, setShowAuth] = useState(false);
+
+  useEffect(() => {
+    if (!session) return;
+    const timer = setTimeout(() => setSession(null), 60 * 60 * 1000);
+    return () => clearTimeout(timer);
+  }, [session]);
+
+  function handleAccount() {
+    if (!session) {
+      setShowAuth(true);
+      return;
+    }
+    setSession(null);
+    signOut(session.token).then(result => {
+      if (result.error) Alert.alert('Signed out on this device', result.error);
+    });
+  }
 
   function addToCart(meal) {
     setCart(current => addMeal(current, meal));
@@ -48,7 +69,13 @@ export default function HomeScreen() {
                   <Text style={styles.guide}>How to order</Text>
                 </Pressable>
               </View>
-              <Text style={styles.heading}>Our menu</Text>
+              <View style={styles.row}>
+                <Text style={styles.heading}>Our menu</Text>
+                <Pressable accessibilityRole="button" onPress={handleAccount}>
+                  <Text style={styles.guide}>{session ? 'Sign out' : 'Sign in'}</Text>
+                </Pressable>
+              </View>
+              {session && <Text style={styles.welcome}>Hello, {session.user.name}</Text>}
               <CategoryFilter categories={categories} selected={category} onSelect={setCategory} />
             </View>
           }
@@ -66,7 +93,14 @@ export default function HomeScreen() {
           </Text>
         </Pressable>
         {showCart && (
-          <CartScreen cart={cart} setCart={setCart} onClose={() => setShowCart(false)} />
+          <CartScreen cart={cart} setCart={setCart} onClose={() => setShowCart(false)}
+            session={session} onSignIn={setSession} />
+        )}
+        {showAuth && (
+          <AuthScreen onClose={() => setShowAuth(false)} onSuccess={result => {
+            setSession(result);
+            setShowAuth(false);
+          }} />
         )}
       </SafeAreaView>
     </LinearGradient>
@@ -75,6 +109,7 @@ export default function HomeScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
+  welcome: { fontSize: 17, color: colors.text },
   cart: {
     backgroundColor: colors.glass,
     color: colors.plum,

@@ -1,0 +1,30 @@
+import { StyleSheet, Text, TextInput, View } from 'react-native';
+import { colors } from '../theme/colors';
+
+export default function FormField({ label, ...inputProps }) {
+  return (
+    <View style={styles.field}>
+      <Text style={styles.label}>{label}</Text>
+      <TextInput
+        accessibilityLabel={label}
+        style={styles.input}
+        autoCorrect={false}
+        {...inputProps}
+      />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  field: { gap: 6 },
+  label: { fontSize: 15, fontWeight: '600', color: colors.text },
+  input: {
+    backgroundColor: colors.glass,
+    borderColor: colors.white,
+    borderWidth: 1,
+    borderRadius: 16,
+    padding: 14,
+    fontSize: 16,
+    color: colors.text,
+  },
+});
