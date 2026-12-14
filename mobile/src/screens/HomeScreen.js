@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Alert, FlatList, Pressable, StatusBar, StyleSheet, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -22,6 +22,7 @@ export default function HomeScreen() {
   const [selectedItem, setSelectedItem] = useState(null);
   const [showGuide, setShowGuide] = useState(false);
   const [cart, setCart] = useState([]);
+  const pendingOrder = useRef(null);
   const [showCart, setShowCart] = useState(false);
   const [session, setSession] = useState(null);
   const [showAuth, setShowAuth] = useState(false);
@@ -131,7 +132,8 @@ export default function HomeScreen() {
         </Pressable>
         {showCart && (
           <CartScreen cart={cart} setCart={setCart} onClose={() => setShowCart(false)}
-            session={session} onSignIn={setSession} onExpired={sessionExpired} />
+            session={session} onSignIn={setSession} onExpired={sessionExpired}
+            pendingOrder={pendingOrder} />
         )}
         {showAuth && (
           <AuthScreen onClose={() => setShowAuth(false)} onSuccess={result => {

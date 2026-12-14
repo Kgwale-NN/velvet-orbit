@@ -6,11 +6,11 @@ A React Native restaurant ordering app and a separate dashboard for restaurant s
 
 ## Progress
 
-Section 8 adds checkout for signed-in customers. Guests can browse and fill a cart before signing in. The cart stays in memory until the app reloads. The place order button previews the order. Section 9 will save orders to the database.
+Section 9 saves signed-in customers' demo orders to SQLite. The app shows a receipt and clears the cart after the server confirms the order. Payments are simulated. No real money moves or food is dispatched.
 
 ## Run the mobile app
 
-Install Node.js 24 with npm. In a terminal at the project root, start the local account server and leave it running.
+Install Node.js 24 with npm. In a terminal at the project root, start the local account and order server and leave it running. Restart it after updating to Section 9 to create the orders table.
 
 ```sh
 node server/start.mjs
@@ -104,9 +104,19 @@ Run `node mobile/tests/cart.test.mjs` from the project folder with Node.js 24 to
 
 1. Add two R95 burgers with R12 extra cheddar each and one R35 iced latte. Open the cart. The total should be R249.
 2. If you are a guest, tap **Sign in to check out** and sign in or register. Tap **Checkout** in the cart.
-3. Check the saved address and test card. Erase the address and tap **Place order · Preview** to see the address reminder. Tap **Use saved address** to restore it.
-4. Try another drop-off address and select the other test card. Check the meal choices and R249 total. Preview the order to confirm the new delivery details. No order is submitted or money taken.
-5. Return to the cart. The meals are still there. Reopen checkout to see your original profile defaults.
+3. Check the saved address and test card. Erase the address and tap **Place order** to see the address reminder. Tap **Use saved address** to restore it.
+4. Try another drop-off address and select the other test card. Check the meal choices and R249 total. Tap **Place order** once.
+5. The confirmation screen shows an order number, delivery address and total. Tap **Back to menu** and check the cart is empty. Your saved profile defaults stay the same.
+
+## How an order gets saved
+
+1. [The mobile order service](mobile/src/services/orders.js) sends the meal IDs, quantities, choices, address, test card ID and displayed total.
+2. [The server](server/orders.mjs) gets the customer ID from the session. It checks the choices against [the menu](mobile/src/data/menuItems.js) and recalculates the price.
+3. SQLite saves the order with its customer details, time, status and simulated payment reference. The app displays the receipt number returned by the server.
+
+If the connection drops, retry with the same details before reloading the app. The app remembers the pending request in memory so the server can return the original receipt. Restarting the app clears the cart and pending request. Saved orders stay in the local database.
+
+Run `node --test server/tests/accounts.test.mjs mobile/tests/cart.test.mjs` from the project root to check accounts, cart calculations and order submission using test data.
 
 [CheckoutScreen.js](mobile/src/screens/CheckoutScreen.js) keeps the address and card in its own local state. It uses the same [MealChoices](mobile/src/components/MealChoices.js) and [total calculation](mobile/src/utils/cart.js) as the cart.
 

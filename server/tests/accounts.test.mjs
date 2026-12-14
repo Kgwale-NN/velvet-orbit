@@ -111,7 +111,77 @@ test('invalid profile changes leave saved details untouched', async t => {
   assert.deepEqual((await api.request('me', undefined, first.token)).user, first.user);
 });
 
-test('the same account can sign in after restarting the server', async t => {
+const order = {
+  requestId: 'checkout-123',
+  address: '3 Test Street',
+  cardId: 'test-mastercard',
+  meals: [
+    { itemId: 'burger', quantity: 2, side: 'Chips', drink: 'Lemonade',
+      extras: ['Extra cheddar'], removed: ['Lettuce'] },
+    { itemId: 'coffee', quantity: 1, extras: [], removed: ['Ice'] },
+  ],
+  total: 293,
+};
+
+test('orders use the session owner and save the selected meals and simulated payment', async t => {
+  const api = await start(':memory:');
+  t.after(() => api.close());
+  const account = await api.request('register', customer);
+  const result = await api.request('orders', { ...order, uid: 'someone-else' }, account.token);
+  assert.equal(result.status, 200);
+  assert.equal(result.order.number, 'VO-00001');
+  const saved = api.db.prepare('SELECT * FROM orders').get();
+  assert.equal(saved.uid, account.user.uid);
+  assert.equal(JSON.parse(saved.customer).phone, customer.phone);
+  assert.equal(saved.address, order.address);
+  assert.equal(saved.cardId, order.cardId);
+  assert.equal(saved.total, 293);
+  assert.equal(saved.status, 'Received');
+  assert.equal(saved.paymentStatus, 'Simulated');
+  assert.match(saved.paymentReference, /^TEST-/);
+  const [burger, coffee] = JSON.parse(saved.meals);
+  assert.equal(burger.unitPrice, 129);
+  assert.equal(burger.quantity, 2);
+  assert.equal(burger.side.name, 'Chips');
+  assert.equal(burger.drink.name, 'Lemonade');
+  assert.equal(burger.extras[0].name, 'Extra cheddar');
+  assert.equal(burger.removed[0].name, 'Lettuce');
+  assert.equal(coffee.removed[0].name, 'Ice');
+  assert.deepEqual((await api.request('me', undefined, account.token)).user, account.user);
+});
+
+test('guests, invalid meal choices and incorrect totals cannot create orders', async t => {
+  const api = await start(':memory:');
+  t.after(() => api.close());
+  assert.equal((await api.request('orders', order)).status, 401);
+  const { token } = await api.request('register', customer);
+  for (const invalid of [{ total: 1 }, { address: ' ' }, { cardId: 'other' }, { meals: [] }]) {
+    assert.equal((await api.request('orders', { ...order, ...invalid }, token)).status, 400);
+  }
+  for (const invalid of [{ quantity: 0 }, { quantity: 1.5 }, { itemId: 'other' },
+    { side: 'unknown' }, { drink: 'other' }, { removed: ['Unknown'] },
+    { extras: ['Extra cheddar', 'Extra cheddar'] }]) {
+    const meals = [{ ...order.meals[0], ...invalid }, order.meals[1]];
+    assert.equal((await api.request('orders', { ...order, meals }, token)).status, 400);
+  }
+  assert.equal(api.db.prepare('SELECT count(*) AS n FROM orders').get().n, 0);
+});
+
+test('retries return the original receipt and separate orders get new numbers', async t => {
+  const api = await start(':memory:');
+  t.after(() => api.close());
+  const { token } = await api.request('register', customer);
+  const first = await api.request('orders', order, token);
+  const retry = await api.request('orders', order, token);
+  assert.deepEqual(retry.order, first.order);
+  const changed = await api.request('orders', { ...order, address: 'Other street' }, token);
+  assert.equal(changed.status, 400);
+  const second = await api.request('orders', { ...order, requestId: 'checkout-456' }, token);
+  assert.notEqual(second.order.number, first.order.number);
+  assert.equal(api.db.prepare('SELECT count(*) AS n FROM orders').get().n, 2);
+});
+
+test('accounts and orders survive a server restart', async t => {
   const folder = mkdtempSync(join(tmpdir(), 'velvet-test-'));
   const file = join(folder, 'test.sqlite');
   let api = await start(file);
@@ -121,10 +191,14 @@ test('the same account can sign in after restarting the server', async t => {
     rmdirSync(folder);
   });
   const first = await api.request('register', customer);
+  const placed = await api.request('orders', order, first.token);
   api.close();
   api = await start(file);
   assert.equal((await api.request('me', undefined, first.token)).status, 401);
   const login = await api.request('login', { email: customer.email, password: customer.password });
   assert.equal(login.status, 200);
   assert.deepEqual(login.user, first.user);
+  const retry = await api.request('orders', order, login.token);
+  assert.deepEqual(retry.order, placed.order);
+  assert.equal(api.db.prepare('SELECT count(*) AS n FROM orders').get().n, 1);
 });

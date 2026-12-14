@@ -1,6 +1,7 @@
 import { createServer } from 'node:http';
 import { randomBytes } from 'node:crypto';
 import { register, login, publicProfile, updateProfile } from './accounts.mjs';
+import { placeOrder } from './orders.mjs';
 
 function readForm(body) {
   const input = JSON.parse(body);
@@ -25,7 +26,7 @@ export function createApi(db) {
     try {
       const route = request.method + ' ' + request.url;
       let form;
-      if (['POST /register', 'POST /login', 'POST /me'].includes(route)) {
+      if (['POST /register', 'POST /login', 'POST /me', 'POST /orders'].includes(route)) {
         if (!request.headers['content-type']?.startsWith('application/json')) {
           return send(415, { error: 'Send JSON.' });
         }
@@ -33,9 +34,10 @@ export function createApi(db) {
         request.setEncoding('utf8');
         for await (const chunk of request) {
           body += chunk;
-          if (body.length > 8192) return send(413, { error: 'Please shorten your details.' });
+          const limit = route === 'POST /orders' ? 65536 : 8192;
+          if (body.length > limit) return send(413, { error: 'Please shorten your details.' });
         }
-        form = readForm(body);
+        form = route === 'POST /orders' ? JSON.parse(body) : readForm(body);
       }
 
       if (route === 'POST /register' || route === 'POST /login') {
@@ -52,6 +54,10 @@ export function createApi(db) {
       if (!session || session.expires <= Date.now()) {
         sessions.delete(token);
         return send(401, { error: 'Please sign in again.' });
+      }
+      if (route === 'POST /orders') {
+        const result = placeOrder(db, session.uid, form);
+        return send(result.error ? 400 : 200, result);
       }
       if (route === 'POST /logout') {
         sessions.delete(token);

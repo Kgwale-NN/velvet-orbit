@@ -1,73 +1,13 @@
-// Prices are in South African rand.
-const sides = [{ name: 'Chips' }, { name: 'Garden salad' }, { name: 'Slaw' }];
-const drinks = [
-  { name: 'No drink', price: 0 },
-  { name: 'Still water', price: 15 },
-  { name: 'Lemonade', price: 22 },
-];
+import { menuItems } from './menuItems';
 
-export const menu = [
-  {
-    id: 'burger',
-    sides,
-    drinks,
-    extras: [{ name: 'Extra cheddar', price: 12 }, { name: 'Bacon', price: 18 }],
-    removable: [{ name: 'Lettuce' }, { name: 'Tomato' }, { name: 'House sauce' }],
-    name: 'Smoky beef burger',
-    category: 'Mains',
-    price: 95,
-    description: 'Grilled beef, cheddar, lettuce, tomato and smoky house sauce.',
-    image: require('../../assets/food/burger.jpg'),
-  },
-  {
-    id: 'pizza',
-    sides,
-    drinks,
-    extras: [{ name: 'Mushrooms', price: 10 }, { name: 'Extra mozzarella', price: 15 }],
-    removable: [{ name: 'Basil' }],
-    name: 'Margherita pizza',
-    category: 'Mains',
-    price: 110,
-    description: 'A thin, crisp base with tomato, mozzarella and fresh basil.',
-    image: require('../../assets/food/pizza.jpg'),
-  },
-  {
-    id: 'fries',
-    extras: [{ name: 'Garlic mayo', price: 6 }, { name: 'Chilli sauce', price: 5 }],
-    removable: [{ name: 'Parmesan' }, { name: 'Parsley' }],
-    name: 'Parmesan chips',
-    category: 'Sides',
-    price: 38,
-    description: 'Golden chips tossed with grated Parmesan and parsley.',
-    image: require('../../assets/food/fries.jpg'),
-  },
-  {
-    id: 'salad',
-    extras: [{ name: 'Feta', price: 12 }, { name: 'Grilled chicken', price: 25 }],
-    removable: [{ name: 'Avocado' }, { name: 'Chickpeas' }],
-    name: 'Rainbow salad',
-    category: 'Sides',
-    price: 55,
-    description: 'Avocado, chickpeas, sweet potato and crunchy greens.',
-    image: require('../../assets/food/salad.jpg'),
-  },
-  {
-    id: 'cake',
-    extras: [{ name: 'Vanilla ice cream', price: 15 }, { name: 'Cream', price: 8 }],
-    name: 'Chocolate cake',
-    category: 'Desserts',
-    price: 48,
-    description: 'A slice of chocolate sponge with rich ganache and cocoa cream.',
-    image: require('../../assets/food/cake.jpg'),
-  },
-  {
-    id: 'coffee',
-    extras: [{ name: 'Espresso shot', price: 10 }, { name: 'Vanilla syrup', price: 6 }],
-    removable: [{ name: 'Ice' }],
-    name: 'Iced latte',
-    category: 'Drinks',
-    price: 35,
-    description: 'Espresso poured over cold milk and ice.',
-    image: require('../../assets/food/coffee.jpg'),
-  },
-];
+// Only the phone needs to load photos. The server uses the same menu for prices.
+const photos = {
+  burger: require('../../assets/food/burger.jpg'),
+  pizza: require('../../assets/food/pizza.jpg'),
+  fries: require('../../assets/food/fries.jpg'),
+  salad: require('../../assets/food/salad.jpg'),
+  cake: require('../../assets/food/cake.jpg'),
+  coffee: require('../../assets/food/coffee.jpg'),
+};
+
+export const menu = menuItems.map(item => ({ ...item, image: photos[item.id] }));

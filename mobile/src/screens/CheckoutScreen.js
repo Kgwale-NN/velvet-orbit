@@ -10,71 +10,92 @@ import OptionGroup from '../components/OptionGroup';
 import { testCards } from '../data/testCards';
 import { colors } from '../theme/colors';
 import { getCartTotal } from '../utils/cart';
+import { buildOrder, submitOrder } from '../services/orders';
+import ConfirmationScreen from './ConfirmationScreen';
 
-export default function CheckoutScreen({ cart, user, onClose }) {
+export default function CheckoutScreen({ cart, user, token, pendingOrder, onClose, onExpired, onPlaced, onDone }) {
   // Keep delivery choices for this order separate from the saved profile.
   const [address, setAddress] = useState(user.address);
   const [card, setCard] = useState(testCards.find(option => option.id === user.cardId));
+  const [busy, setBusy] = useState(false);
+  const [receipt, setReceipt] = useState(null);
   const total = getCartTotal(cart);
 
-  function previewOrder() {
+  async function placeOrder() {
+    if (busy || !cart.length) return;
     if (!address.trim()) return Alert.alert('Enter a delivery address.');
     if (!card) return Alert.alert('Choose a test card.');
 
-    Alert.alert(
-      'Order preview',
-      `Deliver to ${address.trim()}\n${card.name}\nTotal R${total}\n\nNo order was sent or payment taken.`
-    );
+    const order = buildOrder(cart, address, card.id);
+    // Keep the same reference when retrying an unchanged order after a timeout.
+    const details = JSON.stringify([user.uid, order]);
+    if (pendingOrder.current?.details !== details) {
+      const requestId = Date.now() + '-' + Math.random().toString(36).slice(2);
+      pendingOrder.current = { details, requestId };
+    }
+
+    setBusy(true);
+    const result = await submitOrder(token, order, pendingOrder.current.requestId);
+    setBusy(false);
+    if (result.expired) return onExpired();
+    if (!result.order?.number) {
+      return Alert.alert('Order not confirmed', result.error || 'Please retry with the same details.');
+    }
+    pendingOrder.current = null;
+    setReceipt(result.order);
+    onPlaced();
   }
 
   return (
-    <Modal animationType="slide" onRequestClose={onClose}>
+    <Modal animationType="slide" onRequestClose={receipt ? onDone : () => !busy && onClose()}>
       <LinearGradient colors={colors.background} style={styles.screen}>
         <SafeAreaView style={styles.screen}>
-          <KeyboardAvoidingView style={styles.screen} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
-            <Pressable accessibilityRole="button" onPress={onClose}>
-              <Text style={styles.link}>‹  Back to cart</Text>
-            </Pressable>
-            <ScrollView style={styles.screen} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-              <Text style={styles.heading}>Checkout</Text>
-              <GlassCard>
-                <Text style={styles.title}>Delivery</Text>
-                <Text style={styles.body}>{user.name} {user.surname} · {user.phone}</Text>
-                <FormField label="Drop-off address" value={address} onChangeText={setAddress} multiline />
-                {address !== user.address && (
-                  <Pressable accessibilityRole="button" onPress={() => setAddress(user.address)}>
-                    <Text style={styles.reset}>Use saved address</Text>
-                  </Pressable>
-                )}
-                <Text style={styles.body}>Address and card changes apply to this order only.</Text>
-              </GlassCard>
+          {receipt ? <ConfirmationScreen order={receipt} onDone={onDone} /> : (
+            <KeyboardAvoidingView style={styles.screen} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
+              <Pressable accessibilityRole="button" disabled={busy} onPress={onClose}>
+                <Text style={styles.link}>‹  Back to cart</Text>
+              </Pressable>
+              <ScrollView pointerEvents={busy ? 'none' : 'auto'} style={styles.screen} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+                <Text style={styles.heading}>Checkout</Text>
+                <GlassCard>
+                  <Text style={styles.title}>Delivery</Text>
+                  <Text style={styles.body}>{user.name} {user.surname} · {user.phone}</Text>
+                  <FormField label="Drop-off address" value={address} onChangeText={setAddress} editable={!busy} multiline />
+                  {address !== user.address && (
+                    <Pressable accessibilityRole="button" onPress={() => setAddress(user.address)}>
+                      <Text style={styles.reset}>Use saved address</Text>
+                    </Pressable>
+                  )}
+                  <Text style={styles.body}>Address and card changes apply to this order only.</Text>
+                </GlassCard>
 
-              <GlassCard>
-                <OptionGroup title="Payment method" options={testCards} selected={card} onChange={setCard} />
-              </GlassCard>
+                <GlassCard>
+                  <OptionGroup title="Payment method" options={testCards} selected={card} onChange={setCard} />
+                </GlassCard>
 
-              <GlassCard>
-                <Text style={styles.title}>Order summary</Text>
-                {cart.map(meal => (
-                  <View key={meal.id} style={styles.meal}>
-                    <View style={styles.row}>
-                      <Text style={styles.name}>{meal.quantity} × {meal.item.name}</Text>
-                      <Text style={styles.price}>R{meal.quantity * meal.unitPrice}</Text>
+                <GlassCard>
+                  <Text style={styles.title}>Order summary</Text>
+                  {cart.map(meal => (
+                    <View key={meal.id} style={styles.meal}>
+                      <View style={styles.row}>
+                        <Text style={styles.name}>{meal.quantity} × {meal.item.name}</Text>
+                        <Text style={styles.price}>R{meal.quantity * meal.unitPrice}</Text>
+                      </View>
+                      <MealChoices meal={meal} />
                     </View>
-                    <MealChoices meal={meal} />
-                  </View>
-                ))}
-              </GlassCard>
-            </ScrollView>
-            <View style={styles.footer}>
-              <View style={styles.row}>
-                <Text style={styles.title}>Total</Text>
-                <Text style={styles.title}>R{total}</Text>
+                  ))}
+                </GlassCard>
+              </ScrollView>
+              <View style={styles.footer}>
+                <View style={styles.row}>
+                  <Text style={styles.title}>Total</Text>
+                  <Text style={styles.title}>R{total}</Text>
+                </View>
+                <Text style={styles.body}>Demo order. No money will be charged.</Text>
+                <AppButton title={busy ? 'Placing order…' : 'Place order'} onPress={placeOrder} disabled={busy} />
               </View>
-              <Text style={styles.body}>Preview only. No order or payment will be sent.</Text>
-              <AppButton title="Place order · Preview" onPress={previewOrder} />
-            </View>
-          </KeyboardAvoidingView>
+            </KeyboardAvoidingView>
+          )}
         </SafeAreaView>
       </LinearGradient>
     </Modal>

@@ -1,0 +1,30 @@
+import { ScrollView, StyleSheet, Text } from 'react-native';
+import AppButton from '../components/AppButton';
+import GlassCard from '../components/GlassCard';
+import { colors } from '../theme/colors';
+
+export default function ConfirmationScreen({ order, onDone }) {
+  return (
+    <ScrollView contentContainerStyle={styles.page}>
+      <GlassCard>
+        <Text style={styles.check}>✓</Text>
+        <Text accessibilityRole="header" style={styles.heading}>Order received</Text>
+        <Text style={styles.number}>{order.number}</Text>
+        <Text style={styles.label}>Deliver to</Text>
+        <Text style={styles.address}>{order.address}</Text>
+        <Text style={styles.number}>Total R{order.total}</Text>
+        <Text style={styles.label}>Test payment only. No money was charged.</Text>
+        <AppButton title="Back to menu" onPress={onDone} />
+      </GlassCard>
+    </ScrollView>
+  );
+}
+
+const styles = StyleSheet.create({
+  page: { flexGrow: 1, justifyContent: 'center', padding: 22 },
+  check: { color: colors.plum, fontSize: 42, textAlign: 'center' },
+  heading: { fontSize: 30, fontWeight: '800', color: colors.text, textAlign: 'center' },
+  number: { fontSize: 22, fontWeight: '700', color: colors.plum, textAlign: 'center' },
+  label: { color: colors.text, fontSize: 15, lineHeight: 22, textAlign: 'center' },
+  address: { color: colors.text, fontSize: 18, textAlign: 'center' },
+});

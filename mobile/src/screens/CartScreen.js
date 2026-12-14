@@ -12,7 +12,7 @@ import AuthScreen from './AuthScreen';
 import CheckoutScreen from './CheckoutScreen';
 import { getProfile } from '../services/auth';
 
-export default function CartScreen({ cart, setCart, onClose, session, onSignIn, onExpired }) {
+export default function CartScreen({ cart, setCart, onClose, session, onSignIn, onExpired, pendingOrder }) {
   const [editing, setEditing] = useState(null);
   const [showAuth, setShowAuth] = useState(false);
   const [checking, setChecking] = useState(false);
@@ -108,8 +108,17 @@ export default function CartScreen({ cart, setCart, onClose, session, onSignIn, 
               setShowAuth(false);
             }} />
           )}
-          {cart.length > 0 && session && checkout?.token === session.token && (
-            <CheckoutScreen cart={cart} user={checkout.user} onClose={() => setCheckout(null)} />
+          {session && checkout?.token === session.token && (
+            <CheckoutScreen
+              cart={cart}
+              user={checkout.user}
+              token={session.token}
+              pendingOrder={pendingOrder}
+              onClose={() => setCheckout(null)}
+              onExpired={onExpired}
+              onPlaced={() => setCart([])}
+              onDone={onClose}
+            />
           )}
         </SafeAreaView>
       </LinearGradient>
