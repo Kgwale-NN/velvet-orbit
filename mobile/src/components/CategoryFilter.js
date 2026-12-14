@@ -1,0 +1,42 @@
+import { Pressable, ScrollView, StyleSheet, Text } from 'react-native';
+import { colors } from '../theme/colors';
+
+export default function CategoryFilter({ categories, selected, onSelect }) {
+  return (
+    <ScrollView horizontal showsHorizontalScrollIndicator={false}
+      contentContainerStyle={styles.row}>
+      {categories.map(category => {
+        const active = category === selected;
+
+        return (
+          <Pressable
+            key={category}
+            accessibilityRole="button"
+            accessibilityState={{ selected: active }}
+            onPress={() => onSelect(category)}
+            style={[styles.pill, active && styles.selected]}
+          >
+            <Text style={[styles.label, active && styles.selectedLabel]}>
+              {category}
+            </Text>
+          </Pressable>
+        );
+      })}
+    </ScrollView>
+  );
+}
+
+const styles = StyleSheet.create({
+  row: { gap: 8, paddingVertical: 16 },
+  pill: {
+    paddingHorizontal: 18,
+    paddingVertical: 12,
+    borderRadius: 28,
+    borderWidth: 1,
+    borderColor: colors.white,
+    backgroundColor: colors.glass,
+  },
+  label: { color: colors.plum, fontWeight: '600', fontSize: 16 },
+  selected: { backgroundColor: colors.plum, borderColor: colors.plum },
+  selectedLabel: { color: colors.white },
+});

@@ -1,40 +1,33 @@
-import { useState } from 'react';
-import { ScrollView, StatusBar, StyleSheet, Text } from 'react-native';
+import { Modal, ScrollView, StyleSheet, Text } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import AppButton from '../components/AppButton';
 import GlassCard from '../components/GlassCard';
 import { colors } from '../theme/colors';
 
-export default function WelcomeScreen() {
-  const [showGuide, setShowGuide] = useState(false);
-
+export default function WelcomeScreen({ onClose }) {
   return (
-    <LinearGradient colors={colors.background} style={styles.screen}>
-      <StatusBar barStyle="dark-content" />
-      <SafeAreaView style={styles.screen}>
-        <ScrollView contentContainerStyle={styles.content}>
-          <Text style={styles.brand}>VELVET ORBIT</Text>
-          <GlassCard>
-            <Text style={styles.title}>What are you craving?</Text>
-            <Text style={styles.body}>
-              Browse as a guest. Sign in when you’re ready to order.
-            </Text>
-            {showGuide && (
+    <Modal animationType="fade" onRequestClose={onClose}>
+      <LinearGradient colors={colors.background} style={styles.screen}>
+        <SafeAreaView style={styles.screen}>
+          <ScrollView contentContainerStyle={styles.content}>
+            <Text style={styles.brand}>VELVET ORBIT</Text>
+            <GlassCard>
+              <Text style={styles.title}>How to order</Text>
+              <Text style={styles.body}>
+                Browse as a guest. Sign in when you’re ready to order.
+              </Text>
               <Text style={styles.body}>
                 1. Pick a dish.{'\n'}
                 2. Choose your sides and extras.{'\n'}
                 3. Check your cart and delivery address before ordering.
               </Text>
-            )}
-            <AppButton
-              title={showGuide ? 'Close guide' : 'How to order'}
-              onPress={() => setShowGuide(!showGuide)}
-            />
-          </GlassCard>
-        </ScrollView>
-      </SafeAreaView>
-    </LinearGradient>
+              <AppButton title="Close guide" onPress={onClose} />
+            </GlassCard>
+          </ScrollView>
+        </SafeAreaView>
+      </LinearGradient>
+    </Modal>
   );
 }
 

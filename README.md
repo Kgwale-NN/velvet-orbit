@@ -6,7 +6,7 @@ A React Native restaurant ordering app and a separate dashboard for restaurant s
 
 ## Progress
 
-Section 1 covers the plan and screen sketches. Section 2 adds the welcome screen and a guide that opens and closes.
+Section 3 adds a public menu with six sample dishes. Choose a category, then tap **View item** to see a dish. Customisation and the cart come in later sections.
 
 ## Run the mobile app
 
@@ -22,13 +22,27 @@ Open the QR code on a phone with a compatible version of Expo Go on the same Wi-
 
 ## Try the first screen
 
-Tap **How to order**. Three steps appear. Tap **Close guide** to hide them again.
+Tap **Sides** to see Parmesan chips and rainbow salad. Open either dish and tap **Back to menu**. Sides stays selected. Tap **All** to see all six dishes again.
 
 1. [App.js](mobile/App.js) chooses the first screen.
-2. [WelcomeScreen.js](mobile/src/screens/WelcomeScreen.js) remembers whether the guide is open. The value of `showGuide` starts as `false`. Tapping the button flips it to `true` and tapping again flips it back.
+2. [HomeScreen.js](mobile/src/screens/HomeScreen.js) remembers the selected category and which dish or guide is open.
 3. [AppButton.js](mobile/src/components/AppButton.js) gets two instructions from the screen. `title` tells it what to say and `onPress` tells it what to do.
 4. [GlassCard.js](mobile/src/components/GlassCard.js) wraps whatever we put inside it in a rounded, translucent panel.
 5. [colors.js](mobile/src/theme/colors.js) keeps the colours together. Try changing `plum` and see which parts of the screen change.
+
+## How the menu works
+
+[menu.js](mobile/src/data/menu.js) holds the sample dishes. Each one has a unique ID, name, category, price, description and local photo.
+
+[CategoryFilter.js](mobile/src/components/CategoryFilter.js) tells the home screen which button you tapped. For example, when you tap **Sides**, the following line picks only dishes whose category is Sides.
+
+```js
+menu.filter(item => item.category === category)
+```
+
+The home screen uses a `FlatList` to show one [FoodCard](mobile/src/components/FoodCard.js) per matching dish. [ItemScreen.js](mobile/src/screens/ItemScreen.js) reuses that card without the **View item** button.
+
+Photos are included under the [Unsplash License](https://unsplash.com/license). Original images include [burger](https://images.unsplash.com/photo-1568901346375-23c9450c58cd), [pizza](https://images.unsplash.com/photo-1574071318508-1cdbab80d002), [fries](https://images.unsplash.com/photo-1573080496219-bb080dd4f877), [cake](https://images.unsplash.com/photo-1578985545062-69928b1d9587), [coffee](https://images.unsplash.com/photo-1461023058943-07fcbe16d735), [salad](https://images.unsplash.com/photo-1512621776951-a57141f2eefd).
 
 ## How to read the project
 
@@ -41,6 +55,7 @@ We will add these folders as we build.
 | docs/ | Designs and planning notes |
 | mobile/src/screens/ | Customer pages |
 | mobile/src/components/ | Reusable pieces such as buttons and food cards |
+| mobile/src/data/ | Sample menu items |
 | mobile/src/theme/ | Colours, spacing and text styles |
 | mobile/src/services/ | Code that talks to the database |
 | mobile/src/utils/ | Small calculations such as order totals |

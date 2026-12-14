@@ -1,10 +1,10 @@
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import WelcomeScreen from './src/screens/WelcomeScreen';
+import HomeScreen from './src/screens/HomeScreen';
 
 export default function App() {
   return (
     <SafeAreaProvider>
-      <WelcomeScreen />
+      <HomeScreen />
     </SafeAreaProvider>
   );
 }

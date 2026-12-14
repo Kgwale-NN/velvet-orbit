@@ -1,0 +1,51 @@
+// Prices are in South African rand.
+export const menu = [
+  {
+    id: 'burger',
+    name: 'Smoky beef burger',
+    category: 'Mains',
+    price: 95,
+    description: 'Grilled beef, cheddar, lettuce, tomato and smoky house sauce.',
+    image: require('../../assets/food/burger.jpg'),
+  },
+  {
+    id: 'pizza',
+    name: 'Margherita pizza',
+    category: 'Mains',
+    price: 110,
+    description: 'A thin, crisp base with tomato, mozzarella and fresh basil.',
+    image: require('../../assets/food/pizza.jpg'),
+  },
+  {
+    id: 'fries',
+    name: 'Parmesan chips',
+    category: 'Sides',
+    price: 38,
+    description: 'Golden chips tossed with grated Parmesan and parsley.',
+    image: require('../../assets/food/fries.jpg'),
+  },
+  {
+    id: 'salad',
+    name: 'Rainbow salad',
+    category: 'Sides',
+    price: 55,
+    description: 'Avocado, chickpeas, sweet potato and crunchy greens.',
+    image: require('../../assets/food/salad.jpg'),
+  },
+  {
+    id: 'cake',
+    name: 'Chocolate cake',
+    category: 'Desserts',
+    price: 48,
+    description: 'A slice of chocolate sponge with rich ganache and cocoa cream.',
+    image: require('../../assets/food/cake.jpg'),
+  },
+  {
+    id: 'coffee',
+    name: 'Iced latte',
+    category: 'Drinks',
+    price: 35,
+    description: 'Espresso poured over cold milk and ice.',
+    image: require('../../assets/food/coffee.jpg'),
+  },
+];
