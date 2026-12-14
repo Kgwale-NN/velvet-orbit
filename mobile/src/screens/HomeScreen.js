@@ -131,7 +131,7 @@ export default function HomeScreen() {
         </Pressable>
         {showCart && (
           <CartScreen cart={cart} setCart={setCart} onClose={() => setShowCart(false)}
-            session={session} onSignIn={setSession} />
+            session={session} onSignIn={setSession} onExpired={sessionExpired} />
         )}
         {showAuth && (
           <AuthScreen onClose={() => setShowAuth(false)} onSuccess={result => {

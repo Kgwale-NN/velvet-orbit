@@ -9,10 +9,14 @@ import { colors } from '../theme/colors';
 import { getCartTotal, removeMeal, updateMeal } from '../utils/cart';
 import ItemScreen from './ItemScreen';
 import AuthScreen from './AuthScreen';
+import CheckoutScreen from './CheckoutScreen';
+import { getProfile } from '../services/auth';
 
-export default function CartScreen({ cart, setCart, onClose, session, onSignIn }) {
+export default function CartScreen({ cart, setCart, onClose, session, onSignIn, onExpired }) {
   const [editing, setEditing] = useState(null);
   const [showAuth, setShowAuth] = useState(false);
+  const [checking, setChecking] = useState(false);
+  const [checkout, setCheckout] = useState(null);
   const total = getCartTotal(cart);
 
   function saveChanges(changes) {
@@ -27,19 +31,26 @@ export default function CartScreen({ cart, setCart, onClose, session, onSignIn }
     ]);
   }
 
-  function requestCheckout() {
+  async function requestCheckout() {
     if (!session) {
       setShowAuth(true);
       return;
     }
-    Alert.alert('Signed in', 'Checkout is coming in Section 8. Your meals are saved in this cart.');
+    setChecking(true);
+    const result = await getProfile(session.token);
+    setChecking(false);
+    if (result.expired) return onExpired();
+    if (!result.user) return Alert.alert('Cannot open checkout', result.error);
+    setCheckout({ token: session.token, user: result.user });
   }
 
+  const checkoutTitle = session ? 'Checkout' : 'Sign in to check out';
+
   return (
-    <Modal animationType="slide" onRequestClose={onClose}>
+    <Modal animationType="slide" onRequestClose={() => !checking && onClose()}>
       <LinearGradient colors={colors.background} style={styles.screen}>
         <SafeAreaView style={styles.screen}>
-          <View style={styles.row}>
+          <View style={styles.row} pointerEvents={checking ? 'none' : 'auto'}>
             <Pressable accessibilityRole="button" onPress={onClose}>
               <Text style={styles.back}>‹  Menu</Text>
             </Pressable>
@@ -50,6 +61,7 @@ export default function CartScreen({ cart, setCart, onClose, session, onSignIn }
             )}
           </View>
           <FlatList
+            pointerEvents={checking ? 'none' : 'auto'}
             style={styles.screen}
             data={cart}
             keyExtractor={meal => String(meal.id)}
@@ -78,7 +90,8 @@ export default function CartScreen({ cart, setCart, onClose, session, onSignIn }
                 <Text style={styles.total}>Total</Text>
                 <Text accessibilityLiveRegion="polite" style={styles.total}>R{total}</Text>
               </View>
-              <AppButton title={session ? 'Checkout' : 'Sign in to check out'} onPress={requestCheckout} />
+              <AppButton title={checking ? 'Loading…' : checkoutTitle}
+                disabled={checking} onPress={requestCheckout} />
             </View>
           )}
           {editing && (
@@ -94,6 +107,9 @@ export default function CartScreen({ cart, setCart, onClose, session, onSignIn }
               onSignIn(result);
               setShowAuth(false);
             }} />
+          )}
+          {cart.length > 0 && session && checkout?.token === session.token && (
+            <CheckoutScreen cart={cart} user={checkout.user} onClose={() => setCheckout(null)} />
           )}
         </SafeAreaView>
       </LinearGradient>

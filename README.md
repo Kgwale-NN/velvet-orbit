@@ -6,7 +6,7 @@ A React Native restaurant ordering app and a separate dashboard for restaurant s
 
 ## Progress
 
-Section 7 adds profile editing for signed-in customers. Guests can browse and fill a cart before signing in. The cart stays in memory until the app reloads. Checkout is planned for Section 8.
+Section 8 adds checkout for signed-in customers. Guests can browse and fill a cart before signing in. The cart stays in memory until the app reloads. The place order button previews the order. Section 9 will save orders to the database.
 
 ## Run the mobile app
 
@@ -99,6 +99,16 @@ Photos are included under the [Unsplash License](https://unsplash.com/license). 
 [CartScreen.js](mobile/src/screens/CartScreen.js) shows one [CartItem](mobile/src/components/CartItem.js) for each entry. Each entry has a unique ID so two burgers can have different toppings. [cart.js](mobile/src/utils/cart.js) uses that ID to update or remove only the entry you chose.
 
 Run `node mobile/tests/cart.test.mjs` from the project folder with Node.js 24 to check the cart calculations and edits.
+
+## Try checkout
+
+1. Add two R95 burgers with R12 extra cheddar each and one R35 iced latte. Open the cart. The total should be R249.
+2. If you are a guest, tap **Sign in to check out** and sign in or register. Tap **Checkout** in the cart.
+3. Check the saved address and test card. Erase the address and tap **Place order · Preview** to see the address reminder. Tap **Use saved address** to restore it.
+4. Try another drop-off address and select the other test card. Check the meal choices and R249 total. Preview the order to confirm the new delivery details. No order is submitted or money taken.
+5. Return to the cart. The meals are still there. Reopen checkout to see your original profile defaults.
+
+[CheckoutScreen.js](mobile/src/screens/CheckoutScreen.js) keeps the address and card in its own local state. It uses the same [MealChoices](mobile/src/components/MealChoices.js) and [total calculation](mobile/src/utils/cart.js) as the cart.
 
 ## How to read the project
 

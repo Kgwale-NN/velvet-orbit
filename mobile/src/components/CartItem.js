@@ -1,10 +1,11 @@
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import GlassCard from './GlassCard';
+import MealChoices from './MealChoices';
 import QuantitySelector from './QuantitySelector';
 import { colors } from '../theme/colors';
 
 export default function CartItem({ meal, onEdit, onRemove, onQuantityChange }) {
-  const { item, quantity, unitPrice, side, drink, extras, removed } = meal;
+  const { item, quantity, unitPrice } = meal;
 
   return (
     <GlassCard>
@@ -16,16 +17,7 @@ export default function CartItem({ meal, onEdit, onRemove, onQuantityChange }) {
         </View>
       </View>
 
-      <View style={styles.details}>
-        {side && <Text style={styles.text}>Side: {side.name}</Text>}
-        {drink && <Text style={styles.text}>{drink.name}</Text>}
-        {extras.length > 0 && (
-          <Text style={styles.text}>Extras: {extras.map(extra => extra.name).join(', ')}</Text>
-        )}
-        {removed.length > 0 && (
-          <Text style={styles.text}>Without: {removed.map(option => option.name).join(', ')}</Text>
-        )}
-      </View>
+      <MealChoices meal={meal} />
 
       <View style={styles.row}>
         <QuantitySelector quantity={quantity} onChange={onQuantityChange} />
@@ -53,7 +45,6 @@ const styles = StyleSheet.create({
   },
   photo: { width: 78, height: 78, borderRadius: 20 },
   info: { flex: 1, minWidth: 100, gap: 4 },
-  details: { gap: 4 },
   name: { fontWeight: '800', fontSize: 18, color: colors.text },
   text: { color: colors.text, fontSize: 15, lineHeight: 21 },
   actions: {
