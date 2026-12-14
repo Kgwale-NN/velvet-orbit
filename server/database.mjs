@@ -1,4 +1,5 @@
 import { DatabaseSync } from 'node:sqlite';
+import { setupCatalog } from './catalog.mjs';
 
 export function openDatabase(filename) {
   const db = new DatabaseSync(filename);
@@ -31,5 +32,6 @@ export function openDatabase(filename) {
       UNIQUE(uid, requestId)
     );
   `);
+  setupCatalog(db);
   return db;
 }

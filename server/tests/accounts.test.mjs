@@ -181,6 +181,43 @@ test('retries return the original receipt and separate orders get new numbers', 
   assert.equal(api.db.prepare('SELECT count(*) AS n FROM orders').get().n, 2);
 });
 
+test('admin changes reach the public menu and order pricing, without changing old receipts', async t => {
+  const api = await start(':memory:');
+  t.after(() => api.close());
+  const { token, user } = await api.request('register', customer);
+  assert.equal((await api.request('admin/catalog')).status, 401);
+  assert.equal((await api.request('admin/catalog', undefined, token)).status, 403);
+  assert.equal((await api.request('admin/delete', { id: 'burger' }, token)).status, 403);
+  api.db.prepare('INSERT INTO admins VALUES (?)').run(user.uid);
+  const restaurant = { name: 'Test Kitchen', phone: '0123456789', address: '1 Demo Lane', hours: '9 to 5' };
+  const saved = await api.request('admin/restaurant', restaurant, token);
+  assert.deepEqual(saved.restaurant, restaurant);
+  const dish = { id: '', name: 'Test cake', category: 'Desserts', price: 45,
+    description: 'A slice', available: true, preset: 'cake', photo: 'cake' };
+  assert.equal((await api.request('admin/dish', { ...dish, price: -1 }, token)).status, 400);
+  const added = await api.request('admin/dish', dish, token);
+  const id = added.items.at(-1).id;
+  assert.equal(added.items.length, 7);
+  const menu = await api.request('menu');
+  assert.deepEqual(menu.restaurant, restaurant);
+  assert.equal(menu.items.at(-1).id, id);
+  const meal = { itemId: id, quantity: 1, extras: [], removed: [] };
+  const purchase = { ...order, meals: [meal], total: 45 };
+  await api.request('admin/dish', { ...dish, id, price: 52 }, token);
+  assert.equal((await api.request('orders', purchase, token)).status, 400);
+  const placed = await api.request('orders', { ...purchase, total: 52 }, token);
+  assert.equal(placed.order.total, 52);
+  await api.request('admin/dish', { ...dish, id, available: false }, token);
+  assert.equal((await api.request('menu')).items.length, 6);
+  const soldOut = await api.request('orders', { ...purchase, requestId: 'another-order' }, token);
+  assert.equal(soldOut.status, 400);
+  const removed = await api.request('admin/delete', { id }, token);
+  assert.equal(removed.items.length, 6);
+  assert.equal(api.db.prepare('SELECT total FROM orders').get().total, 52);
+  api.db.prepare('DELETE FROM admins WHERE uid = ?').run(user.uid);
+  assert.equal((await api.request('admin/restaurant', restaurant, token)).status, 403);
+});
+
 test('accounts and orders survive a server restart', async t => {
   const folder = mkdtempSync(join(tmpdir(), 'velvet-test-'));
   const file = join(folder, 'test.sqlite');

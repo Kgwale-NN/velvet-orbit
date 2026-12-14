@@ -1,6 +1,6 @@
 import { menuItems } from './menuItems';
 
-// Only the phone needs to load photos. The server uses the same menu for prices.
+// Photos stay on the phone, even when prices change on the server.
 const photos = {
   burger: require('../../assets/food/burger.jpg'),
   pizza: require('../../assets/food/pizza.jpg'),
@@ -10,4 +10,8 @@ const photos = {
   coffee: require('../../assets/food/coffee.jpg'),
 };
 
-export const menu = menuItems.map(item => ({ ...item, image: photos[item.id] }));
+export function addPhotos(items) {
+  return items.map(item => ({ ...item, image: photos[item.photo || item.id] }));
+}
+
+export const menu = addPhotos(menuItems);

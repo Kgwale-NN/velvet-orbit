@@ -6,11 +6,23 @@ A React Native restaurant ordering app and a separate dashboard for restaurant s
 
 ## Progress
 
-Section 9 saves signed-in customers' demo orders to SQLite. The app shows a receipt and clears the cart after the server confirms the order. Payments are simulated. No real money moves or food is dispatched.
+Section 10 adds a separate browser dashboard for restaurant staff. The dashboard, mobile menu and order checks use the same SQLite database. Payments are simulated. No real money moves or food is dispatched.
+
+## Open the admin dashboard
+
+1. Start or restart the server with `node server/start.mjs`. Register a demo account in the mobile app using the instructions below.
+2. In a second terminal at the project root, run `node server/admin.mjs grant staff@example.com`. Replace the example email with the email of the account you registered. Only grant access to a trusted account you control.
+3. Open [the local dashboard](http://127.0.0.1:4000/admin) and sign in with that account. If the server is bound to your Wi-Fi address, use that address instead of 127.0.0.1.
+4. Choose **Restaurant details** to enter the name, address, phone and opening hours. Choose **Add dish** or **Edit dish** to set a name, description, category and whole rand price. Pick one of six built-in photos and a meal option set. Uncheck **Available to order** to hide a sold-out dish. Delete removes a dish while keeping past receipts.
+5. Pull down on the phone menu to refresh. When offline, the phone can display a previous or starter menu. Checkout checks the current database prices and availability before saving an order.
+
+To remove access, run `node server/admin.mjs revoke staff@example.com` with the registered email. The server checks the admin role on every dashboard data request. There is no default admin account. Refreshing the dashboard signs you out of the page.
+
+The [admin folder](admin/) holds the page, styling and button actions. [catalog.mjs](server/catalog.mjs) creates the first menu and handles edits. The app loads public dishes from `GET /menu`. The dashboard uses `GET /admin/catalog` to see sold-out dishes as well.
 
 ## Run the mobile app
 
-Install Node.js 24 with npm. In a terminal at the project root, start the local account and order server and leave it running. Restart it after updating to Section 9 to create the orders table.
+Install Node.js 24 with npm. In a terminal at the project root, start the local server and leave it running.
 
 ```sh
 node server/start.mjs
@@ -67,7 +79,7 @@ Tap **Sides** to see Parmesan chips and rainbow salad. Open either dish and tap 
 
 ## How the menu works
 
-[menu.js](mobile/src/data/menu.js) holds the sample dishes. Each one has a unique ID, name, category, price, description and local photo.
+[menu.js](mobile/src/data/menu.js) pairs menu items with local photos. [menuItems.js](mobile/src/data/menuItems.js) supplies the starter dishes and meal options.
 
 [CategoryFilter.js](mobile/src/components/CategoryFilter.js) tells the home screen which button you tapped. For example, when you tap **Sides**, the following line picks only dishes whose category is Sides.
 
@@ -111,7 +123,7 @@ Run `node mobile/tests/cart.test.mjs` from the project folder with Node.js 24 to
 ## How an order gets saved
 
 1. [The mobile order service](mobile/src/services/orders.js) sends the meal IDs, quantities, choices, address, test card ID and displayed total.
-2. [The server](server/orders.mjs) gets the customer ID from the session. It checks the choices against [the menu](mobile/src/data/menuItems.js) and recalculates the price.
+2. [The server](server/orders.mjs) gets the customer ID from the session. It checks the choices against [the current menu](server/catalog.mjs) and recalculates the price.
 3. SQLite saves the order with its customer details, time, status and simulated payment reference. The app displays the receipt number returned by the server.
 
 If the connection drops, retry with the same details before reloading the app. The app remembers the pending request in memory so the server can return the original receipt. Restarting the app clears the cart and pending request. Saved orders stay in the local database.

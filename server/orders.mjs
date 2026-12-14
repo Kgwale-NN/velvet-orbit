@@ -1,5 +1,5 @@
 import { createHash, randomUUID } from 'node:crypto';
-import { menuItems } from '../mobile/src/data/menuItems.js';
+import { getCatalog } from './catalog.mjs';
 import { testCards } from '../mobile/src/data/testCards.js';
 import { getUnitPrice } from '../mobile/src/utils/pricing.js';
 import { getCartTotal } from '../mobile/src/utils/cart.js';
@@ -11,7 +11,7 @@ function matchChoices(names, options = []) {
 }
 
 // Look up each price on the server and keep a copy of what the customer bought.
-function prepareMeal(line) {
+function prepareMeal(line, menuItems) {
   const item = menuItems.find(food => food.id === line?.itemId);
   if (!item || !Number.isSafeInteger(line.quantity) || line.quantity < 1) return null;
 
@@ -71,11 +71,12 @@ export function placeOrder(db, uid, order) {
   if (!Array.isArray(order.meals) || !order.meals.length) {
     return { error: 'Your cart is empty.' };
   }
-  const meals = order.meals.map(prepareMeal);
-  if (meals.includes(null)) return { error: 'Check the meal options and quantities in your cart.' };
+  const { items } = getCatalog(db);
+  const meals = order.meals.map(line => prepareMeal(line, items));
+  if (meals.includes(null)) return { error: 'A meal or option is unavailable. Remove it and refresh the menu.' };
   const total = getCartTotal(meals);
   if (!Number.isSafeInteger(total) || total !== order.total) {
-    return { error: 'Your total has changed. Review your cart before ordering.' };
+    return { error: 'Prices changed. Refresh the menu and add the updated meals again.' };
   }
 
   const customer = db.prepare('SELECT name, surname, email, phone FROM users WHERE uid = ?').get(uid);

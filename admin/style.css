@@ -1,0 +1,68 @@
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+output:empty, #message:empty { display: none }
+body {
+  margin: 0; min-height: 100vh; color: #291b42;
+  font: 16px/1.5 "Segoe UI", system-ui, sans-serif;
+  background: radial-gradient(ellipse at 0 0,#dbcafa,transparent 60%),
+    radial-gradient(ellipse at 95% 10%,#ffd9c6,transparent 55%),
+    linear-gradient(140deg,#fff5f0,#d7e6ff) fixed;
+  background-attachment: fixed;
+}
+header, main { max-width: 1170px; margin: auto; padding: 24px 5% }
+header, .top, .actions, .brand, .toggle { display: flex; align-items: center; gap: 12px; flex-wrap: wrap }
+header, .top { justify-content: space-between }
+header { border-bottom: 1px solid #ffffffad }
+.brand { font-weight: 800; font-size: 21px; letter-spacing: -.6px }
+.orbit { display: inline-block; position: relative; width: 29px; height: 29px; border-radius: 50%; background: linear-gradient(125deg,#a376ec,#432478) }
+.orbit::after { content: ""; position: absolute; inset: 8px -6px; border: 2px solid white; border-radius: 50%; transform: rotate(-30deg) }
+h1,h2,h3,p { margin: 0; overflow-wrap: anywhere }
+h1 { font-size: clamp(32px,4vw,46px); letter-spacing: -.045em; line-height: 1.15; margin: 6px 0 }
+h2 { font-size: 28px; letter-spacing: -1px }
+h3 { font-size: 21px; letter-spacing: -.5px }
+small { font-size: 12px; font-weight: 800; color: #62438e; letter-spacing: 1.5px; text-transform: uppercase; overflow-wrap: anywhere }
+p { color: #5f566d }
+.glass, dialog { background: #ffffff94; border: 1px solid white; border-radius: 26px; box-shadow: 0 12px 35px #4830740c; backdrop-filter: blur(20px) }
+button,input,textarea,select { font: inherit; color: inherit; border: 1px solid #ffffffbf; background: #ffffffbc; padding: 11px 16px; border-radius: 15px; min-width: 0 }
+button { font-weight: 650; border-radius: 40px; cursor: pointer; font-size: 15px; transition: .15s }
+button:hover { box-shadow: 0 5px 14px #43247821; transform: translateY(-1px) }
+button:disabled { opacity: .6; cursor: progress }
+.primary { background: #432478; color: white; border-color: transparent; padding-inline: 23px }
+:focus-visible { outline: 3px solid #905acf; outline-offset: 2px }
+#login { max-width: 870px; margin: 6vh auto; padding: 12px; display: grid; grid-template-columns: 1fr 1.1fr }
+.cover { background: url('/admin/photos/pizza') center/cover; border-radius: 19px; min-height: 150px }
+form { padding: 30px; display: grid; gap: 15px }
+#signIn { padding: clamp(18px,4vw,48px); gap: 18px }
+#signIn p { margin-top: -14px }
+label { display: grid; gap: 6px; font-weight: 600; font-size: 14px; min-width: 0 }
+label input,textarea,select { width: 100%; font-weight: 400; font-size: 16px; border-color: #48307424 }
+.toggle { display: flex }
+.toggle input { width: 19px; height: 19px; accent-color: #432478 }
+.stats,#items { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; margin: 24px 0 34px }
+.stats article { padding: 18px 24px; color: #5f566d; font-weight: 600 }
+.stats strong { display: block; font-size: 34px; color: #432478 }
+.dish { overflow: hidden; display: flex; flex-direction: column; padding: 10px }
+.dish img { width: 100%; aspect-ratio: 1.85; object-fit: cover; border-radius: 18px }
+.data { padding: 12px; display: flex; flex-direction: column; gap: 10px; flex: 1 }
+.data p { flex: 1; font-size: 15px }
+.data span { color: #215744; background: #d9f4e8; padding: 4px 12px; font-size: 12px; font-weight: 700; border-radius: 30px }
+.data span.off { background: #ffdfdf; color: #88213e }
+.data strong { font-size: 22px }
+dialog { padding: 0; color: inherit; width: min(530px,94%); background: #f8f5ff }
+dialog::backdrop { background: #291b4266; backdrop-filter: blur(5px) }
+dialog p { font-size: 14px }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px }
+form .actions { justify-content: flex-end }
+#remove, output { color: #96213a }
+#remove { margin-right: auto }
+#message { margin-top: 15px; color: #432478 }
+@media(max-width:850px) { #items { grid-template-columns: repeat(2,minmax(0,1fr)) } }
+@media(max-width:650px) {
+  #login,#items,.pair { grid-template-columns: 1fr }
+  #login { margin: 0 auto }
+  .stats { gap: 6px }
+  .stats article { padding: 12px 8px; font-size: 13px; text-align: center; border-radius: 16px }
+  .stats strong { font-size: 25px }
+  form { padding: 18px }
+  #search { flex: 1; width: 140px }
+}

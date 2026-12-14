@@ -2,6 +2,8 @@ import { createServer } from 'node:http';
 import { randomBytes } from 'node:crypto';
 import { register, login, publicProfile, updateProfile } from './accounts.mjs';
 import { placeOrder } from './orders.mjs';
+import { changeCatalog, getCatalog } from './catalog.mjs';
+import { serveDashboard } from './dashboard.mjs';
 
 function readForm(body) {
   const input = JSON.parse(body);
@@ -25,8 +27,11 @@ export function createApi(db) {
 
     try {
       const route = request.method + ' ' + request.url;
+      if (request.method === 'GET' && serveDashboard(request.url, response)) return;
+      if (route === 'GET /menu') return send(200, getCatalog(db));
+      const adminRoute = request.url.startsWith('/admin/');
       let form;
-      if (['POST /register', 'POST /login', 'POST /me', 'POST /orders'].includes(route)) {
+      if (request.method === 'POST' && (adminRoute || ['/register', '/login', '/me', '/orders'].includes(request.url))) {
         if (!request.headers['content-type']?.startsWith('application/json')) {
           return send(415, { error: 'Send JSON.' });
         }
@@ -37,7 +42,7 @@ export function createApi(db) {
           const limit = route === 'POST /orders' ? 65536 : 8192;
           if (body.length > limit) return send(413, { error: 'Please shorten your details.' });
         }
-        form = route === 'POST /orders' ? JSON.parse(body) : readForm(body);
+        form = adminRoute || route === 'POST /orders' ? JSON.parse(body) : readForm(body);
       }
 
       if (route === 'POST /register' || route === 'POST /login') {
@@ -54,6 +59,13 @@ export function createApi(db) {
       if (!session || session.expires <= Date.now()) {
         sessions.delete(token);
         return send(401, { error: 'Please sign in again.' });
+      }
+      if (adminRoute) {
+        const admin = db.prepare('SELECT uid FROM admins WHERE uid = ?').get(session.uid);
+        if (!admin) return send(403, { error: 'This account does not have admin access.' });
+        if (route === 'GET /admin/catalog') return send(200, getCatalog(db, true));
+        const result = changeCatalog(db, route, form);
+        return send(result.error ? 400 : 200, result);
       }
       if (route === 'POST /orders') {
         const result = placeOrder(db, session.uid, form);

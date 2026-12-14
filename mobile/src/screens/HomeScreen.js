@@ -4,7 +4,8 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import CategoryFilter from '../components/CategoryFilter';
 import FoodCard from '../components/FoodCard';
-import { menu } from '../data/menu';
+import { menu as starterMenu, addPhotos } from '../data/menu';
+import { request } from '../services/api';
 import { colors } from '../theme/colors';
 import { addMeal } from '../utils/cart';
 import { getProfile, signOut } from '../services/auth';
@@ -13,9 +14,6 @@ import CartScreen from './CartScreen';
 import ItemScreen from './ItemScreen';
 import ProfileScreen from './ProfileScreen';
 import WelcomeScreen from './WelcomeScreen';
-
-// A Set keeps one copy of each category, even when several meals share it.
-const categories = ['All', ...new Set(menu.map(item => item.category))];
 
 export default function HomeScreen() {
   const [category, setCategory] = useState('All');
@@ -29,6 +27,26 @@ export default function HomeScreen() {
   const [profileToken, setProfileToken] = useState(null);
   const [loadingProfile, setLoadingProfile] = useState(false);
   const token = session?.token;
+  const [menu, setMenu] = useState(starterMenu);
+  const [restaurant, setRestaurant] = useState({ name: 'Velvet Orbit' });
+  const [refreshing, setRefreshing] = useState(false);
+  const [offline, setOffline] = useState(false);
+  const categories = ['All', ...new Set(menu.map(item => item.category))];
+
+  async function refreshMenu() {
+    setRefreshing(true);
+    const result = await request('/menu');
+    setRefreshing(false);
+    setOffline(!result.items);
+    if (!result.items) return;
+    setRestaurant(result.restaurant);
+    setMenu(addPhotos(result.items));
+    setCategory(current => result.items.some(item => item.category === current) ? current : 'All');
+  }
+
+  useEffect(() => {
+    refreshMenu();
+  }, []);
 
   useEffect(() => {
     if (!token) return;
@@ -89,17 +107,24 @@ export default function HomeScreen() {
       <StatusBar barStyle="dark-content" />
       <SafeAreaView style={styles.screen}>
         <FlatList
+          refreshing={refreshing}
+          onRefresh={refreshMenu}
+          ListEmptyComponent={<Text style={styles.welcome}>No meals available right now.</Text>}
           contentContainerStyle={styles.menu}
           data={visibleItems}
           keyExtractor={item => item.id}
           ListHeaderComponent={
             <View>
               <View style={styles.row}>
-                <Text style={styles.brand}>VELVET ORBIT</Text>
+                <Text style={styles.brand}>{restaurant.name.toUpperCase()}</Text>
                 <Pressable accessibilityRole="button" disabled={loadingProfile} onPress={() => setShowGuide(true)}>
                   <Text style={styles.guide}>How to order</Text>
                 </Pressable>
               </View>
+              {Boolean(restaurant.address) && (
+                <Text style={styles.info}>{restaurant.address}{'\n'}{restaurant.hours} · {restaurant.phone}</Text>
+              )}
+              {offline && <Text style={styles.info}>Offline menu · Pull down to retry</Text>}
               <View style={styles.row}>
                 <Text style={styles.heading}>Our menu</Text>
                 <Pressable accessibilityRole="button" disabled={loadingProfile} onPress={handleAccount}>
@@ -152,6 +177,7 @@ export default function HomeScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
+  info: { color: colors.text, lineHeight: 21 },
   profileRow: {
     flexDirection: 'row',
     alignItems: 'center',

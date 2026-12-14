@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Velvet Orbit · Restaurant admin</title>
+  <link rel="stylesheet" href="/admin/style.css">
+  <script src="/admin/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="orbit"></span> Velvet Orbit</div>
+    <button id="logout" hidden>Sign out</button>
+  </header>
+  <main>
+    <section id="login" class="glass">
+      <div class="cover"></div>
+      <form id="signIn">
+        <small>STAFF ACCESS</small>
+        <h1>Welcome back</h1>
+        <p>Sign in to manage your restaurant.</p>
+        <label>Email<input type="email" name="email" autocomplete="username" required></label>
+        <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
+        <button class="primary">Sign in</button>
+        <output role="alert"></output>
+      </form>
+    </section>
+
+    <section id="dashboard" hidden>
+      <div class="top">
+        <div><small>RESTAURANT ADMIN</small><h1 id="name"></h1><p id="location"></p></div>
+        <button id="editRestaurant">Restaurant details</button>
+      </div>
+      <div class="stats">
+        <article class="glass">Menu items<strong id="count"></strong></article>
+        <article class="glass">Available<strong id="active"></strong></article>
+        <article class="glass">Sold out<strong id="hiddenCount"></strong></article>
+      </div>
+      <div class="top">
+        <h2>Menu</h2>
+        <div class="actions">
+          <input type="search" id="search" placeholder="Find a dish or category" aria-label="Search menu">
+          <button class="primary" id="add">+ Add dish</button>
+        </div>
+      </div>
+      <p role="status" id="message"></p>
+      <div id="items"></div>
+    </section>
+  </main>
+
+  <template id="dishCard">
+    <article class="glass dish">
+      <img alt="">
+      <div class="data">
+        <div class="top"><small></small><span></span></div>
+        <h3></h3><p></p>
+        <div class="top"><strong></strong><button>Edit dish</button></div>
+      </div>
+    </article>
+  </template>
+
+  <dialog id="restaurantDialog">
+    <form id="restaurantForm">
+      <h2>Restaurant details</h2>
+      <label>Restaurant name<input name="name" maxlength="64" required></label>
+      <label>Street address<input name="address" maxlength="180" required></label>
+      <label>Phone number<input name="phone" type="tel" required></label>
+      <label>Opening hours<input name="hours" maxlength="100" placeholder="Mon–Sat, 9 am to 8 pm" required></label>
+      <output role="alert"></output>
+      <div class="actions"><button type="button" class="cancel">Cancel</button><button class="primary">Save details</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="dishDialog">
+    <form id="dishForm">
+      <h2 id="dishTitle">Add dish</h2>
+      <input type="hidden" name="id">
+      <label>Dish name<input name="name" maxlength="64" required></label>
+      <div class="pair">
+        <label>Category<input name="category" list="categories" maxlength="32" required></label>
+        <datalist id="categories"></datalist>
+        <label>Price in rand<input name="price" type="number" min="1" max="99999" required></label>
+      </div>
+      <label>Description<textarea rows="2" name="description" maxlength="300" required></textarea></label>
+      <div class="pair">
+        <label>Photo<select name="photo"></select></label>
+        <label>Meal options<select name="preset"></select></label>
+      </div>
+      <p>Meal options determine the sides, drinks, extras and ingredients customers can remove.</p>
+      <label class="toggle"><input type="checkbox" name="available" checked>Available to order</label>
+      <output role="alert"></output>
+      <div class="actions">
+        <button type="button" id="remove">Delete</button>
+        <button type="button" class="cancel">Cancel</button>
+        <button class="primary">Save dish</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
