@@ -1,0 +1,35 @@
+nav { display: inline-flex; background: #ffffff80; border-radius: 30px; padding: 5px; margin-top: 24px }
+nav button { background: transparent; border: none }
+nav [aria-pressed="true"] { background: #432478; color: white }
+#ordersPanel { margin-top: 24px }
+#reportMessage:not(:empty) { margin-top: 12px; color: #432478; font-weight: 600 }
+#report .stats { margin-bottom: 12px }
+#report .stats strong { font-size: clamp(19px,3vw,32px); overflow-wrap: anywhere }
+.charts { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 22px 0 36px }
+.charts article { padding: 24px; min-width: 0 }
+.charts p { font-size: 14px; margin-bottom: 18px }
+.bar { display: grid; grid-template-columns: 60px 1fr auto; align-items: center; gap: 12px; font-size: 14px; margin-top: 12px }
+.bar span { overflow-wrap: anywhere }
+#popular .bar { grid-template-columns: 44% 1fr auto }
+progress { appearance: none; width: 100%; min-width: 0; height: 12px; border: none; background: #e5dff0; border-radius: 12px; overflow: hidden }
+progress::-webkit-progress-bar { background: #e5dff0 }
+progress::-webkit-progress-value { background: linear-gradient(90deg,#53328e,#9969df); border-radius: 12px }
+#popular progress::-webkit-progress-value { background: linear-gradient(90deg,#a54464,#e49179) }
+progress::-moz-progress-bar { background: #6845a5 }
+#history { margin: 20px 0; display: grid; gap: 10px }
+.order { display: grid; grid-template-columns: 1fr 1.4fr 1fr 1fr auto; align-items: center; gap: 12px; padding: 16px 20px; border-radius: 20px; overflow-wrap: anywhere }
+.order time { display: block; font-size: 13px; color: #605474 }
+.status { border-radius: 18px; padding: 6px 12px; font-size: 13px; font-weight: 700; background: #e7dcfd; justify-self: start }
+.status[data-status="Delivered"] { background: #d0efe1; color: #165342 }
+.status[data-status="Cancelled"] { background: #ffdfdf; color: #88213e }
+#orderDetails { display: grid; gap: 8px; overflow-wrap: anywhere }
+#orderDetails h3 { margin-top: 10px; border-top: 1px solid #ded4ec; padding-top: 12px; font-size: 17px }
+#orderDetails p { font-size: 15px }
+@media (max-width: 800px) {
+  .charts { grid-template-columns: 1fr }
+  .order { grid-template-columns: 1fr 1fr }
+  .order button { grid-column: 1 / -1 }
+  #findOrder, #filterStatus { flex: 1; width: 160px }
+  .charts article { padding: 16px }
+  .bar { gap: 6px }
+}

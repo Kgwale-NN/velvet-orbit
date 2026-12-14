@@ -12,6 +12,7 @@ import { getProfile, signOut } from '../services/auth';
 import AuthScreen from './AuthScreen';
 import CartScreen from './CartScreen';
 import ItemScreen from './ItemScreen';
+import OrderHistoryScreen from './OrderHistoryScreen';
 import ProfileScreen from './ProfileScreen';
 import WelcomeScreen from './WelcomeScreen';
 
@@ -31,6 +32,7 @@ export default function HomeScreen() {
   const [restaurant, setRestaurant] = useState({ name: 'Velvet Orbit' });
   const [refreshing, setRefreshing] = useState(false);
   const [offline, setOffline] = useState(false);
+  const [showOrders, setShowOrders] = useState(false);
   const categories = ['All', ...new Set(menu.map(item => item.category))];
 
   async function refreshMenu() {
@@ -55,6 +57,7 @@ export default function HomeScreen() {
   }, [token]);
 
   function endSession() {
+    setShowOrders(false);
     setProfileToken(null);
     setSession(null);
   }
@@ -134,6 +137,9 @@ export default function HomeScreen() {
               {session && (
                 <View style={styles.profileRow}>
                   <Text style={styles.welcome}>Hello, {session.user.name}</Text>
+                  <Pressable accessibilityRole="button" disabled={loadingProfile} onPress={() => setShowOrders(true)}>
+                    <Text style={styles.guide}>My orders</Text>
+                  </Pressable>
                   <Pressable accessibilityRole="button" disabled={loadingProfile} onPress={openProfile}>
                     <Text style={styles.guide}>{loadingProfile ? 'Loading…' : 'My profile'}</Text>
                   </Pressable>
@@ -166,6 +172,9 @@ export default function HomeScreen() {
             setShowAuth(false);
           }} />
         )}
+        {session && showOrders && (
+          <OrderHistoryScreen token={token} onClose={() => setShowOrders(false)} onExpired={sessionExpired} />
+        )}
         {session && profileToken === token && (
           <ProfileScreen session={session} onClose={() => setProfileToken(null)}
             onSaved={profileSaved} onExpired={sessionExpired} />
@@ -180,13 +189,14 @@ const styles = StyleSheet.create({
   info: { color: colors.text, lineHeight: 21 },
   profileRow: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
     backgroundColor: colors.glass,
     borderRadius: 20,
     paddingHorizontal: 16,
     gap: 12,
   },
-  welcome: { flex: 1, fontSize: 17, color: colors.text },
+  welcome: { flex: 1, minWidth: 95, fontSize: 17, color: colors.text },
   cart: {
     backgroundColor: colors.glass,
     color: colors.plum,

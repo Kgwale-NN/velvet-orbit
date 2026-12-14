@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Velvet Orbit · Restaurant admin</title>
   <link rel="stylesheet" href="/admin/style.css">
+  <link rel="stylesheet" href="/admin/orders.css">
   <script src="/admin/app.js" defer></script>
+  <script src="/admin/orders.js" defer></script>
 </head>
 <body>
   <header>
@@ -31,6 +33,11 @@
         <div><small>RESTAURANT ADMIN</small><h1 id="name"></h1><p id="location"></p></div>
         <button id="editRestaurant">Restaurant details</button>
       </div>
+      <nav aria-label="Manage restaurant">
+        <button id="menuTab" aria-pressed="true">Menu</button>
+        <button id="orderTab" aria-pressed="false">Orders &amp; sales</button>
+      </nav>
+      <section id="menuPanel">
       <div class="stats">
         <article class="glass">Menu items<strong id="count"></strong></article>
         <article class="glass">Available<strong id="active"></strong></article>
@@ -45,8 +52,50 @@
       </div>
       <p role="status" id="message"></p>
       <div id="items"></div>
+      </section>
+      <section id="ordersPanel" hidden>
+        <div class="top">
+          <h2>Sales overview</h2>
+          <button id="refreshOrders">Refresh orders</button>
+        </div>
+        <p id="reportMessage" role="status"></p>
+        <div id="report" hidden>
+          <div class="stats">
+            <article class="glass">Total sales<strong id="sales"></strong></article>
+            <article class="glass">All orders<strong id="orderCount"></strong></article>
+            <article class="glass">In progress<strong id="pending"></strong></article>
+          </div>
+          <p>Demo sales include all orders except cancellations. Times are in South African Standard Time.</p>
+          <div class="charts">
+            <article class="glass"><h3>Daily sales</h3><p>Last 7 days · Rand</p><div id="daily"></div></article>
+            <article class="glass"><h3>Top dishes</h3><p>All time · Portions ordered</p><div id="popular"></div></article>
+          </div>
+          <div class="top">
+            <h2>Order history</h2>
+            <div class="actions">
+              <input id="findOrder" type="search" aria-label="Search orders" placeholder="Receipt, name or email">
+              <select id="filterStatus" aria-label="Filter by status">
+                <option value="">All statuses</option>
+                <option>Received</option><option>Preparing</option><option>Out for delivery</option>
+                <option>Delivered</option><option>Cancelled</option>
+              </select>
+            </div>
+          </div>
+          <div id="history"></div>
+        </div>
+      </section>
     </section>
   </main>
+
+  <dialog id="receipt">
+    <form id="statusForm">
+      <div class="top"><h2 id="orderNumber"></h2><button type="button" class="cancel">Close</button></div>
+      <div id="orderDetails"></div>
+      <label id="statusLabel">Next status<select id="nextStatus"></select></label>
+      <output role="alert"></output>
+      <button class="primary" id="saveStatus">Update status</button>
+    </form>
+  </dialog>
 
   <template id="dishCard">
     <article class="glass dish">

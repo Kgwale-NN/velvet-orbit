@@ -7,6 +7,8 @@ const files = new Map([
   ['/admin/', ['../admin/index.html', 'text/html']],
   ['/admin/style.css', ['../admin/style.css', 'text/css']],
   ['/admin/app.js', ['../admin/app.js', 'text/javascript']],
+  ['/admin/orders.js', ['../admin/orders.js', 'text/javascript']],
+  ['/admin/orders.css', ['../admin/orders.css', 'text/css']],
 ]);
 for (const item of menuItems) {
   files.set('/admin/photos/' + item.id, ['../mobile/assets/food/' + item.id + '.jpg', 'image/jpeg']);

@@ -6,7 +6,18 @@ A React Native restaurant ordering app and a separate dashboard for restaurant s
 
 ## Progress
 
-Section 10 adds a separate browser dashboard for restaurant staff. The dashboard, mobile menu and order checks use the same SQLite database. Payments are simulated. No real money moves or food is dispatched.
+Section 11 adds customer order history, admin sales charts and order status updates. The dashboard, mobile menu and orders share a local SQLite database. Payments are simulated. No real money moves or food is dispatched.
+
+## Track an order and check the charts
+
+1. Restart the server after updating the project. Place a demo order in the mobile app. Keep the receipt number.
+2. In the admin dashboard, select **Orders & sales**. Use **Refresh orders** to load new orders. Search by receipt number, customer name or email, or filter by status.
+3. Select **View order** to check the meals, extras, contact details and delivery address. Use **Update status** to move from Received to Preparing, then Out for delivery and Delivered. Staff can also cancel an active order after confirmation. Delivered and Cancelled are final.
+4. In the mobile app, sign in as the customer and tap **My orders**. Pull down to refresh. Customers only see their own receipts.
+
+The daily sales chart covers today and the previous six days in South African time. Total sales and the top five dishes cover all dates. Two burgers on one receipt count as two portions. Cancelled orders stay in history and the order count but contribute nothing to sales or dish rankings. Search and status filters affect only the history list.
+
+The server calculates the report in [history.mjs](server/history.mjs). The browser draws the charts in [orders.js](admin/orders.js). The mobile app displays receipts in [OrderHistoryScreen.js](mobile/src/screens/OrderHistoryScreen.js).
 
 ## Open the admin dashboard
 

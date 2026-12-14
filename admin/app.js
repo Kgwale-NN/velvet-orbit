@@ -16,6 +16,7 @@ for (const [id, label] of Object.entries(presets)) {
 }
 
 function resetScreen() {
+  resetOrders();
   clearTimeout(expiryTimer);
   token = '';
   catalog = null;

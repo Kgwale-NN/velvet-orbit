@@ -4,6 +4,7 @@ import { register, login, publicProfile, updateProfile } from './accounts.mjs';
 import { placeOrder } from './orders.mjs';
 import { changeCatalog, getCatalog } from './catalog.mjs';
 import { serveDashboard } from './dashboard.mjs';
+import { getOrders, changeStatus, summarise } from './history.mjs';
 
 function readForm(body) {
   const input = JSON.parse(body);
@@ -64,9 +65,18 @@ export function createApi(db) {
         const admin = db.prepare('SELECT uid FROM admins WHERE uid = ?').get(session.uid);
         if (!admin) return send(403, { error: 'This account does not have admin access.' });
         if (route === 'GET /admin/catalog') return send(200, getCatalog(db, true));
+        if (route === 'GET /admin/orders') {
+          const orders = getOrders(db);
+          return send(200, { orders, summary: summarise(orders) });
+        }
+        if (route === 'POST /admin/status') {
+          const result = changeStatus(db, form);
+          return send(result.error ? 400 : 200, result);
+        }
         const result = changeCatalog(db, route, form);
         return send(result.error ? 400 : 200, result);
       }
+      if (route === 'GET /orders') return send(200, { orders: getOrders(db, session.uid) });
       if (route === 'POST /orders') {
         const result = placeOrder(db, session.uid, form);
         return send(result.error ? 400 : 200, result);

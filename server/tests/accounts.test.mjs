@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createApi } from '../api.mjs';
 import { openDatabase } from '../database.mjs';
+import { summarise } from '../history.mjs';
 
 const customer = {
   name: 'Sam', surname: 'Sample', email: 'sam@example.com', password: 'example-only',
@@ -216,6 +217,59 @@ test('admin changes reach the public menu and order pricing, without changing ol
   assert.equal(api.db.prepare('SELECT total FROM orders').get().total, 52);
   api.db.prepare('DELETE FROM admins WHERE uid = ?').run(user.uid);
   assert.equal((await api.request('admin/restaurant', restaurant, token)).status, 403);
+});
+
+test('daily sales use South African midnight, include empty days and exclude cancellations', () => {
+  const now = Date.parse('2026-12-14T12:00:00Z');
+  const meals = [{ itemId: 'coffee', name: 'Iced latte', quantity: 2 }];
+  const entry = { status: 'Delivered', total: 70, meals };
+  const summary = summarise([
+    { ...entry, createdAt: '2026-12-13T21:59:00Z' },
+    { ...entry, createdAt: '2026-12-13T22:00:00Z', status: 'Received', total: 35,
+      meals: [{ ...meals[0], quantity: 1 }] },
+    { ...entry, createdAt: '2026-12-01T08:00:00Z' },
+    { ...entry, createdAt: '2026-12-14T09:00:00Z', status: 'Cancelled' },
+  ], now);
+  assert.equal(summary.count, 4);
+  assert.equal(summary.pending, 1);
+  assert.equal(summary.sales, 175);
+  assert.equal(summary.daily.length, 7);
+  assert.deepEqual(summary.daily.slice(-3), [
+    ['2026-12-12', 0], ['2026-12-13', 70], ['2026-12-14', 35],
+  ]);
+  assert.deepEqual(summary.popular, [{ name: 'Iced latte', quantity: 5 }]);
+  assert.equal(summarise([], now).sales, 0);
+});
+
+test('customers see their own receipts and only admins can change order status', async t => {
+  const api = await start(':memory:');
+  t.after(() => api.close());
+  const first = await api.request('register', customer);
+  const other = await api.request('register', { ...customer, email: 'staff@example.com' });
+  assert.equal((await api.request('orders')).status, 401);
+  await api.request('orders', order, first.token);
+  assert.deepEqual((await api.request('orders', undefined, other.token)).orders, []);
+  const change = { id: 1, previous: 'Received', status: 'Preparing' };
+  assert.equal((await api.request('admin/orders', undefined, first.token)).status, 403);
+  assert.equal((await api.request('admin/status', change, first.token)).status, 403);
+  api.db.prepare('INSERT INTO admins VALUES (?)').run(other.user.uid);
+  const report = await api.request('admin/orders', undefined, other.token);
+  assert.equal(report.summary.sales, 293);
+  assert.equal(report.summary.popular[0].quantity, 2);
+  assert.equal(report.orders[0].number, 'VO-00001');
+  const update = data => api.request('admin/status', data, other.token);
+  assert.equal((await update({ ...change, status: 'Delivered' })).status, 400);
+  assert.equal((await update(change)).status, 'Preparing');
+  assert.equal((await update(change)).status, 400);
+  const history = await api.request('orders', undefined, first.token);
+  assert.equal(history.orders[0].status, 'Preparing');
+  assert.equal(history.orders[0].meals[0].extras[0].name, 'Extra cheddar');
+  await update({ id: 1, previous: 'Preparing', status: 'Cancelled' });
+  assert.equal((await update({ id: 1, previous: 'Cancelled', status: 'Preparing' })).status, 400);
+  const after = await api.request('admin/orders', undefined, other.token);
+  assert.equal(after.summary.sales, 0);
+  assert.equal(after.summary.count, 1);
+  assert.deepEqual(after.summary.popular, []);
 });
 
 test('accounts and orders survive a server restart', async t => {
