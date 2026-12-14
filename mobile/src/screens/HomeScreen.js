@@ -16,6 +16,14 @@ export default function HomeScreen() {
   const [category, setCategory] = useState('All');
   const [selectedItem, setSelectedItem] = useState(null);
   const [showGuide, setShowGuide] = useState(false);
+  const [cart, setCart] = useState([]);
+
+  function addToCart(meal) {
+    setCart(current => [...current, meal]);
+    setSelectedItem(null);
+  }
+
+  const itemCount = cart.reduce((count, meal) => count + meal.quantity, 0);
 
   const visibleItems = category === 'All'
     ? menu
@@ -46,9 +54,14 @@ export default function HomeScreen() {
           )}
         />
         {selectedItem && (
-          <ItemScreen item={selectedItem} onClose={() => setSelectedItem(null)} />
+          <ItemScreen item={selectedItem} onClose={() => setSelectedItem(null)} onAdd={addToCart} />
         )}
         {showGuide && <WelcomeScreen onClose={() => setShowGuide(false)} />}
+        {itemCount > 0 && (
+          <Text accessibilityLiveRegion="polite" style={styles.cart}>
+            {itemCount} {itemCount === 1 ? 'item' : 'items'} in your cart
+          </Text>
+        )}
       </SafeAreaView>
     </LinearGradient>
   );
@@ -56,6 +69,13 @@ export default function HomeScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
+  cart: {
+    backgroundColor: colors.glass,
+    color: colors.plum,
+    textAlign: 'center',
+    fontWeight: '700',
+    padding: 16,
+  },
   menu: { paddingHorizontal: 18, paddingBottom: 24, gap: 14 },
   row: {
     flexDirection: 'row',

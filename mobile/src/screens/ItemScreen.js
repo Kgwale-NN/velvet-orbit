@@ -1,20 +1,80 @@
-import { Modal, ScrollView, StyleSheet, Text } from 'react-native';
+import { useState } from 'react';
+import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import AppButton from '../components/AppButton';
 import FoodCard from '../components/FoodCard';
+import GlassCard from '../components/GlassCard';
+import OptionGroup from '../components/OptionGroup';
+import QuantitySelector from '../components/QuantitySelector';
 import { colors } from '../theme/colors';
+import { getUnitPrice } from '../utils/pricing';
 
-export default function ItemScreen({ item, onClose }) {
+export default function ItemScreen({ item, onClose, onAdd }) {
+  const [side, setSide] = useState(item.sides?.[0]);
+  const [drink, setDrink] = useState(item.drinks?.[0]);
+  const [extras, setExtras] = useState([]);
+  const [removed, setRemoved] = useState([]);
+  const [quantity, setQuantity] = useState(1);
+
+  const unitPrice = getUnitPrice(item, drink, extras);
+  const total = unitPrice * quantity;
+
+  function addToCart() {
+    onAdd({ item, side, drink, extras, removed, quantity, unitPrice });
+  }
+
   return (
     <Modal animationType="slide" onRequestClose={onClose}>
       <LinearGradient colors={colors.background} style={styles.screen}>
         <SafeAreaView style={styles.screen}>
-          <ScrollView contentContainerStyle={styles.content}>
-            <Text style={styles.heading}>{item.category}</Text>
+          <Pressable accessibilityRole="button" onPress={onClose}>
+            <Text style={styles.back}>‹  Back to menu</Text>
+          </Pressable>
+          <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
             <FoodCard item={item} />
-            <AppButton title="Back to menu" onPress={onClose} />
+            <GlassCard>
+              {item.sides && (
+                <OptionGroup
+                  title="Choose one side · Included"
+                  options={item.sides}
+                  selected={side}
+                  onChange={setSide}
+                />
+              )}
+              {item.drinks && (
+                <OptionGroup
+                  title="Choose a drink"
+                  options={item.drinks}
+                  selected={drink}
+                  onChange={setDrink}
+                />
+              )}
+              <OptionGroup
+                title="Add extras"
+                options={item.extras}
+                selected={extras}
+                onChange={setExtras}
+                multiple
+              />
+              {item.removable && (
+                <OptionGroup
+                  title="Remove ingredients"
+                  options={item.removable}
+                  selected={removed}
+                  onChange={setRemoved}
+                  multiple
+                />
+              )}
+            </GlassCard>
           </ScrollView>
+          <View style={styles.footer}>
+            <View style={styles.row}>
+              <Text style={styles.price}>R{unitPrice} each</Text>
+              <QuantitySelector quantity={quantity} onChange={setQuantity} />
+            </View>
+            <AppButton title={`Add to cart · R${total}`} onPress={addToCart} />
+          </View>
         </SafeAreaView>
       </LinearGradient>
     </Modal>
@@ -24,5 +84,20 @@ export default function ItemScreen({ item, onClose }) {
 const styles = StyleSheet.create({
   screen: { flex: 1 },
   content: { padding: 20, gap: 18 },
-  heading: { color: colors.text, fontSize: 32, fontWeight: '800' },
+  back: { color: colors.plum, fontSize: 17, fontWeight: '700', padding: 16 },
+  footer: {
+    backgroundColor: colors.glass,
+    borderTopWidth: 1,
+    borderColor: colors.white,
+    padding: 16,
+    gap: 12,
+  },
+  row: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    gap: 8,
+  },
+  price: { color: colors.text, fontSize: 18, fontWeight: '700' },
 });

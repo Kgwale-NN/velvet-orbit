@@ -6,7 +6,7 @@ A React Native restaurant ordering app and a separate dashboard for restaurant s
 
 ## Progress
 
-Section 3 adds a public menu with six sample dishes. Choose a category, then tap **View item** to see a dish. Customisation and the cart come in later sections.
+Section 4 lets guests customise all six dishes and add them to a cart. The menu shows the number of items. The cart lives in memory and resets when the app reloads. Viewing and editing the cart comes in Section 5.
 
 ## Run the mobile app
 
@@ -41,6 +41,17 @@ menu.filter(item => item.category === category)
 ```
 
 The home screen uses a `FlatList` to show one [FoodCard](mobile/src/components/FoodCard.js) per matching dish. [ItemScreen.js](mobile/src/screens/ItemScreen.js) reuses that card without the **View item** button.
+
+## Try a custom order
+
+1. Open the smoky beef burger. Chips are included. Choose garden salad instead and the price stays R95.
+2. Leave **No drink** selected. Pick **Extra cheddar** and remove lettuce. Each burger now costs R107.
+3. Tap **+** once. **Add to cart** shows R214 because both burgers get the same extras.
+4. Add them and check the menu shows two items. Open the burger again to start a fresh order.
+
+[OptionGroup.js](mobile/src/components/OptionGroup.js) lets you choose one side or drink. With `multiple` turned on, you can pick several extras or ingredients to remove. Tap a selected extra again to undo it.
+
+[pricing.js](mobile/src/utils/pricing.js) adds the drink and extras to the base price once per meal. [QuantitySelector.js](mobile/src/components/QuantitySelector.js) changes the number of meals. The item screen multiplies those two numbers to show the total.
 
 Photos are included under the [Unsplash License](https://unsplash.com/license). Original images include [burger](https://images.unsplash.com/photo-1568901346375-23c9450c58cd), [pizza](https://images.unsplash.com/photo-1574071318508-1cdbab80d002), [fries](https://images.unsplash.com/photo-1573080496219-bb080dd4f877), [cake](https://images.unsplash.com/photo-1578985545062-69928b1d9587), [coffee](https://images.unsplash.com/photo-1461023058943-07fcbe16d735), [salad](https://images.unsplash.com/photo-1512621776951-a57141f2eefd).
 
