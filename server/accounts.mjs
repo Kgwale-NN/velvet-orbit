@@ -1,7 +1,6 @@
 import { randomBytes, randomUUID, scrypt, timingSafeEqual } from 'node:crypto';
 import { promisify } from 'node:util';
-import { validateAccount } from '../mobile/src/utils/validateAccount.js';
-import { testCards } from '../mobile/src/data/testCards.js';
+import { validateAccount, validateProfile } from '../mobile/src/utils/validateAccount.js';
 
 const hashPassword = promisify(scrypt);
 
@@ -17,9 +16,6 @@ export function publicProfile(user) {
 export async function register(db, form) {
   const error = validateAccount(form, true);
   if (error) return { error };
-  if (!testCards.some(card => card.id === form.cardId)) {
-    return { error: 'Choose one of the demo cards.' };
-  }
 
   const uid = randomUUID();
   const salt = randomBytes(16).toString('hex');
@@ -43,5 +39,22 @@ export async function login(db, form) {
   if (!user || !timingSafeEqual(hash, Buffer.from(user.passwordHash, 'hex'))) {
     return { error: 'Incorrect email or password.' };
   }
+  return { user: publicProfile(user) };
+}
+
+export function updateProfile(db, uid, form) {
+  const error = validateProfile(form);
+  if (error) return { error };
+
+  const taken = db.prepare('SELECT uid FROM users WHERE email = ? AND uid != ?')
+    .get(form.email, uid);
+  if (taken) return { error: 'That email is already in use.' };
+
+  db.prepare(`
+    UPDATE users SET email = ?, name = ?, surname = ?, phone = ?, address = ?, cardId = ?
+    WHERE uid = ?
+  `).run(form.email, form.name.trim(), form.surname.trim(), form.phone.trim(),
+    form.address.trim(), form.cardId, uid);
+  const user = db.prepare('SELECT * FROM users WHERE uid = ?').get(uid);
   return { user: publicProfile(user) };
 }

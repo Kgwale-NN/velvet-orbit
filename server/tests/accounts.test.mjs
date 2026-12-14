@@ -66,6 +66,51 @@ test('registration, duplicate email, login, private account and logout', async t
   assert.equal((await api.request('me', undefined, result.token)).status, 401);
 });
 
+test('profile changes keep the same UID and use the new login email', async t => {
+  const api = await start(':memory:');
+  t.after(() => api.close());
+  const first = await api.request('register', customer);
+  const changes = {
+    name: 'Alex', surname: 'Tester', email: 'alex@example.com',
+    phone: '0987654321', address: '25 Example Street', cardId: 'test-mastercard',
+  };
+  const saved = await api.request('me', changes, first.token);
+  assert.deepEqual(saved.user, { uid: first.user.uid, ...changes });
+  assert.deepEqual((await api.request('me', undefined, first.token)).user, saved.user);
+  assert.equal((await api.request('login', customer)).status, 400);
+  const signedIn = await api.request('login', { email: changes.email, password: customer.password });
+  assert.deepEqual(signedIn.user, saved.user);
+});
+
+test('only the session owner can change their profile', async t => {
+  const api = await start(':memory:');
+  t.after(() => api.close());
+  const first = await api.request('register', customer);
+  const second = await api.request('register', { ...customer, email: 'other@example.com' });
+  assert.equal((await api.request('me', customer)).status, 401);
+  const changes = { ...first.user, uid: second.user.uid, name: 'Updated' };
+  const saved = await api.request('me', changes, first.token);
+  assert.deepEqual(saved.user, { ...first.user, name: 'Updated' });
+  assert.deepEqual((await api.request('me', undefined, second.token)).user, second.user);
+  await api.request('logout', {}, first.token);
+  assert.equal((await api.request('me', customer, first.token)).status, 401);
+});
+
+test('invalid profile changes leave saved details untouched', async t => {
+  const api = await start(':memory:');
+  t.after(() => api.close());
+  const first = await api.request('register', customer);
+  await api.request('register', { ...customer, email: 'other@example.com' });
+  for (const invalid of [
+    { email: ' OTHER@example.com ' }, { email: 'oops' }, { phone: 'letters' },
+    { name: ' ' }, { surname: '' }, { address: '' }, { cardId: 'invalid' },
+  ]) {
+    const response = await api.request('me', { ...first.user, ...invalid }, first.token);
+    assert.equal(response.status, 400);
+  }
+  assert.deepEqual((await api.request('me', undefined, first.token)).user, first.user);
+});
+
 test('the same account can sign in after restarting the server', async t => {
   const folder = mkdtempSync(join(tmpdir(), 'velvet-test-'));
   const file = join(folder, 'test.sqlite');

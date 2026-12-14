@@ -1,6 +1,6 @@
 import { createServer } from 'node:http';
 import { randomBytes } from 'node:crypto';
-import { register, login, publicProfile } from './accounts.mjs';
+import { register, login, publicProfile, updateProfile } from './accounts.mjs';
 
 function readForm(body) {
   const input = JSON.parse(body);
@@ -24,7 +24,8 @@ export function createApi(db) {
 
     try {
       const route = request.method + ' ' + request.url;
-      if (route === 'POST /register' || route === 'POST /login') {
+      let form;
+      if (['POST /register', 'POST /login', 'POST /me'].includes(route)) {
         if (!request.headers['content-type']?.startsWith('application/json')) {
           return send(415, { error: 'Send JSON.' });
         }
@@ -34,7 +35,10 @@ export function createApi(db) {
           body += chunk;
           if (body.length > 8192) return send(413, { error: 'Please shorten your details.' });
         }
-        const form = readForm(body);
+        form = readForm(body);
+      }
+
+      if (route === 'POST /register' || route === 'POST /login') {
         const result = route === 'POST /register' ? await register(db, form) : await login(db, form);
         if (result.error) return send(400, result);
 
@@ -56,6 +60,11 @@ export function createApi(db) {
       if (route === 'GET /me') {
         const user = db.prepare('SELECT * FROM users WHERE uid = ?').get(session.uid);
         return send(200, { user: publicProfile(user) });
+      }
+      if (route === 'POST /me') {
+        // Only the signed-in session decides which account is updated.
+        const result = updateProfile(db, session.uid, form);
+        return send(result.error ? 400 : 200, result);
       }
       send(404, { error: 'Page not found.' });
     } catch (error) {

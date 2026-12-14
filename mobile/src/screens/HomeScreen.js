@@ -7,10 +7,11 @@ import FoodCard from '../components/FoodCard';
 import { menu } from '../data/menu';
 import { colors } from '../theme/colors';
 import { addMeal } from '../utils/cart';
-import { signOut } from '../services/auth';
+import { getProfile, signOut } from '../services/auth';
 import AuthScreen from './AuthScreen';
 import CartScreen from './CartScreen';
 import ItemScreen from './ItemScreen';
+import ProfileScreen from './ProfileScreen';
 import WelcomeScreen from './WelcomeScreen';
 
 // A Set keeps one copy of each category, even when several meals share it.
@@ -24,19 +25,48 @@ export default function HomeScreen() {
   const [showCart, setShowCart] = useState(false);
   const [session, setSession] = useState(null);
   const [showAuth, setShowAuth] = useState(false);
+  const [profileToken, setProfileToken] = useState(null);
+  const [loadingProfile, setLoadingProfile] = useState(false);
+  const token = session?.token;
 
   useEffect(() => {
-    if (!session) return;
-    const timer = setTimeout(() => setSession(null), 60 * 60 * 1000);
+    if (!token) return;
+    const timer = setTimeout(endSession, 60 * 60 * 1000);
     return () => clearTimeout(timer);
-  }, [session]);
+  }, [token]);
+
+  function endSession() {
+    setProfileToken(null);
+    setSession(null);
+  }
+
+  function sessionExpired() {
+    endSession();
+    Alert.alert('Session ended', 'Please sign in again.');
+  }
+
+  async function openProfile() {
+    setLoadingProfile(true);
+    const result = await getProfile(token);
+    setLoadingProfile(false);
+    if (result.expired) return sessionExpired();
+    if (!result.user) return Alert.alert('Cannot open profile', result.error);
+    setSession(current => current?.token === token ? { ...current, user: result.user } : current);
+    setProfileToken(token);
+  }
+
+  function profileSaved(user) {
+    setSession(current => current?.token === token ? { ...current, user } : current);
+    setProfileToken(null);
+    Alert.alert('Profile saved', 'Your details have been updated.');
+  }
 
   function handleAccount() {
     if (!session) {
       setShowAuth(true);
       return;
     }
-    setSession(null);
+    endSession();
     signOut(session.token).then(result => {
       if (result.error) Alert.alert('Signed out on this device', result.error);
     });
@@ -65,29 +95,36 @@ export default function HomeScreen() {
             <View>
               <View style={styles.row}>
                 <Text style={styles.brand}>VELVET ORBIT</Text>
-                <Pressable accessibilityRole="button" onPress={() => setShowGuide(true)}>
+                <Pressable accessibilityRole="button" disabled={loadingProfile} onPress={() => setShowGuide(true)}>
                   <Text style={styles.guide}>How to order</Text>
                 </Pressable>
               </View>
               <View style={styles.row}>
                 <Text style={styles.heading}>Our menu</Text>
-                <Pressable accessibilityRole="button" onPress={handleAccount}>
+                <Pressable accessibilityRole="button" disabled={loadingProfile} onPress={handleAccount}>
                   <Text style={styles.guide}>{session ? 'Sign out' : 'Sign in'}</Text>
                 </Pressable>
               </View>
-              {session && <Text style={styles.welcome}>Hello, {session.user.name}</Text>}
+              {session && (
+                <View style={styles.profileRow}>
+                  <Text style={styles.welcome}>Hello, {session.user.name}</Text>
+                  <Pressable accessibilityRole="button" disabled={loadingProfile} onPress={openProfile}>
+                    <Text style={styles.guide}>{loadingProfile ? 'Loading…' : 'My profile'}</Text>
+                  </Pressable>
+                </View>
+              )}
               <CategoryFilter categories={categories} selected={category} onSelect={setCategory} />
             </View>
           }
           renderItem={({ item }) => (
-            <FoodCard item={item} onView={setSelectedItem} />
+            <FoodCard item={item} onView={loadingProfile ? undefined : setSelectedItem} />
           )}
         />
         {selectedItem && (
           <ItemScreen item={selectedItem} onClose={() => setSelectedItem(null)} onSave={addToCart} />
         )}
         {showGuide && <WelcomeScreen onClose={() => setShowGuide(false)} />}
-        <Pressable accessibilityRole="button" onPress={() => setShowCart(true)}>
+        <Pressable accessibilityRole="button" disabled={loadingProfile} onPress={() => setShowCart(true)}>
           <Text accessibilityLiveRegion="polite" style={styles.cart}>
             View cart · {itemCount} {itemCount === 1 ? 'item' : 'items'}
           </Text>
@@ -102,6 +139,10 @@ export default function HomeScreen() {
             setShowAuth(false);
           }} />
         )}
+        {session && profileToken === token && (
+          <ProfileScreen session={session} onClose={() => setProfileToken(null)}
+            onSaved={profileSaved} onExpired={sessionExpired} />
+        )}
       </SafeAreaView>
     </LinearGradient>
   );
@@ -109,7 +150,15 @@ export default function HomeScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  welcome: { fontSize: 17, color: colors.text },
+  profileRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: colors.glass,
+    borderRadius: 20,
+    paddingHorizontal: 16,
+    gap: 12,
+  },
+  welcome: { flex: 1, fontSize: 17, color: colors.text },
   cart: {
     backgroundColor: colors.glass,
     color: colors.plum,

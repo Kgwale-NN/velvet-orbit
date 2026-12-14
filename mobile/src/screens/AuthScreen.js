@@ -5,8 +5,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import AppButton from '../components/AppButton';
 import FormField from '../components/FormField';
 import GlassCard from '../components/GlassCard';
-import OptionGroup from '../components/OptionGroup';
-import { testCards } from '../data/testCards';
+import ProfileFields from '../components/ProfileFields';
 import { register, signIn } from '../services/auth';
 import { colors } from '../theme/colors';
 import { validateAccount } from '../utils/validateAccount';
@@ -69,19 +68,7 @@ export default function AuthScreen({ onClose, onSuccess }) {
                 <FormField label={registering ? 'Password (8+ characters)' : 'Password'}
                   value={form.password} secureTextEntry autoCapitalize="none"
                   onChangeText={text => change('password', text)} />
-                {registering && (
-                  <>
-                    <FormField label="Name" value={form.name} onChangeText={text => change('name', text)} />
-                    <FormField label="Surname" value={form.surname} onChangeText={text => change('surname', text)} />
-                    <FormField label="Contact number" value={form.phone} keyboardType="phone-pad"
-                      onChangeText={text => change('phone', text)} />
-                    <FormField label="Delivery address" value={form.address} multiline
-                      onChangeText={text => change('address', text)} />
-                    <OptionGroup title="Choose a test card" options={testCards}
-                      selected={testCards.find(card => card.id === form.cardId)}
-                      onChange={card => change('cardId', card.id)} />
-                  </>
-                )}
+                {registering && <ProfileFields form={form} onChange={change} />}
                 {error !== '' && <Text accessibilityRole="alert" style={styles.error}>{error}</Text>}
                 <AppButton title={busy ? 'Please wait…' : title} disabled={busy} onPress={submit} />
                 <Pressable accessibilityRole="button" disabled={busy} onPress={switchMode}>

@@ -16,7 +16,9 @@ async function request(path, form, token) {
       body: form ? JSON.stringify(form) : undefined,
       signal: controller.signal,
     });
-    return await response.json();
+    const result = await response.json();
+    if (response.status === 401) return { ...result, expired: true };
+    return result;
   } catch {
     return { error: 'Cannot reach the account server. Check the server and network.' };
   } finally {
@@ -34,4 +36,12 @@ export function register(form) {
 
 export function signOut(token) {
   return request('/logout', {}, token);
+}
+
+export function getProfile(token) {
+  return request('/me', null, token);
+}
+
+export function saveProfile(token, form) {
+  return request('/me', form, token);
 }

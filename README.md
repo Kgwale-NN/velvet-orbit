@@ -6,7 +6,7 @@ A React Native restaurant ordering app and a separate dashboard for restaurant s
 
 ## Progress
 
-Section 6 adds email and password accounts. Guests can browse and fill a cart before signing in. The cart stays in memory until the app reloads. Profile editing and checkout are planned for Sections 7 and 8.
+Section 7 adds profile editing for signed-in customers. Guests can browse and fill a cart before signing in. The cart stays in memory until the app reloads. Checkout is planned for Section 8.
 
 ## Run the mobile app
 
@@ -45,6 +45,15 @@ Add a burger, tap **View cart**, then **Sign in to check out** and **New here? C
 - Accounts stay in `server/velvet.sqlite`, which Git ignores. A different computer will have its own database.
 
 Run `node server/tests/accounts.test.mjs` from the project root to test registration, login, session access and account persistence using temporary data.
+
+## Try editing your profile
+
+1. Sign in and tap **My profile** beside your greeting. Guests cannot open this screen.
+2. Change your name and tap **Cancel**. The greeting should stay the same.
+3. Open the profile again. Edit your name, surname, email, phone, delivery address or test card and tap **Save changes**.
+4. Sign out and back in. If you changed your email, use the new one with the same password.
+
+[ProfileScreen.js](mobile/src/screens/ProfileScreen.js) keeps a draft while you type. Registration and profile editing share [ProfileFields.js](mobile/src/components/ProfileFields.js). The server uses the signed-in session to find your account. Changing your email keeps your user ID the same.
 
 ## Try the first screen
 
