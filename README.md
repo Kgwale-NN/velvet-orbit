@@ -1,39 +1,27 @@
 # Velvet Orbit
 
-A React Native restaurant ordering app and a separate dashboard for restaurant staff.
+**Task 5 · React Native restaurant app**
 
-[Open the screen designs](docs/design.svg) · [Read the build plan](docs/plan.md)
+Browse a menu, customise a meal, place a demo order and follow its delivery. Restaurant staff can manage the menu and review sales in a separate browser dashboard.
 
-## Progress
+[Design and navigation](docs/design.md) · [Build plan](docs/plan.md) · [Assessment walkthrough](docs/submission.md)
 
-Section 11 adds customer order history, admin sales charts and order status updates. The dashboard, mobile menu and orders share a local SQLite database. Payments are simulated. No real money moves or food is dispatched.
+![Velvet Orbit menu, meal customisation and checkout sketches](docs/design.svg)
 
-## Track an order and check the charts
+## Before you start
 
-1. Restart the server after updating the project. Place a demo order in the mobile app. Keep the receipt number.
-2. In the admin dashboard, select **Orders & sales**. Use **Refresh orders** to load new orders. Search by receipt number, customer name or email, or filter by status.
-3. Select **View order** to check the meals, extras, contact details and delivery address. Use **Update status** to move from Received to Preparing, then Out for delivery and Delivered. Staff can also cancel an active order after confirmation. Delivered and Cancelled are final.
-4. In the mobile app, sign in as the customer and tap **My orders**. Pull down to refresh. Customers only see their own receipts.
+- The mobile app uses Expo and JavaScript. The browser dashboard and mobile app share a local Node.js server and SQLite database.
+- Use made-up details and a unique test password. Payments are simulated. No money moves or food is dispatched.
+- Install Node.js 24 with npm. Download the repository or run the following commands in a terminal.
 
-The daily sales chart covers today and the previous six days in South African time. Total sales and the top five dishes cover all dates. Two burgers on one receipt count as two portions. Cancelled orders stay in history and the order count but contribute nothing to sales or dish rankings. Search and status filters affect only the history list.
-
-The server calculates the report in [history.mjs](server/history.mjs). The browser draws the charts in [orders.js](admin/orders.js). The mobile app displays receipts in [OrderHistoryScreen.js](mobile/src/screens/OrderHistoryScreen.js).
-
-## Open the admin dashboard
-
-1. Start or restart the server with `node server/start.mjs`. Register a demo account in the mobile app using the instructions below.
-2. In a second terminal at the project root, run `node server/admin.mjs grant staff@example.com`. Replace the example email with the email of the account you registered. Only grant access to a trusted account you control.
-3. Open [the local dashboard](http://127.0.0.1:4000/admin) and sign in with that account. If the server is bound to your Wi-Fi address, use that address instead of 127.0.0.1.
-4. Choose **Restaurant details** to enter the name, address, phone and opening hours. Choose **Add dish** or **Edit dish** to set a name, description, category and whole rand price. Pick one of six built-in photos and a meal option set. Uncheck **Available to order** to hide a sold-out dish. Delete removes a dish while keeping past receipts.
-5. Pull down on the phone menu to refresh. When offline, the phone can display a previous or starter menu. Checkout checks the current database prices and availability before saving an order.
-
-To remove access, run `node server/admin.mjs revoke staff@example.com` with the registered email. The server checks the admin role on every dashboard data request. There is no default admin account. Refreshing the dashboard signs you out of the page.
-
-The [admin folder](admin/) holds the page, styling and button actions. [catalog.mjs](server/catalog.mjs) creates the first menu and handles edits. The app loads public dishes from `GET /menu`. The dashboard uses `GET /admin/catalog` to see sold-out dishes as well.
+```sh
+git clone https://github.com/Kgwale-NN/velvet-orbit.git
+cd velvet-orbit
+```
 
 ## Run the mobile app
 
-Install Node.js 24 with npm. In a terminal at the project root, start the local server and leave it running.
+In a terminal at the project root, start the local server and leave it running.
 
 ```sh
 node server/start.mjs
@@ -57,6 +45,29 @@ Use only made-up information and a unique demo password. This local development 
 2. Stop the server with Ctrl+C. Replace the example address in `$env:HOST = "192.168.1.20"` with your computer's address and run that command in PowerShell. Run `node server/start.mjs` again in that terminal.
 3. Create `mobile/.env.local` with the line `EXPO_PUBLIC_API_URL=http://192.168.1.20:4000` using the same address. Restart Expo and scan the QR code with a compatible Expo Go app.
 4. Stop the development server after testing. Remove the local URL override when switching back to the emulator.
+
+## Open the admin dashboard
+
+1. Start or restart the server with `node server/start.mjs`. Register a demo account in the mobile app using **Sign in** and **New here? Create account**.
+2. In a second terminal at the project root, run `node server/admin.mjs grant staff@example.com`. Replace the example email with the email of the account you registered. Only grant access to a trusted account you control.
+3. Open [the local dashboard](http://127.0.0.1:4000/admin) and sign in with that account. If the server is bound to your Wi-Fi address, use that address instead of 127.0.0.1.
+4. Choose **Restaurant details** to enter the name, address, phone and opening hours. Choose **Add dish** or **Edit dish** to set a name, description, category and whole rand price. Pick one of six built-in photos and a meal option set. Uncheck **Available to order** to hide a sold-out dish. Delete removes a dish while keeping past receipts.
+5. Pull down on the phone menu to refresh. When offline, the phone can display a previous or starter menu. Checkout checks the current database prices and availability before saving an order.
+
+To remove access, run `node server/admin.mjs revoke staff@example.com` with the registered email. The server checks the admin role on every dashboard data request. There is no default admin account. Refreshing the dashboard signs you out of the page.
+
+The [admin folder](admin/) holds the page, styling and button actions. [catalog.mjs](server/catalog.mjs) creates the first menu and handles edits. The app loads public dishes from `GET /menu`. The dashboard uses `GET /admin/catalog` to see sold-out dishes as well.
+
+## Track an order and check the charts
+
+1. Restart the server after updating the project. Place a demo order in the mobile app. Keep the receipt number.
+2. In the admin dashboard, select **Orders & sales**. Use **Refresh orders** to load new orders. Search by receipt number, customer name or email, or filter by status.
+3. Select **View order** to check the meals, extras, contact details and delivery address. Use **Update status** to move from Received to Preparing, then Out for delivery and Delivered. Staff can also cancel an active order after confirmation. Delivered and Cancelled are final.
+4. In the mobile app, sign in as the customer and tap **My orders**. Pull down to refresh. Customers only see their own receipts.
+
+The daily sales chart covers today and the previous six days in South African time. Total sales and the top five dishes cover all dates. Two burgers on one receipt count as two portions. Cancelled orders stay in history and the order count but contribute nothing to sales or dish rankings. Search and status filters affect only the history list.
+
+The server calculates the report in [history.mjs](server/history.mjs). The browser draws the charts in [orders.js](admin/orders.js). The mobile app displays receipts in [OrderHistoryScreen.js](mobile/src/screens/OrderHistoryScreen.js).
 
 ## Try registration and login
 
@@ -139,7 +150,7 @@ Run `node mobile/tests/cart.test.mjs` from the project folder with Node.js 24 to
 
 If the connection drops, retry with the same details before reloading the app. The app remembers the pending request in memory so the server can return the original receipt. Restarting the app clears the cart and pending request. Saved orders stay in the local database.
 
-Run `node --test server/tests/accounts.test.mjs mobile/tests/cart.test.mjs` from the project root to check accounts, cart calculations and order submission using test data.
+Run `node --test server/tests/accounts.test.mjs mobile/tests/cart.test.mjs` from the project root to check accounts, cart calculations, orders, admin access and reports using test data.
 
 [CheckoutScreen.js](mobile/src/screens/CheckoutScreen.js) keeps the address and card in its own local state. It uses the same [MealChoices](mobile/src/components/MealChoices.js) and [total calculation](mobile/src/utils/cart.js) as the cart.
 
@@ -147,7 +158,7 @@ Run `node --test server/tests/accounts.test.mjs mobile/tests/cart.test.mjs` from
 
 Think of a screen as a whole page and a component as a piece you can use again. For example, the menu can use the same food card for every dish. Each card gets its own photo, name, description and price.
 
-We will add these folders as we build.
+Each folder has a specific job.
 
 | Folder | What belongs here |
 | --- | --- |
@@ -156,8 +167,8 @@ We will add these folders as we build.
 | mobile/src/components/ | Reusable pieces such as buttons and food cards |
 | mobile/src/data/ | Sample menu items |
 | mobile/src/theme/ | Colours, spacing and text styles |
-| mobile/src/services/ | Code that talks to the database |
-| server/ | Local account server and SQLite database |
+| mobile/src/services/ | Requests to the local server |
+| server/ | Accounts, menu, orders, reports and SQLite database |
 | mobile/src/utils/ | Small calculations such as order totals |
 | mobile/assets/ | Local pictures and icons |
 | admin/ | Separate staff dashboard |

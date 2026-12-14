@@ -272,6 +272,39 @@ test('customers see their own receipts and only admins can change order status',
   assert.deepEqual(after.summary.popular, []);
 });
 
+test('a customer order reaches the dashboard, delivery and private history', async t => {
+  const api = await start(':memory:');
+  t.after(() => api.close());
+  const buyer = await api.request('register', customer);
+  const staff = await api.request('register', { ...customer, email: 'staff@example.com' });
+  api.db.prepare('INSERT INTO admins VALUES (?)').run(staff.user.uid);
+
+  // Two burgers with cheddar and one iced latte cost 2 × (95 + 12) + 35.
+  const meals = [{ ...order.meals[0], drink: 'No drink' }, order.meals[1]];
+  const placed = await api.request('orders', { ...order, meals, total: 249 }, buyer.token);
+  assert.equal(placed.status, 200);
+  const report = await api.request('admin/orders', undefined, staff.token);
+  assert.equal(report.summary.sales, 249);
+  assert.equal(report.summary.pending, 1);
+  assert.equal(report.orders[0].number, placed.order.number);
+  assert.deepEqual(report.summary.popular.map(dish => dish.quantity), [2, 1]);
+
+  let previous = 'Received';
+  for (const status of ['Preparing', 'Out for delivery', 'Delivered']) {
+    const update = { id: report.orders[0].id, previous, status };
+    await api.request('admin/status', update, staff.token);
+    const history = await api.request('orders', undefined, buyer.token);
+    assert.equal(history.orders[0].status, status);
+    previous = status;
+  }
+
+  const final = await api.request('admin/orders', undefined, staff.token);
+  assert.equal(final.summary.pending, 0);
+  assert.equal(final.summary.sales, 249);
+  assert.deepEqual(final.orders[0].nextSteps, []);
+  assert.deepEqual((await api.request('orders', undefined, staff.token)).orders, []);
+});
+
 test('accounts and orders survive a server restart', async t => {
   const folder = mkdtempSync(join(tmpdir(), 'velvet-test-'));
   const file = join(folder, 'test.sqlite');

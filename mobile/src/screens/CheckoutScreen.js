@@ -55,7 +55,9 @@ export default function CheckoutScreen({ cart, user, token, pendingOrder, onClos
               <Pressable accessibilityRole="button" disabled={busy} onPress={onClose}>
                 <Text style={styles.link}>‹  Back to cart</Text>
               </Pressable>
-              <ScrollView pointerEvents={busy ? 'none' : 'auto'} style={styles.screen} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+              <ScrollView pointerEvents={busy ? 'none' : 'auto'} style={styles.screen}
+                contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled"
+                keyboardDismissMode="on-drag">
                 <Text style={styles.heading}>Checkout</Text>
                 <GlassCard>
                   <Text style={styles.title}>Delivery</Text>

@@ -212,7 +212,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingVertical: 10,
   },
-  brand: { color: colors.plum, fontWeight: '800', letterSpacing: 3 },
+  brand: { flexShrink: 1, color: colors.plum, fontWeight: '800', letterSpacing: 3 },
   guide: { color: colors.plum, paddingVertical: 14, fontWeight: '600' },
   heading: { color: colors.text, fontSize: 38, fontWeight: '800' },
 });
