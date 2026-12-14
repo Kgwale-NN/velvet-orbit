@@ -6,7 +6,7 @@ A React Native restaurant ordering app and a separate dashboard for restaurant s
 
 ## Progress
 
-Section 4 lets guests customise all six dishes and add them to a cart. The menu shows the number of items. The cart lives in memory and resets when the app reloads. Viewing and editing the cart comes in Section 5.
+Section 5 adds a shopping cart. Guests can edit meals, change quantities, remove a meal or clear the cart. Checkout shows a sign-in reminder. Accounts and checkout are planned for later sections. The cart stays in memory until the app reloads.
 
 ## Run the mobile app
 
@@ -54,6 +54,16 @@ The home screen uses a `FlatList` to show one [FoodCard](mobile/src/components/F
 [pricing.js](mobile/src/utils/pricing.js) adds the drink and extras to the base price once per meal. [QuantitySelector.js](mobile/src/components/QuantitySelector.js) changes the number of meals. The item screen multiplies those two numbers to show the total.
 
 Photos are included under the [Unsplash License](https://unsplash.com/license). Original images include [burger](https://images.unsplash.com/photo-1568901346375-23c9450c58cd), [pizza](https://images.unsplash.com/photo-1574071318508-1cdbab80d002), [fries](https://images.unsplash.com/photo-1573080496219-bb080dd4f877), [cake](https://images.unsplash.com/photo-1578985545062-69928b1d9587), [coffee](https://images.unsplash.com/photo-1461023058943-07fcbe16d735), [salad](https://images.unsplash.com/photo-1512621776951-a57141f2eefd).
+
+## Try the cart
+
+1. Add two burgers with extra cheddar and one plain burger. Tap **View cart**. The two entries should total R309.
+2. Tap **Edit meal** on the plain burger. Add bacon, then tap **Back to cart**. The total should still be R309. Repeat and choose **Save changes** to see R327.
+3. Change the quantity, remove a meal or tap **Clear cart**. You can cancel before clearing everything.
+
+[CartScreen.js](mobile/src/screens/CartScreen.js) shows one [CartItem](mobile/src/components/CartItem.js) for each entry. Each entry has a unique ID so two burgers can have different toppings. [cart.js](mobile/src/utils/cart.js) uses that ID to update or remove only the entry you chose.
+
+Run `node mobile/tests/cart.test.mjs` from the project folder with Node.js 24 to check the cart calculations and edits.
 
 ## How to read the project
 

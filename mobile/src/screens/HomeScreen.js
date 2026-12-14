@@ -6,6 +6,8 @@ import CategoryFilter from '../components/CategoryFilter';
 import FoodCard from '../components/FoodCard';
 import { menu } from '../data/menu';
 import { colors } from '../theme/colors';
+import { addMeal } from '../utils/cart';
+import CartScreen from './CartScreen';
 import ItemScreen from './ItemScreen';
 import WelcomeScreen from './WelcomeScreen';
 
@@ -17,9 +19,10 @@ export default function HomeScreen() {
   const [selectedItem, setSelectedItem] = useState(null);
   const [showGuide, setShowGuide] = useState(false);
   const [cart, setCart] = useState([]);
+  const [showCart, setShowCart] = useState(false);
 
   function addToCart(meal) {
-    setCart(current => [...current, meal]);
+    setCart(current => addMeal(current, meal));
     setSelectedItem(null);
   }
 
@@ -54,13 +57,16 @@ export default function HomeScreen() {
           )}
         />
         {selectedItem && (
-          <ItemScreen item={selectedItem} onClose={() => setSelectedItem(null)} onAdd={addToCart} />
+          <ItemScreen item={selectedItem} onClose={() => setSelectedItem(null)} onSave={addToCart} />
         )}
         {showGuide && <WelcomeScreen onClose={() => setShowGuide(false)} />}
-        {itemCount > 0 && (
+        <Pressable accessibilityRole="button" onPress={() => setShowCart(true)}>
           <Text accessibilityLiveRegion="polite" style={styles.cart}>
-            {itemCount} {itemCount === 1 ? 'item' : 'items'} in your cart
+            View cart · {itemCount} {itemCount === 1 ? 'item' : 'items'}
           </Text>
+        </Pressable>
+        {showCart && (
+          <CartScreen cart={cart} setCart={setCart} onClose={() => setShowCart(false)} />
         )}
       </SafeAreaView>
     </LinearGradient>

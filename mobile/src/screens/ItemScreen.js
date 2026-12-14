@@ -10,18 +10,19 @@ import QuantitySelector from '../components/QuantitySelector';
 import { colors } from '../theme/colors';
 import { getUnitPrice } from '../utils/pricing';
 
-export default function ItemScreen({ item, onClose, onAdd }) {
-  const [side, setSide] = useState(item.sides?.[0]);
-  const [drink, setDrink] = useState(item.drinks?.[0]);
-  const [extras, setExtras] = useState([]);
-  const [removed, setRemoved] = useState([]);
-  const [quantity, setQuantity] = useState(1);
+export default function ItemScreen({ item, meal, onClose, onSave }) {
+  // When editing, start with the choices already saved in the cart.
+  const [side, setSide] = useState(meal?.side ?? item.sides?.[0]);
+  const [drink, setDrink] = useState(meal?.drink ?? item.drinks?.[0]);
+  const [extras, setExtras] = useState(meal?.extras ?? []);
+  const [removed, setRemoved] = useState(meal?.removed ?? []);
+  const [quantity, setQuantity] = useState(meal?.quantity ?? 1);
 
   const unitPrice = getUnitPrice(item, drink, extras);
   const total = unitPrice * quantity;
 
-  function addToCart() {
-    onAdd({ item, side, drink, extras, removed, quantity, unitPrice });
+  function saveMeal() {
+    onSave({ item, side, drink, extras, removed, quantity, unitPrice });
   }
 
   return (
@@ -29,7 +30,7 @@ export default function ItemScreen({ item, onClose, onAdd }) {
       <LinearGradient colors={colors.background} style={styles.screen}>
         <SafeAreaView style={styles.screen}>
           <Pressable accessibilityRole="button" onPress={onClose}>
-            <Text style={styles.back}>‹  Back to menu</Text>
+            <Text style={styles.back}>{meal ? '‹  Back to cart' : '‹  Back to menu'}</Text>
           </Pressable>
           <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
             <FoodCard item={item} />
@@ -73,7 +74,10 @@ export default function ItemScreen({ item, onClose, onAdd }) {
               <Text style={styles.price}>R{unitPrice} each</Text>
               <QuantitySelector quantity={quantity} onChange={setQuantity} />
             </View>
-            <AppButton title={`Add to cart · R${total}`} onPress={addToCart} />
+            <AppButton
+              title={`${meal ? 'Save changes' : 'Add to cart'} · R${total}`}
+              onPress={saveMeal}
+            />
           </View>
         </SafeAreaView>
       </LinearGradient>

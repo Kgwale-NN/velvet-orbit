@@ -1,0 +1,107 @@
+import { useState } from 'react';
+import { Alert, FlatList, Modal, Pressable, StyleSheet, Text, View } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import AppButton from '../components/AppButton';
+import CartItem from '../components/CartItem';
+import GlassCard from '../components/GlassCard';
+import { colors } from '../theme/colors';
+import { getCartTotal, removeMeal, updateMeal } from '../utils/cart';
+import ItemScreen from './ItemScreen';
+
+export default function CartScreen({ cart, setCart, onClose }) {
+  const [editing, setEditing] = useState(null);
+  const total = getCartTotal(cart);
+
+  function saveChanges(changes) {
+    setCart(current => updateMeal(current, editing.id, changes));
+    setEditing(null);
+  }
+
+  function confirmClear() {
+    Alert.alert('Clear your cart?', 'This removes all meals and their extras.', [
+      { text: 'Keep meals', style: 'cancel' },
+      { text: 'Clear cart', style: 'destructive', onPress: () => setCart([]) },
+    ]);
+  }
+
+  function requestCheckout() {
+    Alert.alert('Sign in required', 'You need an account to check out. Your meals are still in your cart.');
+  }
+
+  return (
+    <Modal animationType="slide" onRequestClose={onClose}>
+      <LinearGradient colors={colors.background} style={styles.screen}>
+        <SafeAreaView style={styles.screen}>
+          <View style={styles.row}>
+            <Pressable accessibilityRole="button" onPress={onClose}>
+              <Text style={styles.back}>‹  Menu</Text>
+            </Pressable>
+            {cart.length > 0 && (
+              <Pressable accessibilityRole="button" onPress={confirmClear}>
+                <Text style={styles.clear}>Clear cart</Text>
+              </Pressable>
+            )}
+          </View>
+          <FlatList
+            style={styles.screen}
+            data={cart}
+            keyExtractor={meal => String(meal.id)}
+            contentContainerStyle={styles.list}
+            ListHeaderComponent={<Text style={styles.heading}>Your cart</Text>}
+            ListEmptyComponent={
+              <GlassCard>
+                <Text style={styles.total}>Your cart is empty</Text>
+                <AppButton title="Browse menu" onPress={onClose} />
+              </GlassCard>
+            }
+            renderItem={({ item: meal }) => (
+              <CartItem
+                meal={meal}
+                onEdit={() => setEditing(meal)}
+                onRemove={() => setCart(current => removeMeal(current, meal.id))}
+                onQuantityChange={quantity =>
+                  setCart(current => updateMeal(current, meal.id, { quantity }))
+                }
+              />
+            )}
+          />
+          {cart.length > 0 && (
+            <View style={styles.footer}>
+              <View style={styles.row}>
+                <Text style={styles.total}>Total</Text>
+                <Text accessibilityLiveRegion="polite" style={styles.total}>R{total}</Text>
+              </View>
+              <AppButton title="Checkout" onPress={requestCheckout} />
+            </View>
+          )}
+          {editing && (
+            <ItemScreen
+              item={editing.item}
+              meal={editing}
+              onSave={saveChanges}
+              onClose={() => setEditing(null)}
+            />
+          )}
+        </SafeAreaView>
+      </LinearGradient>
+    </Modal>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { flex: 1 },
+  row: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    paddingHorizontal: 18,
+  },
+  back: { paddingVertical: 16, fontWeight: '700', fontSize: 17, color: colors.plum },
+  clear: { paddingVertical: 16, fontWeight: '700', color: colors.danger },
+  list: { gap: 16, paddingHorizontal: 18, paddingBottom: 20 },
+  heading: { color: colors.text, fontSize: 36, fontWeight: '800' },
+  total: { color: colors.text, fontSize: 21, fontWeight: '700' },
+  footer: { backgroundColor: colors.glass, padding: 16, gap: 12 },
+});
