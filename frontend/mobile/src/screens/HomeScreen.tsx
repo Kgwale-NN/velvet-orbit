@@ -17,8 +17,10 @@ import ItemScreen from './ItemScreen';
 import OrderHistoryScreen from './OrderHistoryScreen';
 import ProfileScreen from './ProfileScreen';
 import WelcomeScreen from './WelcomeScreen';
+import LandingScreen from './LandingScreen';
 
 export default function HomeScreen() {
+  const [showLanding, setShowLanding] = useState(true);
   const [category, setCategory] = useState('All');
   const [selectedItem, setSelectedItem] = useState<MenuItem | null>(null);
   const [showGuide, setShowGuide] = useState(false);
@@ -100,6 +102,18 @@ export default function HomeScreen() {
   function addToCart(meal: Meal) {
     setCart(current => addMeal(current, meal));
     setSelectedItem(null);
+  }
+
+  if (showLanding) {
+    return (
+      <LandingScreen
+        onBrowse={() => setShowLanding(false)}
+        onLogin={result => {
+          setSession(result);
+          setShowLanding(false);
+        }}
+      />
+    );
   }
 
   const itemCount = cart.reduce((count, meal) => count + meal.quantity, 0);
