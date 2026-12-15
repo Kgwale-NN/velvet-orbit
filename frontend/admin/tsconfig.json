@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "target": "ES2022",
+    "module": "none",
+    "types": [],
+    "noEmit": true,
+    "erasableSyntaxOnly": true
+  },
+  "include": [
+    "*.ts"
+  ]
+}

@@ -12,7 +12,7 @@ Browse a menu, customise a meal, place a demo order and follow its delivery. Res
 
 - [frontend/mobile](frontend/mobile/) contains the React Native app. Start with [App.tsx](frontend/mobile/App.tsx). Files ending in `.tsx` draw the screen. Files ending in `.ts` handle data and calculations.
 - [frontend/mobile/src/types](frontend/mobile/src/types/) describes the information each screen expects, such as a meal or a receipt.
-- [frontend/admin](frontend/admin/) contains the restaurant staff dashboard for browsers.
+- [frontend/admin](frontend/admin/) contains the staff dashboard. Node.js removes the TypeScript annotations before sending the scripts to the browser.
 - [backend](backend/) contains the Node.js API, SQLite database code and server tests. The server imports the same menu data, validation and pricing helpers as the mobile app.
 
 ## Before you start
@@ -40,6 +40,7 @@ In a second terminal at the project root, start Expo.
 cd frontend/mobile
 npm ci
 npm run typecheck
+npm run typecheck:admin
 npm start
 ```
 
@@ -75,7 +76,7 @@ The [admin folder](frontend/admin/) holds the page, styling and button actions. 
 
 The daily sales chart covers today and the previous six days in South African time. Total sales and the top five dishes cover all dates. Two burgers on one receipt count as two portions. Cancelled orders stay in history and the order count but contribute nothing to sales or dish rankings. Search and status filters affect only the history list.
 
-The server calculates the report in [history.mjs](backend/history.mjs). The browser draws the charts in [orders.js](frontend/admin/orders.js). The mobile app displays receipts in [OrderHistoryScreen.tsx](frontend/mobile/src/screens/OrderHistoryScreen.tsx).
+The server calculates the report in [history.mjs](backend/history.mjs). The browser draws the charts in [orders.ts](frontend/admin/orders.ts). The mobile app displays receipts in [OrderHistoryScreen.tsx](frontend/mobile/src/screens/OrderHistoryScreen.tsx).
 
 ## Try registration and login
 
@@ -158,7 +159,7 @@ Run `node frontend/mobile/tests/cart.test.mjs` from the project folder with Node
 
 If the connection drops, retry with the same details before reloading the app. The app remembers the pending request in memory so the server can return the original receipt. Restarting the app clears the cart and pending request. Saved orders stay in the local database.
 
-Run `node --test backend/tests/accounts.test.mjs frontend/mobile/tests/cart.test.mjs` from the project root to check accounts, cart calculations, orders, admin access and reports using test data.
+Run `node --test backend/tests/accounts.test.mjs backend/tests/dashboard.test.mjs frontend/mobile/tests/cart.test.mjs` from the project root to check accounts, cart calculations, orders, admin access and reports using test data.
 
 [CheckoutScreen.tsx](frontend/mobile/src/screens/CheckoutScreen.tsx) keeps the address and card in its own local state. It uses the same [MealChoices](frontend/mobile/src/components/MealChoices.tsx) and [total calculation](frontend/mobile/src/utils/cart.ts) as the cart.
 

@@ -1,3 +1,4 @@
+import { stripTypeScriptTypes } from 'node:module';
 import { readFileSync } from 'node:fs';
 import { menuItems } from '../frontend/mobile/src/data/menuItems.ts';
 
@@ -6,8 +7,8 @@ const files = new Map([
   ['/admin', ['../frontend/admin/index.html', 'text/html']],
   ['/admin/', ['../frontend/admin/index.html', 'text/html']],
   ['/admin/style.css', ['../frontend/admin/style.css', 'text/css']],
-  ['/admin/app.js', ['../frontend/admin/app.js', 'text/javascript']],
-  ['/admin/orders.js', ['../frontend/admin/orders.js', 'text/javascript']],
+  ['/admin/app.js', ['../frontend/admin/app.ts', 'text/javascript']],
+  ['/admin/orders.js', ['../frontend/admin/orders.ts', 'text/javascript']],
   ['/admin/orders.css', ['../frontend/admin/orders.css', 'text/css']],
 ]);
 for (const item of menuItems) {
@@ -22,6 +23,8 @@ export function serveDashboard(path, response) {
     'Content-Type': file[1] + '; charset=utf-8',
     'Content-Security-Policy': "default-src 'self'; frame-ancestors 'none'; base-uri 'none'",
   });
-  response.end(content);
+  // The browser receives JavaScript while we keep TypeScript source files.
+  const script = file[0].endsWith('.ts');
+  response.end(script ? stripTypeScriptTypes(content.toString('utf8')) : content);
   return true;
 }

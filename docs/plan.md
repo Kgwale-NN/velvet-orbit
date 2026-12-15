@@ -18,6 +18,7 @@ Use Expo with React Native and TypeScript. Give each file one clear job. After e
 | 12 | Final checks | Test the guest, customer and admin journeys. Check that the assessor can open the repo and design links before submission. |
 | 13 | Project folders | Move the mobile app and dashboard into frontend and the server into backend. Check the links and run the tests. |
 | 14 | React Native with TypeScript | Type the screens, components, data and services. Run the type checker and export the app. |
+| 15 | Staff dashboard with TypeScript | Check the forms and order report types and test both browser scripts. |
 
 ## Design choices
 

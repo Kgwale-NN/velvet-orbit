@@ -32,14 +32,14 @@ Start with the [setup instructions](../README.md). Use a fresh database or the o
 | View, edit, remove and clear meals | [Cart](../frontend/mobile/src/screens/CartScreen.tsx) |
 | Checkout and orders linked to a customer ID | [Checkout](../frontend/mobile/src/screens/CheckoutScreen.tsx), [order records](../backend/orders.mjs) |
 | Restaurant and food management | [Dashboard](../frontend/admin/index.html), [catalogue](../backend/catalog.mjs) |
-| Order history, status changes and charts | [Sales report](../frontend/admin/orders.js), [calculations](../backend/history.mjs), [customer receipts](../frontend/mobile/src/screens/OrderHistoryScreen.tsx) |
+| Order history, status changes and charts | [Sales report](../frontend/admin/orders.ts), [calculations](../backend/history.mjs), [customer receipts](../frontend/mobile/src/screens/OrderHistoryScreen.tsx) |
 
 ## Verification
 
 From the repository root, run the following with Node.js 24. The tests create isolated data.
 
 ```sh
-node --test backend/tests/accounts.test.mjs frontend/mobile/tests/cart.test.mjs
+node --test backend/tests/accounts.test.mjs backend/tests/dashboard.test.mjs frontend/mobile/tests/cart.test.mjs
 ```
 
 The tests cover order totals, account access, profile changes, duplicate submissions, persistence, menu edits, admin permissions, cancellation, chart calculations and delivery. The browser dashboard has also been exercised with temporary demo orders.

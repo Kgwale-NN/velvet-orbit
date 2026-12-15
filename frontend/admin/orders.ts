@@ -1,12 +1,12 @@
-// app.js supplies the signed-in request function and the byId shortcut.
-const money = value => 'R' + value.toLocaleString('en-ZA');
+// app.ts supplies the signed-in request function and the byId shortcut.
+const money = (value: number) => 'R' + value.toLocaleString('en-ZA');
 const orderDate = new Intl.DateTimeFormat('en-ZA', {
   timeZone: 'Africa/Johannesburg', dateStyle: 'medium', timeStyle: 'short',
 });
-let orders = [];
-let selectedOrder;
+let orders: StaffOrder[] = [];
+let selectedOrder: StaffOrder | null = null;
 
-function showOrders(open) {
+function showOrders(open: boolean) {
   byId('menuPanel').hidden = open;
   byId('ordersPanel').hidden = !open;
   byId('menuTab').setAttribute('aria-pressed', String(!open));
@@ -19,20 +19,20 @@ function resetOrders() {
   selectedOrder = null;
   showOrders(false);
   byId('report').hidden = true;
-  byId('findOrder').value = '';
-  byId('filterStatus').value = '';
+  byId<HTMLInputElement>('findOrder').value = '';
+  byId<HTMLSelectElement>('filterStatus').value = '';
   byId('orderDetails').replaceChildren();
   byId('history').replaceChildren();
 }
 
-function element(tag, text, className = '') {
+function element(tag: string, text: string, className = '') {
   const node = document.createElement(tag);
   node.textContent = text;
   node.className = className;
   return node;
 }
 
-function drawChart(container, rows, format) {
+function drawChart(container: HTMLElement, rows: ChartRow[], format: (value: number) => string) {
   container.replaceChildren();
   const maximum = Math.max(1, ...rows.map(row => row[1]));
   for (const [name, value] of rows) {
@@ -47,11 +47,11 @@ function drawChart(container, rows, format) {
   if (!rows.length) container.textContent = 'No dishes ordered yet.';
 }
 
-function renderSummary(summary) {
+function renderSummary(summary: Summary) {
   byId('sales').textContent = money(summary.sales);
-  byId('orderCount').textContent = summary.count;
-  byId('pending').textContent = summary.pending;
-  const days = summary.daily.map(([date, total]) => [
+  byId('orderCount').textContent = String(summary.count);
+  byId('pending').textContent = String(summary.pending);
+  const days: ChartRow[] = summary.daily.map(([date, total]) => [
     new Date(date + 'T12:00:00Z').toLocaleDateString('en-GB', {
       day: 'numeric', month: 'short', timeZone: 'Africa/Johannesburg',
     }), total,
@@ -62,8 +62,8 @@ function renderSummary(summary) {
 
 function renderHistory() {
   const history = byId('history');
-  const query = byId('findOrder').value.trim().toLowerCase();
-  const status = byId('filterStatus').value;
+  const query = byId<HTMLInputElement>('findOrder').value.trim().toLowerCase();
+  const status = byId<HTMLSelectElement>('filterStatus').value;
   history.replaceChildren();
 
   for (const order of orders) {
@@ -90,10 +90,10 @@ function renderHistory() {
 
 async function loadOrders(message = '') {
   const currentToken = token;
-  byId('refreshOrders').disabled = true;
+  byId<HTMLButtonElement>('refreshOrders').disabled = true;
   byId('reportMessage').textContent = 'Loading orders…';
   try {
-    const result = await request('/admin/orders');
+    const result = await request<{ orders: StaffOrder[]; summary: Summary }>('/admin/orders');
     if (currentToken !== token) return;
     orders = result.orders;
     renderSummary(result.summary);
@@ -101,13 +101,13 @@ async function loadOrders(message = '') {
     byId('report').hidden = false;
     byId('reportMessage').textContent = message;
   } catch (error) {
-    byId('reportMessage').textContent = message + ' Could not load orders. ' + error.message;
+    byId('reportMessage').textContent = message + ' Could not load orders. ' + errorMessage(error);
   } finally {
-    byId('refreshOrders').disabled = false;
+    byId<HTMLButtonElement>('refreshOrders').disabled = false;
   }
 }
 
-function openReceipt(order) {
+function openReceipt(order: StaffOrder) {
   selectedOrder = order;
   const details = byId('orderDetails');
   const customer = order.customer;
@@ -126,40 +126,40 @@ function openReceipt(order) {
     if (choices.length) details.append(element('p', choices.join(' · ')));
   }
   details.append(element('h3', 'Total ' + money(order.total)), element('p', order.paymentStatus + ' payment'));
-  byId('nextStatus').replaceChildren(...order.nextSteps.map(step => new Option(step, step)));
+  byId<HTMLSelectElement>('nextStatus').replaceChildren(...order.nextSteps.map(step => new Option(step, step)));
   byId('statusLabel').hidden = !order.nextSteps.length;
-  byId('saveStatus').hidden = !order.nextSteps.length;
-  byId('statusForm').querySelector('output').textContent = '';
-  byId('receipt').showModal();
+  byId<HTMLButtonElement>('saveStatus').hidden = !order.nextSteps.length;
+  byId<HTMLFormElement>('statusForm').querySelector('output')!.textContent = '';
+  byId<HTMLDialogElement>('receipt').showModal();
 }
 
-byId('statusForm').onsubmit = async event => {
+byId<HTMLFormElement>('statusForm').onsubmit = async event => {
   event.preventDefault();
   const order = selectedOrder;
-  const status = byId('nextStatus').value;
-  if (!order.nextSteps.includes(status)) return;
+  const status = byId<HTMLSelectElement>('nextStatus').value;
+  if (!order || !order.nextSteps.includes(status)) return;
   if (status === 'Cancelled' && !confirm('Cancel ' + order.number + '? This cannot be undone.')) return;
 
-  const dialog = byId('receipt');
-  const close = dialog.querySelector('.cancel');
+  const dialog = byId<HTMLDialogElement>('receipt');
+  const close = dialog.querySelector<HTMLButtonElement>('.cancel')!;
   dialog.oncancel = event => event.preventDefault();
   close.disabled = true;
-  byId('saveStatus').disabled = true;
+  byId<HTMLButtonElement>('saveStatus').disabled = true;
   try {
     await request('/admin/status', { id: order.id, previous: order.status, status });
     dialog.close();
     await loadOrders(order.number + ' updated to ' + status + '.');
   } catch (error) {
-    dialog.querySelector('output').textContent = error.message;
+    dialog.querySelector('output')!.textContent = errorMessage(error);
   } finally {
     dialog.oncancel = null;
     close.disabled = false;
-    byId('saveStatus').disabled = false;
+    byId<HTMLButtonElement>('saveStatus').disabled = false;
   }
 };
 
 byId('menuTab').onclick = () => showOrders(false);
 byId('orderTab').onclick = () => showOrders(true);
-byId('refreshOrders').onclick = () => loadOrders();
-byId('findOrder').oninput = renderHistory;
-byId('filterStatus').onchange = renderHistory;
+byId<HTMLButtonElement>('refreshOrders').onclick = () => loadOrders();
+byId<HTMLInputElement>('findOrder').oninput = renderHistory;
+byId<HTMLSelectElement>('filterStatus').onchange = renderHistory;
