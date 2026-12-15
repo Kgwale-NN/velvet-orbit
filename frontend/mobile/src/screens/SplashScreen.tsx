@@ -1,6 +1,8 @@
+import Wordmark from '../components/Wordmark';
+import { colors } from '../theme/colors';
 import { useEffect, useRef } from 'react';
 import {
-  AccessibilityInfo, Animated, Easing, Image, StatusBar, StyleSheet,
+  AccessibilityInfo, Animated, Easing, StatusBar, StyleSheet,
   useWindowDimensions,
 } from 'react-native';
 
@@ -10,7 +12,7 @@ type Props = {
 
 export default function SplashScreen({ onFinish }: Props) {
   const { width, height } = useWindowDimensions();
-  const scale = useRef(new Animated.Value(1.38)).current;
+  const scale = useRef(new Animated.Value(1)).current;
   const opacity = useRef(new Animated.Value(1)).current;
 
   useEffect(() => {
@@ -24,8 +26,8 @@ export default function SplashScreen({ onFinish }: Props) {
       });
 
     const animation = Animated.sequence([
-      zoom(0.94, 1900),
-      zoom(1.05, 1050),
+      zoom(0.68, 1900),
+      zoom(0.76, 1050),
       Animated.timing(opacity, {
         toValue: 0,
         duration: 400,
@@ -50,32 +52,14 @@ export default function SplashScreen({ onFinish }: Props) {
     };
   }, [onFinish, opacity, scale]);
 
-  // Only show the wordmark in the supplied 292 x 586 reference.
-  // The phone draws its own status bar and home indicator.
-  const unit = Math.min(width, height, 500) / 260;
+  // Draw at the largest size and scale down to keep the lettering sharp.
+  const logoSize = Math.min(width, height, 500) * 0.17;
 
   return (
     <Animated.View style={[styles.screen, { opacity }]} accessibilityViewIsModal>
       <StatusBar barStyle="light-content" />
-      <Animated.View style={{
-        width: 164 * unit,
-        height: 40 * unit,
-        overflow: 'hidden',
-        transform: [{ scale }],
-      }}>
-        <Image
-          source={require('../../assets/branding/splash-reference.png')}
-          accessibilityLabel="sweetgreen"
-          fadeDuration={0}
-          resizeMode="stretch"
-          style={{
-            position: 'absolute',
-            width: 292 * unit,
-            height: 586 * unit,
-            left: -65 * unit,
-            top: -282 * unit,
-          }}
-        />
+      <Animated.View style={{ transform: [{ scale }] }}>
+        <Wordmark size={logoSize} />
       </Animated.View>
     </Animated.View>
   );
@@ -84,7 +68,7 @@ export default function SplashScreen({ onFinish }: Props) {
 const styles = StyleSheet.create({
   screen: {
     ...StyleSheet.absoluteFill,
-    backgroundColor: '#00463C',
+    backgroundColor: colors.green,
     alignItems: 'center',
     justifyContent: 'center',
   },
