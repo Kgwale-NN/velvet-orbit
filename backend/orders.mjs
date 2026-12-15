@@ -1,8 +1,8 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { getCatalog } from './catalog.mjs';
-import { testCards } from '../frontend/mobile/src/data/testCards.js';
-import { getUnitPrice } from '../frontend/mobile/src/utils/pricing.js';
-import { getCartTotal } from '../frontend/mobile/src/utils/cart.js';
+import { testCards } from '../frontend/mobile/src/data/testCards.ts';
+import { getUnitPrice } from '../frontend/mobile/src/utils/pricing.ts';
+import { getCartTotal } from '../frontend/mobile/src/utils/cart.ts';
 
 function matchChoices(names, options = []) {
   if (!Array.isArray(names) || new Set(names).size !== names.length) return null;

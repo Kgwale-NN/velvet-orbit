@@ -1,7 +1,12 @@
+import type { TextInputProps } from 'react-native';
 import { StyleSheet, Text, TextInput, View } from 'react-native';
 import { colors } from '../theme/colors';
 
-export default function FormField({ label, ...inputProps }) {
+type Props = TextInputProps & {
+  label: string;
+};
+
+export default function FormField({ label, ...inputProps }: Props) {
   return (
     <View style={styles.field}>
       <Text style={styles.label}>{label}</Text>

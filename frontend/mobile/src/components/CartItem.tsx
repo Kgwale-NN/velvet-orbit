@@ -1,10 +1,18 @@
+import type { CartEntry } from '../types/models';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import GlassCard from './GlassCard';
 import MealChoices from './MealChoices';
 import QuantitySelector from './QuantitySelector';
 import { colors } from '../theme/colors';
 
-export default function CartItem({ meal, onEdit, onRemove, onQuantityChange }) {
+type Props = {
+  meal: CartEntry;
+  onEdit: () => void;
+  onRemove: () => void;
+  onQuantityChange: (quantity: number) => void;
+};
+
+export default function CartItem({ meal, onEdit, onRemove, onQuantityChange }: Props) {
   const { item, quantity, unitPrice } = meal;
 
   return (

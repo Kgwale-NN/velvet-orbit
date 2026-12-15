@@ -1,3 +1,4 @@
+import type { Dish, MenuItem, Restaurant, Meal, CartEntry, User, Session, PendingOrder } from '../types/models';
 import { useEffect, useRef, useState } from 'react';
 import { Alert, FlatList, Pressable, StatusBar, StyleSheet, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -18,18 +19,18 @@ import WelcomeScreen from './WelcomeScreen';
 
 export default function HomeScreen() {
   const [category, setCategory] = useState('All');
-  const [selectedItem, setSelectedItem] = useState(null);
+  const [selectedItem, setSelectedItem] = useState<MenuItem | null>(null);
   const [showGuide, setShowGuide] = useState(false);
-  const [cart, setCart] = useState([]);
-  const pendingOrder = useRef(null);
+  const [cart, setCart] = useState<CartEntry[]>([]);
+  const pendingOrder = useRef<PendingOrder | null>(null);
   const [showCart, setShowCart] = useState(false);
-  const [session, setSession] = useState(null);
+  const [session, setSession] = useState<Session | null>(null);
   const [showAuth, setShowAuth] = useState(false);
-  const [profileToken, setProfileToken] = useState(null);
+  const [profileToken, setProfileToken] = useState<string | null>(null);
   const [loadingProfile, setLoadingProfile] = useState(false);
   const token = session?.token;
   const [menu, setMenu] = useState(starterMenu);
-  const [restaurant, setRestaurant] = useState({ name: 'Velvet Orbit' });
+  const [restaurant, setRestaurant] = useState<Restaurant>({ name: 'Velvet Orbit' });
   const [refreshing, setRefreshing] = useState(false);
   const [offline, setOffline] = useState(false);
   const [showOrders, setShowOrders] = useState(false);
@@ -37,10 +38,10 @@ export default function HomeScreen() {
 
   async function refreshMenu() {
     setRefreshing(true);
-    const result = await request('/menu');
+    const result = await request<{ items: Dish[]; restaurant: Restaurant }>('/menu');
     setRefreshing(false);
-    setOffline(!result.items);
-    if (!result.items) return;
+    setOffline(!('items' in result));
+    if (!('items' in result)) return;
     setRestaurant(result.restaurant);
     setMenu(addPhotos(result.items));
     setCategory(current => result.items.some(item => item.category === current) ? current : 'All');
@@ -68,17 +69,18 @@ export default function HomeScreen() {
   }
 
   async function openProfile() {
+    if (!token) return;
     setLoadingProfile(true);
     const result = await getProfile(token);
     setLoadingProfile(false);
     if (result.expired) return sessionExpired();
-    if (!result.user) return Alert.alert('Cannot open profile', result.error);
-    setSession(current => current?.token === token ? { ...current, user: result.user } : current);
+    if (!('user' in result)) return Alert.alert('Cannot open profile', result.error);
+    setSession(current => current && current.token === token ? { ...current, user: result.user } : current);
     setProfileToken(token);
   }
 
-  function profileSaved(user) {
-    setSession(current => current?.token === token ? { ...current, user } : current);
+  function profileSaved(user: User) {
+    setSession(current => current && current.token === token ? { ...current, user } : current);
     setProfileToken(null);
     Alert.alert('Profile saved', 'Your details have been updated.');
   }
@@ -94,7 +96,7 @@ export default function HomeScreen() {
     });
   }
 
-  function addToCart(meal) {
+  function addToCart(meal: Meal) {
     setCart(current => addMeal(current, meal));
     setSelectedItem(null);
   }
@@ -173,7 +175,7 @@ export default function HomeScreen() {
           }} />
         )}
         {session && showOrders && (
-          <OrderHistoryScreen token={token} onClose={() => setShowOrders(false)} onExpired={sessionExpired} />
+          <OrderHistoryScreen token={session.token} onClose={() => setShowOrders(false)} onExpired={sessionExpired} />
         )}
         {session && profileToken === token && (
           <ProfileScreen session={session} onClose={() => setProfileToken(null)}

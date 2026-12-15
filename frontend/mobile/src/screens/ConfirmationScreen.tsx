@@ -1,9 +1,15 @@
+import type { Receipt } from '../types/models';
 import { ScrollView, StyleSheet, Text } from 'react-native';
 import AppButton from '../components/AppButton';
 import GlassCard from '../components/GlassCard';
 import { colors } from '../theme/colors';
 
-export default function ConfirmationScreen({ order, onDone }) {
+type Props = {
+  order: Receipt;
+  onDone: () => void;
+};
+
+export default function ConfirmationScreen({ order, onDone }: Props) {
   return (
     <ScrollView contentContainerStyle={styles.page}>
       <GlassCard>

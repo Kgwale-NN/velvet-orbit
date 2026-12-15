@@ -1,9 +1,15 @@
+import type { MenuItem } from '../types/models';
 import { Image, StyleSheet, Text, View } from 'react-native';
 import AppButton from './AppButton';
 import GlassCard from './GlassCard';
 import { colors } from '../theme/colors';
 
-export default function FoodCard({ item, onView }) {
+type Props = {
+  item: MenuItem;
+  onView?: (item: MenuItem) => void;
+};
+
+export default function FoodCard({ item, onView }: Props) {
   return (
     <GlassCard>
       <Image source={item.image} style={styles.photo} accessibilityLabel={item.name} />

@@ -1,3 +1,4 @@
+import type { Profile, User, Session } from '../types/models';
 import { useState } from 'react';
 import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -10,13 +11,20 @@ import { saveProfile } from '../services/auth';
 import { colors } from '../theme/colors';
 import { validateProfile } from '../utils/validateAccount';
 
-export default function ProfileScreen({ session, onClose, onSaved, onExpired }) {
+type Props = {
+  session: Session;
+  onClose: () => void;
+  onSaved: (user: User) => void;
+  onExpired: () => void;
+};
+
+export default function ProfileScreen({ session, onClose, onSaved, onExpired }: Props) {
   // Keep edits separate until the server confirms the save.
   const [form, setForm] = useState(session.user);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
 
-  function change(field, value) {
+  function change(field: keyof Profile, value: string) {
     setForm(current => ({ ...current, [field]: value }));
     setError('');
   }
@@ -32,7 +40,7 @@ export default function ProfileScreen({ session, onClose, onSaved, onExpired }) 
     const result = await saveProfile(session.token, form);
     setBusy(false);
     if (result.expired) return onExpired();
-    if (!result.user) {
+    if (!('user' in result)) {
       setError(result.error || 'Could not save your changes. Try again.');
       return;
     }
@@ -40,7 +48,7 @@ export default function ProfileScreen({ session, onClose, onSaved, onExpired }) 
   }
 
   return (
-    <Modal animationType="slide" onRequestClose={() => !busy && onClose()}>
+    <Modal animationType="slide" onRequestClose={() => { if (!busy) onClose(); }}>
       <LinearGradient colors={colors.background} style={styles.screen}>
         <SafeAreaView style={styles.screen}>
           <KeyboardAvoidingView style={styles.screen} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>

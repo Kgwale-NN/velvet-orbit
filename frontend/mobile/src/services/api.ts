@@ -4,8 +4,14 @@ import { Platform } from 'react-native';
 const host = Platform.OS === 'android' ? '10.0.2.2' : '127.0.0.1';
 const api = process.env.EXPO_PUBLIC_API_URL || `http://${host}:4000`;
 
-export async function request(path, form, token) {
-  const headers = { 'Content-Type': 'application/json' };
+type Failure = { error: string; expired?: boolean };
+
+export async function request<T extends object>(
+  path: string,
+  form?: object | null,
+  token?: string,
+): Promise<(T & { error?: never; expired?: never }) | Failure> {
+  const headers: Record<string, string> = { 'Content-Type': 'application/json' };
   if (token) headers.Authorization = `Bearer ${token}`;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 15000);

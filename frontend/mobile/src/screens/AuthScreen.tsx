@@ -1,3 +1,4 @@
+import type { AccountForm, Session } from '../types/models';
 import { useState } from 'react';
 import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, Text } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -14,13 +15,18 @@ const emptyForm = {
   name: '', surname: '', phone: '', address: '', email: '', password: '', cardId: '',
 };
 
-export default function AuthScreen({ onClose, onSuccess }) {
+type Props = {
+  onClose: () => void;
+  onSuccess: (session: Session) => void;
+};
+
+export default function AuthScreen({ onClose, onSuccess }: Props) {
   const [registering, setRegistering] = useState(false);
   const [form, setForm] = useState(emptyForm);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
 
-  function change(field, value) {
+  function change(field: keyof AccountForm, value: string) {
     setForm(current => ({ ...current, [field]: value }));
     setError('');
   }
@@ -43,7 +49,7 @@ export default function AuthScreen({ onClose, onSuccess }) {
       ? await register(form)
       : await signIn(form.email, form.password);
     setBusy(false);
-    if (result.error || !result.user || !result.token) {
+    if (!('user' in result) || !result.user || !result.token) {
       setError(result.error || 'Sign-in failed. Please try again.');
       return;
     }
@@ -52,7 +58,7 @@ export default function AuthScreen({ onClose, onSuccess }) {
 
   const title = registering ? 'Create account' : 'Sign in';
   return (
-    <Modal animationType="slide" onRequestClose={() => !busy && onClose()}>
+    <Modal animationType="slide" onRequestClose={() => { if (!busy) onClose(); }}>
       <LinearGradient colors={colors.background} style={styles.screen}>
         <SafeAreaView style={styles.screen}>
           <KeyboardAvoidingView style={styles.screen} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>

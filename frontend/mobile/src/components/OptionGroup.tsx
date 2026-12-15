@@ -1,8 +1,18 @@
+import type { Choice } from '../types/models';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { colors } from '../theme/colors';
 
-export default function OptionGroup({ title, options, selected, onChange, multiple = false }) {
-  function choose(option) {
+type Props<T> = {
+  title: string;
+  options: T[];
+} & (
+  | { multiple: true; selected: T[]; onChange: (choices: T[]) => void }
+  | { multiple?: false; selected?: T; onChange: (choice: T) => void }
+);
+
+export default function OptionGroup<T extends Choice>(props: Props<T>) {
+  const { title, options, selected, onChange, multiple } = props;
+  function choose(option: T) {
     if (!multiple) {
       onChange(option);
     } else if (selected.includes(option)) {
@@ -27,7 +37,7 @@ export default function OptionGroup({ title, options, selected, onChange, multip
             style={[styles.row, active && styles.active]}
           >
             <Text style={[styles.name, active && styles.light]}>{option.name}</Text>
-            {option.price > 0 && (
+            {(option.price ?? 0) > 0 && (
               <Text style={[styles.price, active && styles.light]}>+R{option.price}</Text>
             )}
             <Text accessible={false} style={[styles.mark, active && styles.light]}>

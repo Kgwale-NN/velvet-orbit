@@ -1,8 +1,14 @@
+import type { Profile } from '../types/models';
 import FormField from './FormField';
 import OptionGroup from './OptionGroup';
 import { testCards } from '../data/testCards';
 
-export default function ProfileFields({ form, onChange }) {
+type Props = {
+  form: Profile;
+  onChange: (field: keyof Profile, value: string) => void;
+};
+
+export default function ProfileFields({ form, onChange }: Props) {
   return (
     <>
       <FormField label="Name" value={form.name} onChangeText={text => onChange('name', text)} />

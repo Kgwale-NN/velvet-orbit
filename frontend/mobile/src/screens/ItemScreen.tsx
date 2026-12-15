@@ -1,3 +1,4 @@
+import type { MenuItem, Meal, CartEntry } from '../types/models';
 import { useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -10,7 +11,14 @@ import QuantitySelector from '../components/QuantitySelector';
 import { colors } from '../theme/colors';
 import { getUnitPrice } from '../utils/pricing';
 
-export default function ItemScreen({ item, meal, onClose, onSave }) {
+type Props = {
+  item: MenuItem;
+  meal?: CartEntry;
+  onClose: () => void;
+  onSave: (meal: Meal) => void;
+};
+
+export default function ItemScreen({ item, meal, onClose, onSave }: Props) {
   // When editing, start with the choices already saved in the cart.
   const [side, setSide] = useState(meal?.side ?? item.sides?.[0]);
   const [drink, setDrink] = useState(meal?.drink ?? item.drinks?.[0]);

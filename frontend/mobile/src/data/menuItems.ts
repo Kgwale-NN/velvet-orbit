@@ -1,3 +1,4 @@
+import type { Dish } from '../types/models';
 // Prices are in South African rand.
 const sides = [{ name: 'Chips' }, { name: 'Garden salad' }, { name: 'Slaw' }];
 const drinks = [
@@ -6,7 +7,7 @@ const drinks = [
   { name: 'Lemonade', price: 22 },
 ];
 
-export const menuItems = [
+export const menuItems: Dish[] = [
   {
     id: 'burger',
     sides,

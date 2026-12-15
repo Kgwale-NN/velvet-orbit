@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { menuItems } from '../frontend/mobile/src/data/menuItems.js';
+import { menuItems } from '../frontend/mobile/src/data/menuItems.ts';
 
 // Only the dashboard files and six public photos can be served.
 const files = new Map([

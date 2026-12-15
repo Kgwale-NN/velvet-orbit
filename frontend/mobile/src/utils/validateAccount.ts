@@ -1,13 +1,14 @@
-import { testCards } from '../data/testCards.js';
+import type { Profile, AccountForm } from '../types/models';
+import { testCards } from '../data/testCards.ts';
 
-function validateEmail(form) {
+function validateEmail(form: Profile) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
     return 'Enter a valid email address.';
   }
   return '';
 }
 
-export function validateAccount(form, registering) {
+export function validateAccount(form: AccountForm, registering: boolean) {
   const error = validateEmail(form);
   if (error) return error;
   if (!form.password.trim()) return 'Enter your password.';
@@ -17,7 +18,7 @@ export function validateAccount(form, registering) {
   return validateProfile(form);
 }
 
-export function validateProfile(form) {
+export function validateProfile(form: Profile) {
   const error = validateEmail(form);
   if (error) return error;
   if (!form.name.trim() || !form.surname.trim()) return 'Enter your name and surname.';

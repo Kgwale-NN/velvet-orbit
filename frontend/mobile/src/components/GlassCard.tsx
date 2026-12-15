@@ -3,7 +3,11 @@ import { BlurView } from 'expo-blur';
 import { colors } from '../theme/colors';
 
 // children means everything we put inside <GlassCard> and </GlassCard>.
-export default function GlassCard({ children }) {
+type Props = {
+  children: React.ReactNode;
+};
+
+export default function GlassCard({ children }: Props) {
   return (
     <BlurView intensity={35} tint="light" style={styles.card}>
       {children}

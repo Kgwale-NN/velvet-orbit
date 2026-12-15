@@ -5,4 +5,4 @@ export const colors = {
   danger: '#982143',
   white: '#FFFFFF',
   glass: 'rgba(255, 255, 255, 0.54)',
-};
+} as const;

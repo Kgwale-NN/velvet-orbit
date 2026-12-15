@@ -26,13 +26,13 @@ Start with the [setup instructions](../README.md). Use a fresh database or the o
 
 | Requirement | Implementation |
 | --- | --- |
-| Registration, login and profile access | [Account screens](../frontend/mobile/src/screens/AuthScreen.js), [profile](../frontend/mobile/src/screens/ProfileScreen.js), [server sessions](../backend/api.mjs) |
-| Food categories, images, prices and details | [Menu](../frontend/mobile/src/screens/HomeScreen.js), [food cards](../frontend/mobile/src/components/FoodCard.js) |
-| Customisation, extras and quantity | [Item editor](../frontend/mobile/src/screens/ItemScreen.js), [pricing](../frontend/mobile/src/utils/pricing.js) |
-| View, edit, remove and clear meals | [Cart](../frontend/mobile/src/screens/CartScreen.js) |
-| Checkout and orders linked to a customer ID | [Checkout](../frontend/mobile/src/screens/CheckoutScreen.js), [order records](../backend/orders.mjs) |
+| Registration, login and profile access | [Account screens](../frontend/mobile/src/screens/AuthScreen.tsx), [profile](../frontend/mobile/src/screens/ProfileScreen.tsx), [server sessions](../backend/api.mjs) |
+| Food categories, images, prices and details | [Menu](../frontend/mobile/src/screens/HomeScreen.tsx), [food cards](../frontend/mobile/src/components/FoodCard.tsx) |
+| Customisation, extras and quantity | [Item editor](../frontend/mobile/src/screens/ItemScreen.tsx), [pricing](../frontend/mobile/src/utils/pricing.ts) |
+| View, edit, remove and clear meals | [Cart](../frontend/mobile/src/screens/CartScreen.tsx) |
+| Checkout and orders linked to a customer ID | [Checkout](../frontend/mobile/src/screens/CheckoutScreen.tsx), [order records](../backend/orders.mjs) |
 | Restaurant and food management | [Dashboard](../frontend/admin/index.html), [catalogue](../backend/catalog.mjs) |
-| Order history, status changes and charts | [Sales report](../frontend/admin/orders.js), [calculations](../backend/history.mjs), [customer receipts](../frontend/mobile/src/screens/OrderHistoryScreen.js) |
+| Order history, status changes and charts | [Sales report](../frontend/admin/orders.js), [calculations](../backend/history.mjs), [customer receipts](../frontend/mobile/src/screens/OrderHistoryScreen.tsx) |
 
 ## Verification
 

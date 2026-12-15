@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { addMeal, getCartTotal, removeMeal, updateMeal } from '../src/utils/cart.js';
-import { getUnitPrice } from '../src/utils/pricing.js';
+import { addMeal, getCartTotal, removeMeal, updateMeal } from '../src/utils/cart.ts';
+import { getUnitPrice } from '../src/utils/pricing.ts';
 
 const burger = { id: 'burger', price: 95 };
 const cheddar = { name: 'Extra cheddar', price: 12 };

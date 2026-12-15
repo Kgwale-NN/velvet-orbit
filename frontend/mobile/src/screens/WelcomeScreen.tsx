@@ -5,7 +5,11 @@ import AppButton from '../components/AppButton';
 import GlassCard from '../components/GlassCard';
 import { colors } from '../theme/colors';
 
-export default function WelcomeScreen({ onClose }) {
+type Props = {
+  onClose: () => void;
+};
+
+export default function WelcomeScreen({ onClose }: Props) {
   return (
     <Modal animationType="fade" onRequestClose={onClose}>
       <LinearGradient colors={colors.background} style={styles.screen}>

@@ -1,7 +1,13 @@
 import { Pressable, ScrollView, StyleSheet, Text } from 'react-native';
 import { colors } from '../theme/colors';
 
-export default function CategoryFilter({ categories, selected, onSelect }) {
+type Props = {
+  categories: string[];
+  selected: string;
+  onSelect: (category: string) => void;
+};
+
+export default function CategoryFilter({ categories, selected, onSelect }: Props) {
   return (
     <ScrollView horizontal showsHorizontalScrollIndicator={false}
       contentContainerStyle={styles.row}>

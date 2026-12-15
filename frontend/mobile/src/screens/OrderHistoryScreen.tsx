@@ -1,3 +1,4 @@
+import type { PastOrder } from '../types/models';
 import { useEffect, useState } from 'react';
 import { FlatList, Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -7,8 +8,14 @@ import MealChoices from '../components/MealChoices';
 import { request } from '../services/api';
 import { colors } from '../theme/colors';
 
-export default function OrderHistoryScreen({ token, onClose, onExpired }) {
-  const [orders, setOrders] = useState([]);
+type Props = {
+  token: string;
+  onClose: () => void;
+  onExpired: () => void;
+};
+
+export default function OrderHistoryScreen({ token, onClose, onExpired }: Props) {
+  const [orders, setOrders] = useState<PastOrder[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
@@ -16,11 +23,11 @@ export default function OrderHistoryScreen({ token, onClose, onExpired }) {
     let active = true;
 
     async function loadOrders() {
-      const result = await request('/orders', null, token);
+      const result = await request<{ orders: PastOrder[] }>('/orders', null, token);
       if (!active) return;
       if (result.expired) return onExpired();
       setError(result.error || '');
-      if (result.orders) setOrders(result.orders);
+      if ('orders' in result) setOrders(result.orders);
       setLoading(false);
     }
 
@@ -48,7 +55,7 @@ export default function OrderHistoryScreen({ token, onClose, onExpired }) {
                 {error !== '' && <Text style={styles.error}>{error}</Text>}
               </View>
             }
-            ListEmptyComponent={!loading && !error ? <Text style={styles.body}>No orders yet.</Text> : null}
+            ListEmptyComponent={!loading && !error ? <Text style={styles.body}>No orders yet.</Text> : undefined}
             renderItem={({ item: order }) => (
               <GlassCard>
                 <View style={styles.row}>

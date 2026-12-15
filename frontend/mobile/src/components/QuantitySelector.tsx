@@ -1,7 +1,12 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { colors } from '../theme/colors';
 
-export default function QuantitySelector({ quantity, onChange }) {
+type Props = {
+  quantity: number;
+  onChange: (quantity: number) => void;
+};
+
+export default function QuantitySelector({ quantity, onChange }: Props) {
   return (
     <View style={styles.row}>
       <Pressable

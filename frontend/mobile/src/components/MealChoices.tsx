@@ -1,7 +1,12 @@
+import type { Choices } from '../types/models';
 import { StyleSheet, Text, View } from 'react-native';
 import { colors } from '../theme/colors';
 
-export default function MealChoices({ meal }) {
+type Props = {
+  meal: Choices;
+};
+
+export default function MealChoices({ meal }: Props) {
   const { side, drink, extras, removed } = meal;
 
   return (

@@ -1,7 +1,8 @@
+import type { Dish, MenuItem } from '../types/models';
 import { menuItems } from './menuItems';
 
 // Photos stay on the phone, even when prices change on the server.
-const photos = {
+const photos: Record<string, number> = {
   burger: require('../../assets/food/burger.jpg'),
   pizza: require('../../assets/food/pizza.jpg'),
   fries: require('../../assets/food/fries.jpg'),
@@ -10,7 +11,7 @@ const photos = {
   coffee: require('../../assets/food/coffee.jpg'),
 };
 
-export function addPhotos(items) {
+export function addPhotos(items: Dish[]): MenuItem[] {
   return items.map(item => ({ ...item, image: photos[item.photo || item.id] }));
 }
 

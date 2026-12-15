@@ -1,3 +1,4 @@
+import type { Meal, CartEntry, Session, PendingOrder } from '../types/models';
 import { useState } from 'react';
 import { Alert, FlatList, Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -12,14 +13,25 @@ import AuthScreen from './AuthScreen';
 import CheckoutScreen from './CheckoutScreen';
 import { getProfile } from '../services/auth';
 
-export default function CartScreen({ cart, setCart, onClose, session, onSignIn, onExpired, pendingOrder }) {
-  const [editing, setEditing] = useState(null);
+type Props = {
+  cart: CartEntry[];
+  setCart: React.Dispatch<React.SetStateAction<CartEntry[]>>;
+  onClose: () => void;
+  session: Session | null;
+  onSignIn: (session: Session) => void;
+  onExpired: () => void;
+  pendingOrder: React.RefObject<PendingOrder | null>;
+};
+
+export default function CartScreen({ cart, setCart, onClose, session, onSignIn, onExpired, pendingOrder }: Props) {
+  const [editing, setEditing] = useState<CartEntry | null>(null);
   const [showAuth, setShowAuth] = useState(false);
   const [checking, setChecking] = useState(false);
-  const [checkout, setCheckout] = useState(null);
+  const [checkout, setCheckout] = useState<Session | null>(null);
   const total = getCartTotal(cart);
 
-  function saveChanges(changes) {
+  function saveChanges(changes: Meal) {
+    if (!editing) return;
     setCart(current => updateMeal(current, editing.id, changes));
     setEditing(null);
   }
@@ -40,14 +52,14 @@ export default function CartScreen({ cart, setCart, onClose, session, onSignIn, 
     const result = await getProfile(session.token);
     setChecking(false);
     if (result.expired) return onExpired();
-    if (!result.user) return Alert.alert('Cannot open checkout', result.error);
+    if (!('user' in result)) return Alert.alert('Cannot open checkout', result.error);
     setCheckout({ token: session.token, user: result.user });
   }
 
   const checkoutTitle = session ? 'Checkout' : 'Sign in to check out';
 
   return (
-    <Modal animationType="slide" onRequestClose={() => !checking && onClose()}>
+    <Modal animationType="slide" onRequestClose={() => { if (!checking) onClose(); }}>
       <LinearGradient colors={colors.background} style={styles.screen}>
         <SafeAreaView style={styles.screen}>
           <View style={styles.row} pointerEvents={checking ? 'none' : 'auto'}>

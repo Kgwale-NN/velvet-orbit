@@ -1,3 +1,4 @@
+import type { CartEntry, User, PendingOrder, Receipt } from '../types/models';
 import { useState } from 'react';
 import { Alert, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -13,12 +14,23 @@ import { getCartTotal } from '../utils/cart';
 import { buildOrder, submitOrder } from '../services/orders';
 import ConfirmationScreen from './ConfirmationScreen';
 
-export default function CheckoutScreen({ cart, user, token, pendingOrder, onClose, onExpired, onPlaced, onDone }) {
+type Props = {
+  cart: CartEntry[];
+  user: User;
+  token: string;
+  pendingOrder: React.RefObject<PendingOrder | null>;
+  onClose: () => void;
+  onExpired: () => void;
+  onPlaced: () => void;
+  onDone: () => void;
+};
+
+export default function CheckoutScreen({ cart, user, token, pendingOrder, onClose, onExpired, onPlaced, onDone }: Props) {
   // Keep delivery choices for this order separate from the saved profile.
   const [address, setAddress] = useState(user.address);
   const [card, setCard] = useState(testCards.find(option => option.id === user.cardId));
   const [busy, setBusy] = useState(false);
-  const [receipt, setReceipt] = useState(null);
+  const [receipt, setReceipt] = useState<Receipt | null>(null);
   const total = getCartTotal(cart);
 
   async function placeOrder() {
@@ -38,7 +50,7 @@ export default function CheckoutScreen({ cart, user, token, pendingOrder, onClos
     const result = await submitOrder(token, order, pendingOrder.current.requestId);
     setBusy(false);
     if (result.expired) return onExpired();
-    if (!result.order?.number) {
+    if (!('order' in result) || !result.order?.number) {
       return Alert.alert('Order not confirmed', result.error || 'Please retry with the same details.');
     }
     pendingOrder.current = null;
@@ -47,7 +59,7 @@ export default function CheckoutScreen({ cart, user, token, pendingOrder, onClos
   }
 
   return (
-    <Modal animationType="slide" onRequestClose={receipt ? onDone : () => !busy && onClose()}>
+    <Modal animationType="slide" onRequestClose={receipt ? onDone : () => { if (!busy) onClose(); }}>
       <LinearGradient colors={colors.background} style={styles.screen}>
         <SafeAreaView style={styles.screen}>
           {receipt ? <ConfirmationScreen order={receipt} onDone={onDone} /> : (

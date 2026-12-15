@@ -1,8 +1,9 @@
+import type { CartEntry, Receipt } from '../types/models';
 import { request } from './api';
 import { getCartTotal } from '../utils/cart';
 
 // Send names and quantities so the server can check prices using its own menu.
-export function buildOrder(cart, address, cardId) {
+export function buildOrder(cart: CartEntry[], address: string, cardId: string) {
   return {
     address: address.trim(),
     cardId,
@@ -18,6 +19,6 @@ export function buildOrder(cart, address, cardId) {
   };
 }
 
-export function submitOrder(token, order, requestId) {
-  return request('/orders', { ...order, requestId }, token);
+export function submitOrder(token: string, order: ReturnType<typeof buildOrder>, requestId: string) {
+  return request<{ order: Receipt }>('/orders', { ...order, requestId }, token);
 }
