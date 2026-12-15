@@ -1,5 +1,9 @@
-import { useState } from 'react';
-import { Image, StatusBar, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { useEffect, useState } from 'react';
+import { StatusBar, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { Image } from 'expo-image';
+import { useFonts } from 'expo-font';
+import { DMSans_500Medium } from '@expo-google-fonts/dm-sans/500Medium';
+import * as SplashScreen from 'expo-splash-screen';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import AppButton from '../components/AppButton';
@@ -17,6 +21,18 @@ const backgroundPhoto = require('../../assets/food/welcome.jpg');
 
 export default function LandingScreen({ onBrowse, onLogin }: Props) {
   const [showLogin, setShowLogin] = useState(false);
+  const [fontLoaded, fontError] = useFonts({ DMSans_500Medium });
+  const [photoReady, setPhotoReady] = useState(false);
+  const [loadTimedOut, setLoadTimedOut] = useState(false);
+  const ready = loadTimedOut || (photoReady && (fontLoaded || !!fontError));
+
+  // Keep the menu accessible even if a device never reports the image loading.
+  useEffect(() => {
+    if (ready) return;
+    const timer = setTimeout(() => setLoadTimedOut(true), 10000);
+    return () => clearTimeout(timer);
+  }, [ready]);
+
   const { width, height } = useWindowDimensions();
   // Align the long side of the photo with the long side of the screen.
   const portrait = height > width;
@@ -27,8 +43,10 @@ export default function LandingScreen({ onBrowse, onLogin }: Props) {
       <View style={styles.backdrop} pointerEvents="none">
         <Image
           source={backgroundPhoto}
-          resizeMode="cover"
-          resizeMethod="resize"
+          contentFit="cover"
+          transition={0}
+          onDisplay={() => setPhotoReady(true)}
+          onError={() => setPhotoReady(true)}
           style={{
             width: portrait ? height : width,
             height: portrait ? width : height,
@@ -41,13 +59,15 @@ export default function LandingScreen({ onBrowse, onLogin }: Props) {
           style={StyleSheet.absoluteFill}
         />
       </View>
-      <SafeAreaView style={styles.content}>
-        <Wordmark size={44} />
-        <View style={styles.actions}>
-          <AppButton title="Browse the menu" onPress={onBrowse} />
-          <AppButton title="Log in" secondary onPress={() => setShowLogin(true)} />
-        </View>
-      </SafeAreaView>
+      {ready && (
+        <SafeAreaView style={styles.content} onLayout={() => SplashScreen.hide()}>
+          <Wordmark size={44} />
+          <View style={styles.actions}>
+            <AppButton title="Browse the menu" onPress={onBrowse} />
+            <AppButton title="Log in" secondary onPress={() => setShowLogin(true)} />
+          </View>
+        </SafeAreaView>
+      )}
       {showLogin && <AuthScreen onClose={() => setShowLogin(false)} onSuccess={onLogin} />}
     </View>
   );
