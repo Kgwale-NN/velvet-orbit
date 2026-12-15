@@ -96,11 +96,11 @@ export default function ItemScreen({ item, meal, onClose, onSave }: Props) {
 const styles = StyleSheet.create({
   screen: { flex: 1 },
   content: { padding: 20, gap: 18 },
-  back: { color: colors.plum, fontSize: 17, fontWeight: '700', padding: 16 },
+  back: { color: colors.accent, fontSize: 17, fontWeight: '700', padding: 16 },
   footer: {
     backgroundColor: colors.glass,
     borderTopWidth: 1,
-    borderColor: colors.white,
+    borderColor: colors.border,
     padding: 16,
     gap: 12,
   },

@@ -83,11 +83,11 @@ export default function OrderHistoryScreen({ token, onClose, onExpired }: Props)
 const styles = StyleSheet.create({
   screen: { flex: 1 },
   content: { paddingHorizontal: 18, paddingBottom: 24, gap: 16 },
-  link: { color: colors.plum, padding: 16, fontSize: 17, fontWeight: '700' },
+  link: { color: colors.accent, padding: 16, fontSize: 17, fontWeight: '700' },
   title: { fontSize: 34, color: colors.text, fontWeight: '800' },
   body: { fontSize: 15, lineHeight: 21, color: colors.text },
   bold: { fontSize: 17, color: colors.text, fontWeight: '700' },
-  badge: { color: colors.white, backgroundColor: colors.plum, padding: 9, borderRadius: 16 },
+  badge: { color: colors.green, backgroundColor: colors.accent, padding: 9, borderRadius: 16 },
   row: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 8 },
   stack: { gap: 6 },
   error: { color: colors.danger },

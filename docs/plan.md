@@ -22,6 +22,6 @@ Use Expo with React Native and TypeScript. Give each file one clear job. After e
 
 ## Design choices
 
-Use a soft lavender background, translucent white panels, rounded corners and dark plum text. Keep labels visible on glass. Use real dish photos in the app. The drawings in the sketches show where photos go.
+Use a deep green background, translucent panels, rounded corners and lime accents. Keep labels visible on glass. Use real dish photos in the app. The drawings in the sketches show where photos go.
 
 Use test payments only. Never save card numbers, security codes or passwords in the project. Use an authentication service for passwords and enforce customer and admin access in the database.

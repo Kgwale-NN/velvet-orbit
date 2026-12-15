@@ -60,8 +60,8 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     flexWrap: 'wrap',
     borderTopWidth: 1,
-    borderColor: colors.white,
+    borderColor: colors.border,
   },
-  edit: { color: colors.plum, fontWeight: '700', paddingVertical: 14 },
+  edit: { color: colors.accent, fontWeight: '700', paddingVertical: 14 },
   remove: { color: colors.danger, fontWeight: '700', paddingVertical: 14 },
 });

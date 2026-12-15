@@ -28,6 +28,6 @@ The separate browser dashboard opens with a staff sign-in form. Staff can switch
 
 ## Visual choices
 
-The mobile app uses plum text and controls over translucent white panels. A lavender, peach and blue gradient sits behind the panels. Selected meal choices include a tick. Status badges include words so colour is never the only cue. Checkout keeps the total beside the action, and warns that no real payment will be taken.
+The mobile app and staff dashboard use lime controls, light text and translucent panels over deep green. Selected meal choices include a tick. Status badges include words so colour is never the only cue. Checkout keeps the total beside the action, and warns that no real payment will be taken.
 
 [Mobile colours](../frontend/mobile/src/theme/colors.ts) · [Reusable glass panel](../frontend/mobile/src/components/GlassCard.tsx) · [Dashboard styles](../frontend/admin/style.css)

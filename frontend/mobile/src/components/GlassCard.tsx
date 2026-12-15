@@ -9,7 +9,7 @@ type Props = {
 
 export default function GlassCard({ children }: Props) {
   return (
-    <BlurView intensity={35} tint="light" style={styles.card}>
+    <BlurView intensity={35} tint="dark" style={styles.card}>
       {children}
     </BlurView>
   );
@@ -18,7 +18,7 @@ export default function GlassCard({ children }: Props) {
 const styles = StyleSheet.create({
   card: {
     backgroundColor: colors.glass,
-    borderColor: colors.white,
+    borderColor: colors.border,
     borderWidth: 1,
     borderRadius: 32,
     overflow: 'hidden',

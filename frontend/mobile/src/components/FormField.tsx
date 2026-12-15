@@ -13,6 +13,8 @@ export default function FormField({ label, ...inputProps }: Props) {
       <TextInput
         accessibilityLabel={label}
         style={styles.input}
+        keyboardAppearance="dark"
+        selectionColor={colors.accent}
         autoCorrect={false}
         {...inputProps}
       />
@@ -25,7 +27,7 @@ const styles = StyleSheet.create({
   label: { fontSize: 15, fontWeight: '600', color: colors.text },
   input: {
     backgroundColor: colors.glass,
-    borderColor: colors.white,
+    borderColor: colors.border,
     borderWidth: 1,
     borderRadius: 16,
     padding: 14,

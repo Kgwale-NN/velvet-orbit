@@ -1,3 +1,4 @@
+import Wordmark from '../components/Wordmark';
 import { Modal, ScrollView, StyleSheet, Text } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -15,7 +16,7 @@ export default function WelcomeScreen({ onClose }: Props) {
       <LinearGradient colors={colors.background} style={styles.screen}>
         <SafeAreaView style={styles.screen}>
           <ScrollView contentContainerStyle={styles.content}>
-            <Text style={styles.brand}>VELVET ORBIT</Text>
+            <Wordmark size={26} />
             <GlassCard>
               <Text style={styles.title}>How to order</Text>
               <Text style={styles.body}>
@@ -38,7 +39,6 @@ export default function WelcomeScreen({ onClose }: Props) {
 const styles = StyleSheet.create({
   screen: { flex: 1 },
   content: { flexGrow: 1, justifyContent: 'center', padding: 22, gap: 22 },
-  brand: { color: colors.plum, fontWeight: '800', letterSpacing: 4 },
   title: { color: colors.text, fontSize: 38, fontWeight: '800' },
   body: { color: colors.text, fontSize: 17, lineHeight: 26 },
 });

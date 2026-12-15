@@ -28,9 +28,9 @@ export default function ConfirmationScreen({ order, onDone }: Props) {
 
 const styles = StyleSheet.create({
   page: { flexGrow: 1, justifyContent: 'center', padding: 22 },
-  check: { color: colors.plum, fontSize: 42, textAlign: 'center' },
+  check: { color: colors.accent, fontSize: 42, textAlign: 'center' },
   heading: { fontSize: 30, fontWeight: '800', color: colors.text, textAlign: 'center' },
-  number: { fontSize: 22, fontWeight: '700', color: colors.plum, textAlign: 'center' },
+  number: { fontSize: 22, fontWeight: '700', color: colors.accent, textAlign: 'center' },
   label: { color: colors.text, fontSize: 15, lineHeight: 22, textAlign: 'center' },
   address: { color: colors.text, fontSize: 18, textAlign: 'center' },
 });

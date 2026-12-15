@@ -106,7 +106,7 @@ Tap **Sides** to see Parmesan chips and rainbow salad. Open either dish and tap 
 2. [HomeScreen.tsx](frontend/mobile/src/screens/HomeScreen.tsx) remembers the selected category and which dish or guide is open.
 3. [AppButton.tsx](frontend/mobile/src/components/AppButton.tsx) gets two instructions from the screen. `title` tells it what to say and `onPress` tells it what to do.
 4. [GlassCard.tsx](frontend/mobile/src/components/GlassCard.tsx) wraps whatever we put inside it in a rounded, translucent panel.
-5. [colors.ts](frontend/mobile/src/theme/colors.ts) keeps the colours together. Try changing `plum` and see which parts of the screen change.
+5. [colors.ts](frontend/mobile/src/theme/colors.ts) keeps the colours together. Try changing `accent` and see which parts of the screen change.
 
 ## How the menu works
 

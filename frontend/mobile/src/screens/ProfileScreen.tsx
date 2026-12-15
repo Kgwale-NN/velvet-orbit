@@ -82,6 +82,6 @@ const styles = StyleSheet.create({
   fields: { gap: 14 },
   heading: { color: colors.text, fontSize: 34, fontWeight: '800' },
   note: { color: colors.text, fontSize: 15, lineHeight: 20 },
-  link: { color: colors.plum, fontWeight: '700', paddingVertical: 14, fontSize: 16 },
+  link: { color: colors.accent, fontWeight: '700', paddingVertical: 14, fontSize: 16 },
   error: { color: colors.danger, fontWeight: '600' },
 });

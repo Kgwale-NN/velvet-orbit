@@ -147,7 +147,7 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     paddingHorizontal: 18,
   },
-  back: { paddingVertical: 16, fontWeight: '700', fontSize: 17, color: colors.plum },
+  back: { paddingVertical: 16, fontWeight: '700', fontSize: 17, color: colors.accent },
   clear: { paddingVertical: 16, fontWeight: '700', color: colors.danger },
   list: { gap: 16, paddingHorizontal: 18, paddingBottom: 20 },
   heading: { color: colors.text, fontSize: 36, fontWeight: '800' },

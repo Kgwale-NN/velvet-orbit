@@ -1,3 +1,4 @@
+import Wordmark from '../components/Wordmark';
 import type { Dish, MenuItem, Restaurant, Meal, CartEntry, User, Session, PendingOrder } from '../types/models';
 import { useEffect, useRef, useState } from 'react';
 import { Alert, FlatList, Pressable, StatusBar, StyleSheet, Text, View } from 'react-native';
@@ -109,7 +110,7 @@ export default function HomeScreen() {
 
   return (
     <LinearGradient colors={colors.background} style={styles.screen}>
-      <StatusBar barStyle="dark-content" />
+      <StatusBar barStyle="light-content" />
       <SafeAreaView style={styles.screen}>
         <FlatList
           refreshing={refreshing}
@@ -121,7 +122,11 @@ export default function HomeScreen() {
           ListHeaderComponent={
             <View>
               <View style={styles.row}>
-                <Text style={styles.brand}>{restaurant.name.toUpperCase()}</Text>
+                {restaurant.name === 'Velvet Orbit' ? (
+                  <Wordmark size={25} />
+                ) : (
+                  <Text style={styles.brand}>{restaurant.name}</Text>
+                )}
                 <Pressable accessibilityRole="button" disabled={loadingProfile} onPress={() => setShowGuide(true)}>
                   <Text style={styles.guide}>How to order</Text>
                 </Pressable>
@@ -201,7 +206,7 @@ const styles = StyleSheet.create({
   welcome: { flex: 1, minWidth: 95, fontSize: 17, color: colors.text },
   cart: {
     backgroundColor: colors.glass,
-    color: colors.plum,
+    color: colors.accent,
     textAlign: 'center',
     fontWeight: '700',
     padding: 16,
@@ -214,7 +219,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingVertical: 10,
   },
-  brand: { flexShrink: 1, color: colors.plum, fontWeight: '800', letterSpacing: 3 },
-  guide: { color: colors.plum, paddingVertical: 14, fontWeight: '600' },
+  brand: { flexShrink: 1, color: colors.accent, fontWeight: '800', letterSpacing: 3 },
+  guide: { color: colors.accent, paddingVertical: 14, fontWeight: '600' },
   heading: { color: colors.text, fontSize: 38, fontWeight: '800' },
 });

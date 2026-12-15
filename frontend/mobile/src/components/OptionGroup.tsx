@@ -36,11 +36,11 @@ export default function OptionGroup<T extends Choice>(props: Props<T>) {
             onPress={() => choose(option)}
             style={[styles.row, active && styles.active]}
           >
-            <Text style={[styles.name, active && styles.light]}>{option.name}</Text>
+            <Text style={[styles.name, active && styles.selectedText]}>{option.name}</Text>
             {(option.price ?? 0) > 0 && (
-              <Text style={[styles.price, active && styles.light]}>+R{option.price}</Text>
+              <Text style={[styles.price, active && styles.selectedText]}>+R{option.price}</Text>
             )}
-            <Text accessible={false} style={[styles.mark, active && styles.light]}>
+            <Text accessible={false} style={[styles.mark, active && styles.selectedText]}>
               {active ? '✓' : multiple ? '□' : '○'}
             </Text>
           </Pressable>
@@ -61,9 +61,9 @@ const styles = StyleSheet.create({
     padding: 13,
     gap: 8,
   },
-  active: { backgroundColor: colors.plum },
+  active: { backgroundColor: colors.accent },
   name: { flex: 1, fontSize: 16, color: colors.text },
-  price: { fontWeight: '600', color: colors.plum },
-  mark: { fontSize: 19, color: colors.plum },
-  light: { color: colors.white },
+  price: { fontWeight: '600', color: colors.accent },
+  mark: { fontSize: 19, color: colors.accent },
+  selectedText: { color: colors.green },
 });
