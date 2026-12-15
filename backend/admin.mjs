@@ -3,7 +3,7 @@ import { openDatabase } from './database.mjs';
 
 const [action, email] = process.argv.slice(2);
 if (!['grant', 'revoke'].includes(action) || !email) {
-  console.error('Usage: node server/admin.mjs grant or revoke followed by a registered email');
+  console.error('Usage: node backend/admin.mjs grant or revoke followed by a registered email');
   process.exit(1);
 }
 

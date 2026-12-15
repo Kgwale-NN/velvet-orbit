@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { menuItems } from '../mobile/src/data/menuItems.js';
+import { menuItems } from '../frontend/mobile/src/data/menuItems.js';
 
 export function setupCatalog(db) {
   db.exec(`

@@ -24,13 +24,13 @@ cd velvet-orbit
 In a terminal at the project root, start the local server and leave it running.
 
 ```sh
-node server/start.mjs
+node backend/start.mjs
 ```
 
 In a second terminal at the project root, start Expo.
 
 ```sh
-cd mobile
+cd frontend/mobile
 npm ci
 npm start
 ```
@@ -42,21 +42,21 @@ Use an Android emulator or iOS simulator on the same computer. For a physical ph
 Use only made-up information and a unique demo password. This local development server uses HTTP without encryption. Keep it on a trusted private network and never expose it to the internet.
 
 1. Connect the phone and computer to the same private Wi-Fi. Run `ipconfig` in PowerShell and find the Wi-Fi IPv4 address.
-2. Stop the server with Ctrl+C. Replace the example address in `$env:HOST = "192.168.1.20"` with your computer's address and run that command in PowerShell. Run `node server/start.mjs` again in that terminal.
-3. Create `mobile/.env.local` with the line `EXPO_PUBLIC_API_URL=http://192.168.1.20:4000` using the same address. Restart Expo and scan the QR code with a compatible Expo Go app.
+2. Stop the server with Ctrl+C. Replace the example address in `$env:HOST = "192.168.1.20"` with your computer's address and run that command in PowerShell. Run `node backend/start.mjs` again in that terminal.
+3. Create `frontend/mobile/.env.local` with the line `EXPO_PUBLIC_API_URL=http://192.168.1.20:4000` using the same address. Restart Expo and scan the QR code with a compatible Expo Go app.
 4. Stop the development server after testing. Remove the local URL override when switching back to the emulator.
 
 ## Open the admin dashboard
 
-1. Start or restart the server with `node server/start.mjs`. Register a demo account in the mobile app using **Sign in** and **New here? Create account**.
-2. In a second terminal at the project root, run `node server/admin.mjs grant staff@example.com`. Replace the example email with the email of the account you registered. Only grant access to a trusted account you control.
+1. Start or restart the server with `node backend/start.mjs`. Register a demo account in the mobile app using **Sign in** and **New here? Create account**.
+2. In a second terminal at the project root, run `node backend/admin.mjs grant staff@example.com`. Replace the example email with the email of the account you registered. Only grant access to a trusted account you control.
 3. Open [the local dashboard](http://127.0.0.1:4000/admin) and sign in with that account. If the server is bound to your Wi-Fi address, use that address instead of 127.0.0.1.
 4. Choose **Restaurant details** to enter the name, address, phone and opening hours. Choose **Add dish** or **Edit dish** to set a name, description, category and whole rand price. Pick one of six built-in photos and a meal option set. Uncheck **Available to order** to hide a sold-out dish. Delete removes a dish while keeping past receipts.
 5. Pull down on the phone menu to refresh. When offline, the phone can display a previous or starter menu. Checkout checks the current database prices and availability before saving an order.
 
-To remove access, run `node server/admin.mjs revoke staff@example.com` with the registered email. The server checks the admin role on every dashboard data request. There is no default admin account. Refreshing the dashboard signs you out of the page.
+To remove access, run `node backend/admin.mjs revoke staff@example.com` with the registered email. The server checks the admin role on every dashboard data request. There is no default admin account. Refreshing the dashboard signs you out of the page.
 
-The [admin folder](admin/) holds the page, styling and button actions. [catalog.mjs](server/catalog.mjs) creates the first menu and handles edits. The app loads public dishes from `GET /menu`. The dashboard uses `GET /admin/catalog` to see sold-out dishes as well.
+The [admin folder](frontend/admin/) holds the page, styling and button actions. [catalog.mjs](backend/catalog.mjs) creates the first menu and handles edits. The app loads public dishes from `GET /menu`. The dashboard uses `GET /admin/catalog` to see sold-out dishes as well.
 
 ## Track an order and check the charts
 
@@ -67,18 +67,18 @@ The [admin folder](admin/) holds the page, styling and button actions. [catalog.
 
 The daily sales chart covers today and the previous six days in South African time. Total sales and the top five dishes cover all dates. Two burgers on one receipt count as two portions. Cancelled orders stay in history and the order count but contribute nothing to sales or dish rankings. Search and status filters affect only the history list.
 
-The server calculates the report in [history.mjs](server/history.mjs). The browser draws the charts in [orders.js](admin/orders.js). The mobile app displays receipts in [OrderHistoryScreen.js](mobile/src/screens/OrderHistoryScreen.js).
+The server calculates the report in [history.mjs](backend/history.mjs). The browser draws the charts in [orders.js](frontend/admin/orders.js). The mobile app displays receipts in [OrderHistoryScreen.js](frontend/mobile/src/screens/OrderHistoryScreen.js).
 
 ## Try registration and login
 
 Add a burger, tap **View cart**, then **Sign in to check out** and **New here? Create account**. Fill in the form with made-up details and select a test card. The same burger should be there when you return. Go back to the menu, sign out and sign in again with the same email and password.
 
-- [AuthScreen.js](mobile/src/screens/AuthScreen.js) uses one form for registration and sign-in. [auth.js](mobile/src/services/auth.js) sends the form to the local server.
-- [accounts.mjs](server/accounts.mjs) assigns a unique user ID and stores a salted password hash. The test card is saved as a label ID. Never enter real payment information.
-- [api.mjs](server/api.mjs) issues a temporary session token. Signing out invalidates it on the server. Restarting the server or waiting an hour ends the session. Reloading the app forgets the token.
-- Accounts stay in `server/velvet.sqlite`, which Git ignores. A different computer will have its own database.
+- [AuthScreen.js](frontend/mobile/src/screens/AuthScreen.js) uses one form for registration and sign-in. [auth.js](frontend/mobile/src/services/auth.js) sends the form to the local server.
+- [accounts.mjs](backend/accounts.mjs) assigns a unique user ID and stores a salted password hash. The test card is saved as a label ID. Never enter real payment information.
+- [api.mjs](backend/api.mjs) issues a temporary session token. Signing out invalidates it on the server. Restarting the server or waiting an hour ends the session. Reloading the app forgets the token.
+- Accounts stay in `backend/velvet.sqlite`, which Git ignores. A different computer will have its own database.
 
-Run `node server/tests/accounts.test.mjs` from the project root to test registration, login, session access and account persistence using temporary data.
+Run `node backend/tests/accounts.test.mjs` from the project root to test registration, login, session access and account persistence using temporary data.
 
 ## Try editing your profile
 
@@ -87,29 +87,29 @@ Run `node server/tests/accounts.test.mjs` from the project root to test registra
 3. Open the profile again. Edit your name, surname, email, phone, delivery address or test card and tap **Save changes**.
 4. Sign out and back in. If you changed your email, use the new one with the same password.
 
-[ProfileScreen.js](mobile/src/screens/ProfileScreen.js) keeps a draft while you type. Registration and profile editing share [ProfileFields.js](mobile/src/components/ProfileFields.js). The server uses the signed-in session to find your account. Changing your email keeps your user ID the same.
+[ProfileScreen.js](frontend/mobile/src/screens/ProfileScreen.js) keeps a draft while you type. Registration and profile editing share [ProfileFields.js](frontend/mobile/src/components/ProfileFields.js). The server uses the signed-in session to find your account. Changing your email keeps your user ID the same.
 
 ## Try the first screen
 
 Tap **Sides** to see Parmesan chips and rainbow salad. Open either dish and tap **Back to menu**. Sides stays selected. Tap **All** to see all six dishes again.
 
-1. [App.js](mobile/App.js) chooses the first screen.
-2. [HomeScreen.js](mobile/src/screens/HomeScreen.js) remembers the selected category and which dish or guide is open.
-3. [AppButton.js](mobile/src/components/AppButton.js) gets two instructions from the screen. `title` tells it what to say and `onPress` tells it what to do.
-4. [GlassCard.js](mobile/src/components/GlassCard.js) wraps whatever we put inside it in a rounded, translucent panel.
-5. [colors.js](mobile/src/theme/colors.js) keeps the colours together. Try changing `plum` and see which parts of the screen change.
+1. [App.js](frontend/mobile/App.js) chooses the first screen.
+2. [HomeScreen.js](frontend/mobile/src/screens/HomeScreen.js) remembers the selected category and which dish or guide is open.
+3. [AppButton.js](frontend/mobile/src/components/AppButton.js) gets two instructions from the screen. `title` tells it what to say and `onPress` tells it what to do.
+4. [GlassCard.js](frontend/mobile/src/components/GlassCard.js) wraps whatever we put inside it in a rounded, translucent panel.
+5. [colors.js](frontend/mobile/src/theme/colors.js) keeps the colours together. Try changing `plum` and see which parts of the screen change.
 
 ## How the menu works
 
-[menu.js](mobile/src/data/menu.js) pairs menu items with local photos. [menuItems.js](mobile/src/data/menuItems.js) supplies the starter dishes and meal options.
+[menu.js](frontend/mobile/src/data/menu.js) pairs menu items with local photos. [menuItems.js](frontend/mobile/src/data/menuItems.js) supplies the starter dishes and meal options.
 
-[CategoryFilter.js](mobile/src/components/CategoryFilter.js) tells the home screen which button you tapped. For example, when you tap **Sides**, the following line picks only dishes whose category is Sides.
+[CategoryFilter.js](frontend/mobile/src/components/CategoryFilter.js) tells the home screen which button you tapped. For example, when you tap **Sides**, the following line picks only dishes whose category is Sides.
 
 ```js
 menu.filter(item => item.category === category)
 ```
 
-The home screen uses a `FlatList` to show one [FoodCard](mobile/src/components/FoodCard.js) per matching dish. [ItemScreen.js](mobile/src/screens/ItemScreen.js) reuses that card without the **View item** button.
+The home screen uses a `FlatList` to show one [FoodCard](frontend/mobile/src/components/FoodCard.js) per matching dish. [ItemScreen.js](frontend/mobile/src/screens/ItemScreen.js) reuses that card without the **View item** button.
 
 ## Try a custom order
 
@@ -118,9 +118,9 @@ The home screen uses a `FlatList` to show one [FoodCard](mobile/src/components/F
 3. Tap **+** once. **Add to cart** shows R214 because both burgers get the same extras.
 4. Add them and check the menu shows two items. Open the burger again to start a fresh order.
 
-[OptionGroup.js](mobile/src/components/OptionGroup.js) lets you choose one side or drink. With `multiple` turned on, you can pick several extras or ingredients to remove. Tap a selected extra again to undo it.
+[OptionGroup.js](frontend/mobile/src/components/OptionGroup.js) lets you choose one side or drink. With `multiple` turned on, you can pick several extras or ingredients to remove. Tap a selected extra again to undo it.
 
-[pricing.js](mobile/src/utils/pricing.js) adds the drink and extras to the base price once per meal. [QuantitySelector.js](mobile/src/components/QuantitySelector.js) changes the number of meals. The item screen multiplies those two numbers to show the total.
+[pricing.js](frontend/mobile/src/utils/pricing.js) adds the drink and extras to the base price once per meal. [QuantitySelector.js](frontend/mobile/src/components/QuantitySelector.js) changes the number of meals. The item screen multiplies those two numbers to show the total.
 
 Photos are included under the [Unsplash License](https://unsplash.com/license). Original images include [burger](https://images.unsplash.com/photo-1568901346375-23c9450c58cd), [pizza](https://images.unsplash.com/photo-1574071318508-1cdbab80d002), [fries](https://images.unsplash.com/photo-1573080496219-bb080dd4f877), [cake](https://images.unsplash.com/photo-1578985545062-69928b1d9587), [coffee](https://images.unsplash.com/photo-1461023058943-07fcbe16d735), [salad](https://images.unsplash.com/photo-1512621776951-a57141f2eefd).
 
@@ -130,9 +130,9 @@ Photos are included under the [Unsplash License](https://unsplash.com/license). 
 2. Tap **Edit meal** on the plain burger. Add bacon, then tap **Back to cart**. The total should still be R309. Repeat and choose **Save changes** to see R327.
 3. Change the quantity, remove a meal or tap **Clear cart**. You can cancel before clearing everything.
 
-[CartScreen.js](mobile/src/screens/CartScreen.js) shows one [CartItem](mobile/src/components/CartItem.js) for each entry. Each entry has a unique ID so two burgers can have different toppings. [cart.js](mobile/src/utils/cart.js) uses that ID to update or remove only the entry you chose.
+[CartScreen.js](frontend/mobile/src/screens/CartScreen.js) shows one [CartItem](frontend/mobile/src/components/CartItem.js) for each entry. Each entry has a unique ID so two burgers can have different toppings. [cart.js](frontend/mobile/src/utils/cart.js) uses that ID to update or remove only the entry you chose.
 
-Run `node mobile/tests/cart.test.mjs` from the project folder with Node.js 24 to check the cart calculations and edits.
+Run `node frontend/mobile/tests/cart.test.mjs` from the project folder with Node.js 24 to check the cart calculations and edits.
 
 ## Try checkout
 
@@ -144,15 +144,15 @@ Run `node mobile/tests/cart.test.mjs` from the project folder with Node.js 24 to
 
 ## How an order gets saved
 
-1. [The mobile order service](mobile/src/services/orders.js) sends the meal IDs, quantities, choices, address, test card ID and displayed total.
-2. [The server](server/orders.mjs) gets the customer ID from the session. It checks the choices against [the current menu](server/catalog.mjs) and recalculates the price.
+1. [The mobile order service](frontend/mobile/src/services/orders.js) sends the meal IDs, quantities, choices, address, test card ID and displayed total.
+2. [The server](backend/orders.mjs) gets the customer ID from the session. It checks the choices against [the current menu](backend/catalog.mjs) and recalculates the price.
 3. SQLite saves the order with its customer details, time, status and simulated payment reference. The app displays the receipt number returned by the server.
 
 If the connection drops, retry with the same details before reloading the app. The app remembers the pending request in memory so the server can return the original receipt. Restarting the app clears the cart and pending request. Saved orders stay in the local database.
 
-Run `node --test server/tests/accounts.test.mjs mobile/tests/cart.test.mjs` from the project root to check accounts, cart calculations, orders, admin access and reports using test data.
+Run `node --test backend/tests/accounts.test.mjs frontend/mobile/tests/cart.test.mjs` from the project root to check accounts, cart calculations, orders, admin access and reports using test data.
 
-[CheckoutScreen.js](mobile/src/screens/CheckoutScreen.js) keeps the address and card in its own local state. It uses the same [MealChoices](mobile/src/components/MealChoices.js) and [total calculation](mobile/src/utils/cart.js) as the cart.
+[CheckoutScreen.js](frontend/mobile/src/screens/CheckoutScreen.js) keeps the address and card in its own local state. It uses the same [MealChoices](frontend/mobile/src/components/MealChoices.js) and [total calculation](frontend/mobile/src/utils/cart.js) as the cart.
 
 ## How to read the project
 
@@ -163,12 +163,12 @@ Each folder has a specific job.
 | Folder | What belongs here |
 | --- | --- |
 | docs/ | Designs and planning notes |
-| mobile/src/screens/ | Customer pages |
-| mobile/src/components/ | Reusable pieces such as buttons and food cards |
-| mobile/src/data/ | Sample menu items |
-| mobile/src/theme/ | Colours, spacing and text styles |
-| mobile/src/services/ | Requests to the local server |
-| server/ | Accounts, menu, orders, reports and SQLite database |
-| mobile/src/utils/ | Small calculations such as order totals |
-| mobile/assets/ | Local pictures and icons |
+| frontend/mobile/src/screens/ | Customer pages |
+| frontend/mobile/src/components/ | Reusable pieces such as buttons and food cards |
+| frontend/mobile/src/data/ | Sample menu items |
+| frontend/mobile/src/theme/ | Colours, spacing and text styles |
+| frontend/mobile/src/services/ | Requests to the local server |
+| backend/ | Accounts, menu, orders, reports and SQLite database |
+| frontend/mobile/src/utils/ | Small calculations such as order totals |
+| frontend/mobile/assets/ | Local pictures and icons |
 | admin/ | Separate staff dashboard |

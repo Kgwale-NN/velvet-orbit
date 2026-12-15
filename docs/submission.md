@@ -7,7 +7,7 @@
 - [Public repository and setup instructions](https://github.com/Kgwale-NN/velvet-orbit)
 - [Design and navigation](https://github.com/Kgwale-NN/velvet-orbit/blob/main/docs/design.md)
 - [Section-by-section plan](plan.md)
-- [Mobile source](../mobile/) · [Admin source](../admin/) · [Server source](../server/)
+- [Mobile source](../frontend/mobile/) · [Admin source](../frontend/admin/) · [Server source](../backend/)
 
 The apps run locally. The repository contains the source and instructions. No account, database or shared password is bundled. Use fictional contact details and demo cards only.
 
@@ -26,20 +26,20 @@ Start with the [setup instructions](../README.md). Use a fresh database or the o
 
 | Requirement | Implementation |
 | --- | --- |
-| Registration, login and profile access | [Account screens](../mobile/src/screens/AuthScreen.js), [profile](../mobile/src/screens/ProfileScreen.js), [server sessions](../server/api.mjs) |
-| Food categories, images, prices and details | [Menu](../mobile/src/screens/HomeScreen.js), [food cards](../mobile/src/components/FoodCard.js) |
-| Customisation, extras and quantity | [Item editor](../mobile/src/screens/ItemScreen.js), [pricing](../mobile/src/utils/pricing.js) |
-| View, edit, remove and clear meals | [Cart](../mobile/src/screens/CartScreen.js) |
-| Checkout and orders linked to a customer ID | [Checkout](../mobile/src/screens/CheckoutScreen.js), [order records](../server/orders.mjs) |
-| Restaurant and food management | [Dashboard](../admin/index.html), [catalogue](../server/catalog.mjs) |
-| Order history, status changes and charts | [Sales report](../admin/orders.js), [calculations](../server/history.mjs), [customer receipts](../mobile/src/screens/OrderHistoryScreen.js) |
+| Registration, login and profile access | [Account screens](../frontend/mobile/src/screens/AuthScreen.js), [profile](../frontend/mobile/src/screens/ProfileScreen.js), [server sessions](../backend/api.mjs) |
+| Food categories, images, prices and details | [Menu](../frontend/mobile/src/screens/HomeScreen.js), [food cards](../frontend/mobile/src/components/FoodCard.js) |
+| Customisation, extras and quantity | [Item editor](../frontend/mobile/src/screens/ItemScreen.js), [pricing](../frontend/mobile/src/utils/pricing.js) |
+| View, edit, remove and clear meals | [Cart](../frontend/mobile/src/screens/CartScreen.js) |
+| Checkout and orders linked to a customer ID | [Checkout](../frontend/mobile/src/screens/CheckoutScreen.js), [order records](../backend/orders.mjs) |
+| Restaurant and food management | [Dashboard](../frontend/admin/index.html), [catalogue](../backend/catalog.mjs) |
+| Order history, status changes and charts | [Sales report](../frontend/admin/orders.js), [calculations](../backend/history.mjs), [customer receipts](../frontend/mobile/src/screens/OrderHistoryScreen.js) |
 
 ## Verification
 
 From the repository root, run the following with Node.js 24. The tests create isolated data.
 
 ```sh
-node --test server/tests/accounts.test.mjs mobile/tests/cart.test.mjs
+node --test backend/tests/accounts.test.mjs frontend/mobile/tests/cart.test.mjs
 ```
 
 The tests cover order totals, account access, profile changes, duplicate submissions, persistence, menu edits, admin permissions, cancellation, chart calculations and delivery. The browser dashboard has also been exercised with temporary demo orders.

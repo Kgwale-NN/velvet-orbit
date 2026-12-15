@@ -1,6 +1,6 @@
 import { randomBytes, randomUUID, scrypt, timingSafeEqual } from 'node:crypto';
 import { promisify } from 'node:util';
-import { validateAccount, validateProfile } from '../mobile/src/utils/validateAccount.js';
+import { validateAccount, validateProfile } from '../frontend/mobile/src/utils/validateAccount.js';
 
 const hashPassword = promisify(scrypt);
 
