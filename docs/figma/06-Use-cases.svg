@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1050" viewBox="0 0 1600 1050">
+<rect x="0" y="0" width="1600" height="1050" rx="0" fill="#F8F7FC" stroke="none" stroke-width="2"/>
+<text x="64" y="65" font-family="Arial" font-size="19" font-weight="700" fill="#502D85" text-anchor="start">VELVET ORBIT     /     RESTAURANT APP</text>
+<text x="1536" y="65" font-family="Arial" font-size="19" font-weight="700" fill="#502D85" text-anchor="end">06    /    UX DESIGN</text>
+<text x="64" y="143" font-family="Arial" font-size="60" font-weight="700" fill="#251B40" text-anchor="start">Use case diagram</text>
+<text x="64" y="188" font-family="Arial" font-size="24" font-weight="400" fill="#635D74" text-anchor="start">Guests can browse and build a cart. Signed-in customers can also place orders and manage their account.</text>
+<rect x="300" y="230" width="1000" height="770" rx="28" fill="#FFFFFF" stroke="#E8DEFC" stroke-width="2"/>
+<text x="800" y="280" font-family="Arial" font-size="25" font-weight="700" fill="#251B40" text-anchor="middle">Velvet Orbit</text>
+<g transform="translate(144 445)">
+<circle cx="0" cy="-60" r="22" fill="#251B40"/>
+<path d="M0 -38V23M-42 -13H42M-32 68L0 23L32 68" stroke="#251B40" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="0" y="107" font-family="Arial" font-size="23" font-weight="700" fill="#251B40" text-anchor="middle">Guest</text>
+</g>
+<path d="M186 432L365 349" stroke="#635D74" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="555" cy="349" rx="190" ry="39" fill="#E8DEFC"/>
+<text x="555" y="356" font-family="Arial" font-size="21" font-weight="700" fill="#251B40" text-anchor="middle">Browse menu</text>
+<path d="M186 432L365 443" stroke="#635D74" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="555" cy="443" rx="190" ry="39" fill="#E8DEFC"/>
+<text x="555" y="450" font-family="Arial" font-size="21" font-weight="700" fill="#251B40" text-anchor="middle">Customise dish</text>
+<path d="M186 432L365 537" stroke="#635D74" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="555" cy="537" rx="190" ry="39" fill="#E8DEFC"/>
+<text x="555" y="544" font-family="Arial" font-size="21" font-weight="700" fill="#251B40" text-anchor="middle">Manage cart</text>
+<path d="M186 432L365 631" stroke="#635D74" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="555" cy="631" rx="190" ry="39" fill="#E8DEFC"/>
+<text x="555" y="638" font-family="Arial" font-size="21" font-weight="700" fill="#251B40" text-anchor="middle">Sign in or register</text>
+<g transform="translate(144 840)">
+<circle cx="0" cy="-60" r="22" fill="#251B40"/>
+<path d="M0 -38V23M-42 -13H42M-32 68L0 23L32 68" stroke="#251B40" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="0" y="107" font-family="Arial" font-size="23" font-weight="700" fill="#251B40" text-anchor="middle">Customer</text>
+</g>
+<path d="M186 827L365 737" stroke="#635D74" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="555" cy="737" rx="190" ry="39" fill="#FFE2CF"/>
+<text x="555" y="744" font-family="Arial" font-size="21" font-weight="700" fill="#251B40" text-anchor="middle">Edit profile</text>
+<path d="M186 827L365 831" stroke="#635D74" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="555" cy="831" rx="190" ry="39" fill="#FFE2CF"/>
+<text x="555" y="838" font-family="Arial" font-size="21" font-weight="700" fill="#251B40" text-anchor="middle">Place test order</text>
+<path d="M186 827L365 925" stroke="#635D74" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="555" cy="925" rx="190" ry="39" fill="#FFE2CF"/>
+<text x="555" y="932" font-family="Arial" font-size="21" font-weight="700" fill="#251B40" text-anchor="middle">View own orders</text>
+<g transform="translate(1456 600)">
+<circle cx="0" cy="-60" r="22" fill="#251B40"/>
+<path d="M0 -38V23M-42 -13H42M-32 68L0 23L32 68" stroke="#251B40" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="0" y="107" font-family="Arial" font-size="23" font-weight="700" fill="#251B40" text-anchor="middle">Staff</text>
+</g>
+<path d="M1414 587L1235 354" stroke="#635D74" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="1045" cy="354" rx="190" ry="39" fill="#CDF0E4"/>
+<text x="1045" y="361" font-family="Arial" font-size="21" font-weight="700" fill="#251B40" text-anchor="middle">Sign in to dashboard</text>
+<path d="M1414 587L1235 465" stroke="#635D74" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="1045" cy="465" rx="190" ry="39" fill="#CDF0E4"/>
+<text x="1045" y="472" font-family="Arial" font-size="21" font-weight="700" fill="#251B40" text-anchor="middle">Edit restaurant details</text>
+<path d="M1414 587L1235 576" stroke="#635D74" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="1045" cy="576" rx="190" ry="39" fill="#CDF0E4"/>
+<text x="1045" y="583" font-family="Arial" font-size="21" font-weight="700" fill="#251B40" text-anchor="middle">Manage menu</text>
+<path d="M1414 587L1235 687" stroke="#635D74" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="1045" cy="687" rx="190" ry="39" fill="#CDF0E4"/>
+<text x="1045" y="694" font-family="Arial" font-size="21" font-weight="700" fill="#251B40" text-anchor="middle">Review orders</text>
+<path d="M1414 587L1235 798" stroke="#635D74" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="1045" cy="798" rx="190" ry="39" fill="#CDF0E4"/>
+<text x="1045" y="805" font-family="Arial" font-size="21" font-weight="700" fill="#251B40" text-anchor="middle">Update order status</text>
+<path d="M1414 587L1235 909" stroke="#635D74" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="1045" cy="909" rx="190" ry="39" fill="#CDF0E4"/>
+<text x="1045" y="916" font-family="Arial" font-size="21" font-weight="700" fill="#251B40" text-anchor="middle">Check sales</text>
+</svg>
