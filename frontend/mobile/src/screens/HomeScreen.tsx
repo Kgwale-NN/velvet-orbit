@@ -30,7 +30,7 @@ export default function HomeScreen() {
   const pendingOrder = useRef<PendingOrder | null>(null);
   const [showCart, setShowCart] = useState(false);
   const [session, setSession] = useState<Session | null>(null);
-  const [authMode, setAuthMode] = useState<'Sign in' | 'Sign up' | null>(null);
+  const [showAuth, setShowAuth] = useState(false);
   const [profileToken, setProfileToken] = useState<string | null>(null);
   const [loadingProfile, setLoadingProfile] = useState(false);
   const token = session?.token;
@@ -92,7 +92,7 @@ export default function HomeScreen() {
 
   function handleAccount() {
     if (!session) {
-      setAuthMode('Sign in');
+      setShowAuth(true);
       return;
     }
     endSession();
@@ -117,7 +117,7 @@ export default function HomeScreen() {
     } else if (tab === 'Cart') {
       setShowCart(true);
     } else if (!session) {
-      setAuthMode(tab === 'Sign up' ? 'Sign up' : 'Sign in');
+      setShowAuth(true);
     } else if (tab === 'Orders') {
       setShowOrders(true);
     } else {
@@ -200,10 +200,10 @@ export default function HomeScreen() {
           session={session} onSignIn={setSession} onExpired={sessionExpired}
           pendingOrder={pendingOrder} />
       )}
-      {authMode && (
-        <AuthScreen initialMode={authMode} onClose={() => setAuthMode(null)} onSuccess={result => {
+      {showAuth && (
+        <AuthScreen onClose={() => setShowAuth(false)} onSuccess={result => {
           setSession(result);
-          setAuthMode(null);
+          setShowAuth(false);
         }} />
       )}
       {session && showOrders && (

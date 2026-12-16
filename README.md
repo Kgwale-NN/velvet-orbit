@@ -117,7 +117,7 @@ Run `node backend/tests/accounts.test.ts` from the project root to test registra
 
 ## Try editing your profile
 
-1. Guests see **Menu**, **Cart**, **Sign in** and **Sign up** in the bottom bar. Sign in to see **Orders** and **Profile**, then tap **Profile**.
+1. Guests see **Menu**, **Cart** and **Profile** in the bottom bar. Tap **Profile** to sign in or choose **Sign up** on the sign-in page. Once signed in, tap **Profile** to edit your details.
 2. Change your name and tap **Cancel**. The greeting should stay the same.
 3. Open the profile again. Edit your name, surname, email, phone, delivery address or test card and tap **Save changes**.
 4. Sign out and back in. If you changed your email, use the new one with the same password.
