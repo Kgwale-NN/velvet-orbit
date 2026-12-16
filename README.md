@@ -161,7 +161,7 @@ Photos are included under the [Unsplash License](https://unsplash.com/license). 
 
 [CartScreen.tsx](frontend/mobile/src/screens/CartScreen.tsx) shows one [CartItem](frontend/mobile/src/components/CartItem.tsx) for each entry. Each entry has a unique ID so two burgers can have different toppings. [cart.ts](frontend/mobile/src/utils/cart.ts) uses that ID to update or remove only the entry you chose.
 
-Run `node --test frontend/mobile/tests/cart.test.mjs frontend/mobile/tests/registration.test.mjs` from the project folder with Node.js 24 to check cart edits, totals and registration fields.
+Run `node --test frontend/mobile/tests/cart.test.ts frontend/mobile/tests/registration.test.ts` from the project folder with Node.js 24 to check cart edits, totals and registration fields.
 
 ## Try checkout
 
@@ -179,7 +179,7 @@ Run `node --test frontend/mobile/tests/cart.test.mjs frontend/mobile/tests/regis
 
 If the connection drops, retry with the same details before reloading the app. The app remembers the pending request in memory so the server can return the original receipt. Restarting the app clears the cart and pending request. Saved orders stay in the local database.
 
-Run `node --test backend/tests/accounts.test.ts backend/tests/dashboard.test.ts frontend/mobile/tests/cart.test.mjs` from the project root to check accounts, cart calculations, orders, admin access and reports using test data.
+Run `node --test backend/tests/accounts.test.ts backend/tests/dashboard.test.ts frontend/mobile/tests/cart.test.ts` from the project root to check accounts, cart calculations, orders, admin access and reports using test data.
 
 [CheckoutScreen.tsx](frontend/mobile/src/screens/CheckoutScreen.tsx) keeps the address and card in its own local state. It uses the same [MealChoices](frontend/mobile/src/components/MealChoices.tsx) and [total calculation](frontend/mobile/src/utils/cart.ts) as the cart.
 

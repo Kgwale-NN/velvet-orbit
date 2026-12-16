@@ -3,14 +3,15 @@ import assert from 'node:assert/strict';
 import { addMeal, getCartTotal, removeMeal, updateMeal } from '../src/utils/cart.ts';
 import { getUnitPrice } from '../src/utils/pricing.ts';
 
-const burger = { id: 'burger', price: 95 };
+const burger = { id: 'burger', name: 'Burger', category: 'Mains', description: 'Beef', image: 1, price: 95, extras: [] };
 const cheddar = { name: 'Extra cheddar', price: 12 };
-const plain = { item: burger, quantity: 1, extras: [], unitPrice: 95 };
+const plain = { item: burger, removed: [], quantity: 1, extras: [], unitPrice: 95 };
 const withCheese = {
   item: burger,
+  removed: [],
   quantity: 2,
   extras: [cheddar],
-  unitPrice: getUnitPrice(burger, null, [cheddar]),
+  unitPrice: getUnitPrice(burger, undefined, [cheddar]),
 };
 
 test('two cheese burgers and one plain burger cost R309', () => {

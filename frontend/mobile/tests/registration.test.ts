@@ -9,9 +9,10 @@ const form = {
 };
 
 test('sign-in requires only email and password', () => {
-  assert.match(validateAccount({ ...credentials, email: 'guest' }, false), /email/);
-  assert.match(validateAccount({ ...credentials, password: '' }, false), /password/);
-  assert.equal(validateAccount(credentials, false), '');
+  const login = { ...credentials, name: '', surname: '', phone: '', address: '', cardId: '' };
+  assert.match(validateAccount({ ...login, email: 'guest' }, false), /email/);
+  assert.match(validateAccount({ ...login, password: '' }, false), /password/);
+  assert.equal(validateAccount(login, false), '');
 });
 
 test('registration requires every profile field and accepts only demo cards', () => {
