@@ -1,5 +1,4 @@
 import { Pressable, ScrollView, StyleSheet, Text } from 'react-native';
-import { colors } from '../theme/colors';
 
 type Props = {
   categories: string[];
@@ -39,10 +38,10 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     borderRadius: 28,
     borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.glass,
+    borderColor: '#E4E4E4',
+    backgroundColor: '#FFF',
   },
-  label: { color: colors.accent, fontWeight: '600', fontSize: 16 },
-  selected: { backgroundColor: colors.accent, borderColor: colors.accent },
-  selectedLabel: { color: colors.green },
+  label: { color: '#111', fontWeight: '600', fontSize: 14 },
+  selected: { backgroundColor: '#111', borderColor: '#111' },
+  selectedLabel: { color: '#FFF' },
 });

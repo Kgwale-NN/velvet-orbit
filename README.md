@@ -72,7 +72,7 @@ The [admin folder](frontend/admin/) holds the page, styling and button actions. 
 1. Restart the server after updating the project. Place a demo order in the mobile app. Keep the receipt number.
 2. In the admin dashboard, select **Orders & sales**. Use **Refresh orders** to load new orders. Search by receipt number, customer name or email, or filter by status.
 3. Select **View order** to check the meals, extras, contact details and delivery address. Use **Update status** to move from Received to Preparing, then Out for delivery and Delivered. Staff can also cancel an active order after confirmation. Delivered and Cancelled are final.
-4. In the mobile app, sign in as the customer and tap **My orders**. Pull down to refresh. Customers only see their own receipts.
+4. In the mobile app, sign in as the customer and tap **Orders**. Pull down to refresh. Customers only see their own receipts.
 
 The daily sales chart covers today and the previous six days in South African time. Total sales and the top five dishes cover all dates. Two burgers on one receipt count as two portions. Cancelled orders stay in history and the order count but contribute nothing to sales or dish rankings. Search and status filters affect only the history list.
 
@@ -80,7 +80,7 @@ The server calculates the report in [history.mjs](backend/history.mjs). The brow
 
 ## Try registration and login
 
-Add a burger, tap **View cart**, then **Sign in to check out** and **Sign up**. Enter your name, surname, contact number, delivery address, email and a password of at least eight characters. Choose a test card and tap **Sign up**. The same burger should be there when you return. Go back to the menu, sign out and sign in again with the same email and password.
+Add a burger, tap **Cart**, then **Sign in to check out** and **Sign up**. Enter your name, surname, contact number, delivery address, email and a password of at least eight characters. Choose a test card and tap **Sign up**. The same burger should be there when you return. Go back to the menu, sign out and sign in again with the same email and password.
 
 - [AuthScreen.tsx](frontend/mobile/src/screens/AuthScreen.tsx) switches between login and [single-page sign-up](frontend/mobile/src/components/SignUpForm.tsx). [auth.ts](frontend/mobile/src/services/auth.ts) sends the form to the local server.
 - [accounts.mjs](backend/accounts.mjs) assigns a unique user ID and stores a salted password hash. The test card is saved as a label ID. Never enter real payment information.
@@ -91,7 +91,7 @@ Run `node backend/tests/accounts.test.mjs` from the project root to test registr
 
 ## Try editing your profile
 
-1. Sign in and tap **My profile** beside your greeting. Guests cannot open this screen.
+1. Sign in and tap **Profile** in the bottom bar. Guests see **Sign in** there.
 2. Change your name and tap **Cancel**. The greeting should stay the same.
 3. Open the profile again. Edit your name, surname, email, phone, delivery address or test card and tap **Save changes**.
 4. Sign out and back in. If you changed your email, use the new one with the same password.
@@ -118,7 +118,7 @@ Tap **Sides** to see Parmesan chips and rainbow salad. Open either dish and tap 
 menu.filter(item => item.category === category)
 ```
 
-The home screen uses a `FlatList` to show one [FoodCard](frontend/mobile/src/components/FoodCard.tsx) per matching dish. [ItemScreen.tsx](frontend/mobile/src/screens/ItemScreen.tsx) reuses that card without the **View item** button.
+The home screen uses a `FlatList` to show one [FoodCard](frontend/mobile/src/components/FoodCard.tsx) per matching dish. [ItemScreen.tsx](frontend/mobile/src/screens/ItemScreen.tsx) reuses that card when you tap a dish. Swipe the featured photos or tap **Menu** to jump to the categories.
 
 ## Try a custom order
 
@@ -135,7 +135,7 @@ Photos are included under the [Unsplash License](https://unsplash.com/license). 
 
 ## Try the cart
 
-1. Add two burgers with extra cheddar and one plain burger. Tap **View cart**. The two entries should total R309.
+1. Add two burgers with extra cheddar and one plain burger. Tap **Cart**. The two entries should total R309.
 2. Tap **Edit meal** on the plain burger. Add bacon, then tap **Back to cart**. The total should still be R309. Repeat and choose **Save changes** to see R327.
 3. Change the quantity, remove a meal or tap **Clear cart**. You can cancel before clearing everything.
 

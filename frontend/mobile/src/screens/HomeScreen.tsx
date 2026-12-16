@@ -1,14 +1,13 @@
-import Wordmark from '../components/Wordmark';
+import FeaturedMenu from '../components/FeaturedMenu';
+import MenuBar, { type MenuTab } from '../components/MenuBar';
 import type { Dish, MenuItem, Restaurant, Meal, CartEntry, User, Session, PendingOrder } from '../types/models';
 import { useEffect, useRef, useState } from 'react';
 import { Alert, FlatList, Pressable, StatusBar, StyleSheet, Text, View } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import CategoryFilter from '../components/CategoryFilter';
 import FoodCard from '../components/FoodCard';
 import { menu as starterMenu, addPhotos } from '../data/menu';
 import { request } from '../services/api';
-import { colors } from '../theme/colors';
 import { addMeal } from '../utils/cart';
 import { getProfile, signOut } from '../services/auth';
 import AuthScreen from './AuthScreen';
@@ -104,6 +103,30 @@ export default function HomeScreen() {
     setSelectedItem(null);
   }
 
+  const list = useRef<FlatList<MenuItem>>(null);
+  const [bannerHeight, setBannerHeight] = useState(0);
+  const [activeTab, setActiveTab] = useState<MenuTab>('Home');
+  const insets = useSafeAreaInsets();
+
+  function selectTab(tab: MenuTab) {
+    if (tab === 'Home' || tab === 'Menu') {
+      const offset = tab === 'Home' ? 0 : Math.max(0, bannerHeight - insets.top);
+      list.current?.scrollToOffset({ offset, animated: true });
+    } else if (tab === 'Cart') {
+      setShowCart(true);
+    } else if (!session) {
+      setShowAuth(true);
+    } else if (tab === 'Orders') {
+      setShowOrders(true);
+    } else {
+      openProfile();
+    }
+  }
+
+  function viewDish(item: MenuItem) {
+    if (!loadingProfile) setSelectedItem(item);
+  }
+
   if (showLanding) {
     return (
       <LandingScreen
@@ -123,117 +146,87 @@ export default function HomeScreen() {
     : menu.filter(item => item.category === category);
 
   return (
-    <LinearGradient colors={colors.background} style={styles.screen}>
-      <StatusBar barStyle="light-content" />
-      <SafeAreaView style={styles.screen}>
-        <FlatList
-          refreshing={refreshing}
-          onRefresh={refreshMenu}
-          ListEmptyComponent={<Text style={styles.welcome}>No meals available right now.</Text>}
-          contentContainerStyle={styles.menu}
-          data={visibleItems}
-          keyExtractor={item => item.id}
-          ListHeaderComponent={
-            <View>
-              <View style={styles.row}>
-                {restaurant.name === 'Velvet Orbit' ? (
-                  <Wordmark size={25} />
-                ) : (
-                  <Text style={styles.brand}>{restaurant.name}</Text>
-                )}
-                <Pressable accessibilityRole="button" disabled={loadingProfile} onPress={() => setShowGuide(true)}>
-                  <Text style={styles.guide}>How to order</Text>
-                </Pressable>
-              </View>
-              {Boolean(restaurant.address) && (
-                <Text style={styles.info}>{restaurant.address}{'\n'}{restaurant.hours} · {restaurant.phone}</Text>
-              )}
+    <SafeAreaView style={styles.screen} edges={['left', 'right']}>
+      <StatusBar barStyle="dark-content" />
+      <FlatList
+        ref={list}
+        refreshing={refreshing}
+        onRefresh={refreshMenu}
+        progressViewOffset={insets.top}
+        onScroll={event => {
+          const offset = event.nativeEvent.contentOffset.y;
+          setActiveTab(offset > 0 && offset >= bannerHeight - insets.top - 10 ? 'Menu' : 'Home');
+        }}
+        contentContainerStyle={{ paddingBottom: insets.bottom + 108 }}
+        data={visibleItems}
+        keyExtractor={item => item.id}
+        ListHeaderComponent={
+          <View>
+            <View onLayout={event => setBannerHeight(event.nativeEvent.layout.height)}>
+              <FeaturedMenu items={menu} onOrder={viewDish} />
+            </View>
+            <View style={[styles.section, !bannerHeight && { paddingTop: insets.top + 24 }]}>
+              <Text style={styles.tag}>{restaurant.name}</Text>
+              <Text accessibilityRole="header" style={styles.heading}>Our Menu</Text>
+              {session && <Text style={styles.info}>Hello, {session.user.name}</Text>}
               {offline && <Text style={styles.info}>Offline menu · Pull down to retry</Text>}
-              <View style={styles.row}>
-                <Text style={styles.heading}>Our menu</Text>
-                <Pressable accessibilityRole="button" disabled={loadingProfile} onPress={handleAccount}>
-                  <Text style={styles.guide}>{session ? 'Sign out' : 'Sign in'}</Text>
-                </Pressable>
-              </View>
-              {session && (
-                <View style={styles.profileRow}>
-                  <Text style={styles.welcome}>Hello, {session.user.name}</Text>
-                  <Pressable accessibilityRole="button" disabled={loadingProfile} onPress={() => setShowOrders(true)}>
-                    <Text style={styles.guide}>My orders</Text>
-                  </Pressable>
-                  <Pressable accessibilityRole="button" disabled={loadingProfile} onPress={openProfile}>
-                    <Text style={styles.guide}>{loadingProfile ? 'Loading…' : 'My profile'}</Text>
-                  </Pressable>
-                </View>
-              )}
               <CategoryFilter categories={categories} selected={category} onSelect={setCategory} />
             </View>
-          }
-          renderItem={({ item }) => (
-            <FoodCard item={item} onView={loadingProfile ? undefined : setSelectedItem} />
-          )}
-        />
-        {selectedItem && (
-          <ItemScreen item={selectedItem} onClose={() => setSelectedItem(null)} onSave={addToCart} />
-        )}
-        {showGuide && <WelcomeScreen onClose={() => setShowGuide(false)} />}
-        <Pressable accessibilityRole="button" disabled={loadingProfile} onPress={() => setShowCart(true)}>
-          <Text accessibilityLiveRegion="polite" style={styles.cart}>
-            View cart · {itemCount} {itemCount === 1 ? 'item' : 'items'}
-          </Text>
-        </Pressable>
-        {showCart && (
-          <CartScreen cart={cart} setCart={setCart} onClose={() => setShowCart(false)}
-            session={session} onSignIn={setSession} onExpired={sessionExpired}
-            pendingOrder={pendingOrder} />
-        )}
-        {showAuth && (
-          <AuthScreen onClose={() => setShowAuth(false)} onSuccess={result => {
-            setSession(result);
-            setShowAuth(false);
-          }} />
-        )}
-        {session && showOrders && (
-          <OrderHistoryScreen token={session.token} onClose={() => setShowOrders(false)} onExpired={sessionExpired} />
-        )}
-        {session && profileToken === token && (
-          <ProfileScreen session={session} onClose={() => setProfileToken(null)}
-            onSaved={profileSaved} onExpired={sessionExpired} />
-        )}
-      </SafeAreaView>
-    </LinearGradient>
+          </View>
+        }
+        ListEmptyComponent={<Text style={styles.section}>No meals available right now.</Text>}
+        renderItem={({ item }) => <FoodCard item={item} onView={viewDish} />}
+        ListFooterComponent={
+          <View style={styles.section}>
+            <Text style={styles.brand}>{restaurant.name}</Text>
+            {!!restaurant.address && <Text style={styles.info}>{restaurant.address}</Text>}
+            <Text style={styles.info}>{[restaurant.hours, restaurant.phone].filter(Boolean).join(' · ')}</Text>
+            <View style={styles.links}>
+              <Pressable accessibilityRole="button" disabled={loadingProfile} onPress={() => setShowGuide(true)}>
+                <Text style={styles.link}>How to order</Text>
+              </Pressable>
+              <Pressable accessibilityRole="button" disabled={loadingProfile} onPress={handleAccount}>
+                <Text style={styles.link}>{session ? 'Sign out' : 'Sign in'}</Text>
+              </Pressable>
+            </View>
+          </View>
+        }
+      />
+      <MenuBar active={activeTab} count={itemCount} signedIn={!!session} busy={loadingProfile} onSelect={selectTab} />
+      {selectedItem && (
+        <ItemScreen item={selectedItem} onClose={() => setSelectedItem(null)} onSave={addToCart} />
+      )}
+      {showGuide && <WelcomeScreen onClose={() => setShowGuide(false)} />}
+      {showCart && (
+        <CartScreen cart={cart} setCart={setCart} onClose={() => setShowCart(false)}
+          session={session} onSignIn={setSession} onExpired={sessionExpired}
+          pendingOrder={pendingOrder} />
+      )}
+      {showAuth && (
+        <AuthScreen onClose={() => setShowAuth(false)} onSuccess={result => {
+          setSession(result);
+          setShowAuth(false);
+        }} />
+      )}
+      {session && showOrders && (
+        <OrderHistoryScreen token={session.token} onClose={() => setShowOrders(false)} onExpired={sessionExpired} />
+      )}
+      {session && profileToken === token && (
+        <ProfileScreen session={session} onClose={() => setProfileToken(null)}
+          onSaved={profileSaved} onExpired={sessionExpired} />
+      )}
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1 },
-  info: { color: colors.text, lineHeight: 21 },
-  profileRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    backgroundColor: colors.glass,
-    borderRadius: 20,
-    paddingHorizontal: 16,
-    gap: 12,
-  },
-  welcome: { flex: 1, minWidth: 95, fontSize: 17, color: colors.text },
-  cart: {
-    backgroundColor: colors.glass,
-    color: colors.accent,
-    textAlign: 'center',
-    fontWeight: '700',
-    padding: 16,
-  },
-  menu: { paddingHorizontal: 18, paddingBottom: 24, gap: 14 },
-  row: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingVertical: 10,
-  },
-  brand: { flexShrink: 1, color: colors.accent, fontWeight: '800', letterSpacing: 3 },
-  guide: { color: colors.accent, paddingVertical: 14, fontWeight: '600' },
-  heading: { color: colors.text, fontSize: 38, fontWeight: '800' },
+  screen: { flex: 1, backgroundColor: '#FFF' },
+  section: { paddingHorizontal: 18, paddingTop: 28 },
+  tag: { backgroundColor: '#F8C8D6', color: '#111', fontSize: 13, fontWeight: '500',
+    paddingVertical: 5, paddingHorizontal: 12, borderRadius: 6, alignSelf: 'flex-start' },
+  heading: { fontSize: 38, letterSpacing: -1.5, fontWeight: '900', color: '#090909', marginTop: 5 },
+  info: { fontSize: 15, color: '#505050', lineHeight: 22, marginTop: 4 },
+  brand: { fontSize: 22, fontWeight: '800', color: '#111' },
+  links: { flexDirection: 'row', justifyContent: 'space-between' },
+  link: { paddingVertical: 16, color: '#111', textDecorationLine: 'underline', fontWeight: '600' },
 });
