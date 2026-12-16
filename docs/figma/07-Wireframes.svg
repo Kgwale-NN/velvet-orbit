@@ -1,0 +1,270 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2032" height="1970" viewBox="0 0 2032 1970">
+<rect x="0" y="0" width="2032" height="1970" rx="0" fill="#EBECF0" stroke="none" stroke-width="2"/>
+<text x="56" y="75" font-family="Arial" font-size="23" font-weight="700" fill="#251B40" text-anchor="start">VELVET ORBIT    /    07     CUSTOMER APP</text>
+<text x="56" y="155" font-family="Arial" font-size="58" font-weight="700" fill="#251B40" text-anchor="start">Mobile wireframes</text>
+<text x="56" y="201" font-family="Arial" font-size="24" font-weight="400" fill="#251B40" text-anchor="start">Follow screens 01 to 06 for a signed-in order. Guests sign in at checkout. Profile details can be changed separately.</text>
+<g transform="translate(56 250)">
+<rect x="0" y="0" width="390" height="800" rx="32" fill="#F4F5F6" stroke="#A3A3AA" stroke-width="2"/>
+<text x="25" y="48" font-family="Arial" font-size="14" font-weight="700" fill="#45474D" text-anchor="start">VELVET ORBIT</text>
+<text x="362" y="48" font-family="Arial" font-size="15" font-weight="700" fill="#45474D" text-anchor="end">01</text>
+<text x="24" y="107" font-family="Arial" font-size="36" font-weight="700" fill="#292B31" text-anchor="start">Explore</text>
+<g transform="translate(137 133)">
+<rect x="0" y="0" width="116" height="100" rx="10" fill="#E3E4E9" stroke="none" stroke-width="2"/>
+<path d="M6 6L110 94M110 6L6 94" stroke="#B7BBC2" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(20 257)">
+<rect x="0" y="0" width="350" height="92" rx="10" fill-opacity="0.82" fill="#FFFFFF" stroke="#D5D6DB" stroke-width="2"/>
+<text x="18" y="37" font-family="Arial" font-size="18" font-weight="700" fill="#292B31" text-anchor="start">Mains     Sides     Desserts     Drinks</text>
+<text x="18" y="66" font-family="Arial" font-size="16" font-weight="400" fill="#45474D" text-anchor="start">All dishes</text>
+</g>
+<g transform="translate(20 360)">
+<rect x="0" y="0" width="350" height="92" rx="10" fill-opacity="0.82" fill="#FFFFFF" stroke="#D5D6DB" stroke-width="2"/>
+<text x="18" y="37" font-family="Arial" font-size="18" font-weight="700" fill="#292B31" text-anchor="start">Classic burger</text>
+<text x="18" y="66" font-family="Arial" font-size="16" font-weight="400" fill="#45474D" text-anchor="start">R95    •    Includes chips</text>
+</g>
+<g transform="translate(20 463)">
+<rect x="0" y="0" width="350" height="92" rx="10" fill-opacity="0.82" fill="#FFFFFF" stroke="#D5D6DB" stroke-width="2"/>
+<text x="18" y="37" font-family="Arial" font-size="18" font-weight="700" fill="#292B31" text-anchor="start">Fresh salad</text>
+<text x="18" y="66" font-family="Arial" font-size="16" font-weight="400" fill="#45474D" text-anchor="start">View dish</text>
+</g>
+<g transform="translate(20 566)">
+<rect x="0" y="0" width="350" height="92" rx="10" fill-opacity="0.82" fill="#FFFFFF" stroke="#D5D6DB" stroke-width="2"/>
+<text x="18" y="37" font-family="Arial" font-size="18" font-weight="700" fill="#292B31" text-anchor="start">Chocolate cake</text>
+<text x="18" y="66" font-family="Arial" font-size="16" font-weight="400" fill="#45474D" text-anchor="start">View dish</text>
+</g>
+<rect x="20" y="694" width="350" height="65" rx="32" fill="#45474D" stroke="none" stroke-width="2"/>
+<text x="195" y="734" font-family="Arial" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">Choose burger   •   R95</text>
+<rect x="137" y="780" width="116" height="5" rx="2" fill="#292B31" stroke="none" stroke-width="2"/>
+</g>
+<g transform="translate(566 250)">
+<rect x="0" y="0" width="390" height="800" rx="32" fill="#F4F5F6" stroke="#A3A3AA" stroke-width="2"/>
+<text x="25" y="48" font-family="Arial" font-size="14" font-weight="700" fill="#45474D" text-anchor="start">VELVET ORBIT</text>
+<text x="362" y="48" font-family="Arial" font-size="15" font-weight="700" fill="#45474D" text-anchor="end">02</text>
+<text x="24" y="107" font-family="Arial" font-size="36" font-weight="700" fill="#292B31" text-anchor="start">Your burger</text>
+<g transform="translate(137 133)">
+<rect x="0" y="0" width="116" height="100" rx="10" fill="#E3E4E9" stroke="none" stroke-width="2"/>
+<path d="M6 6L110 94M110 6L6 94" stroke="#B7BBC2" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(20 257)">
+<rect x="0" y="0" width="350" height="92" rx="10" fill-opacity="0.82" fill="#FFFFFF" stroke="#D5D6DB" stroke-width="2"/>
+<text x="18" y="37" font-family="Arial" font-size="18" font-weight="700" fill="#292B31" text-anchor="start">Classic burger</text>
+<text x="18" y="66" font-family="Arial" font-size="16" font-weight="400" fill="#45474D" text-anchor="start">R95    •    Chips included</text>
+</g>
+<g transform="translate(20 360)">
+<rect x="0" y="0" width="350" height="92" rx="10" fill-opacity="0.82" fill="#FFFFFF" stroke="#D5D6DB" stroke-width="2"/>
+<text x="18" y="37" font-family="Arial" font-size="18" font-weight="700" fill="#292B31" text-anchor="start">Ingredients</text>
+<text x="18" y="66" font-family="Arial" font-size="16" font-weight="400" fill="#45474D" text-anchor="start">Tomato     •     Remove</text>
+</g>
+<g transform="translate(20 463)">
+<rect x="0" y="0" width="350" height="92" rx="10" fill-opacity="0.82" fill="#FFFFFF" stroke="#D5D6DB" stroke-width="2"/>
+<text x="18" y="37" font-family="Arial" font-size="18" font-weight="700" fill="#292B31" text-anchor="start">Extras</text>
+<text x="18" y="66" font-family="Arial" font-size="16" font-weight="400" fill="#45474D" text-anchor="start">+ Cheddar     R12</text>
+</g>
+<g transform="translate(20 566)">
+<rect x="0" y="0" width="350" height="92" rx="10" fill-opacity="0.82" fill="#FFFFFF" stroke="#D5D6DB" stroke-width="2"/>
+<text x="18" y="37" font-family="Arial" font-size="18" font-weight="700" fill="#292B31" text-anchor="start">Quantity</text>
+<text x="18" y="66" font-family="Arial" font-size="16" font-weight="400" fill="#45474D" text-anchor="start">−          1          +</text>
+</g>
+<rect x="20" y="694" width="350" height="65" rx="32" fill="#45474D" stroke="none" stroke-width="2"/>
+<text x="195" y="734" font-family="Arial" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">Add to cart   •   R95</text>
+<rect x="137" y="780" width="116" height="5" rx="2" fill="#292B31" stroke="none" stroke-width="2"/>
+</g>
+<g transform="translate(1076 250)">
+<rect x="0" y="0" width="390" height="800" rx="32" fill="#F4F5F6" stroke="#A3A3AA" stroke-width="2"/>
+<text x="25" y="48" font-family="Arial" font-size="14" font-weight="700" fill="#45474D" text-anchor="start">VELVET ORBIT</text>
+<text x="362" y="48" font-family="Arial" font-size="15" font-weight="700" fill="#45474D" text-anchor="end">03</text>
+<text x="24" y="107" font-family="Arial" font-size="36" font-weight="700" fill="#292B31" text-anchor="start">Your cart</text>
+<g transform="translate(137 133)">
+<rect x="0" y="0" width="116" height="100" rx="10" fill="#E3E4E9" stroke="none" stroke-width="2"/>
+<path d="M6 6L110 94M110 6L6 94" stroke="#B7BBC2" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(20 257)">
+<rect x="0" y="0" width="350" height="92" rx="10" fill-opacity="0.82" fill="#FFFFFF" stroke="#D5D6DB" stroke-width="2"/>
+<text x="18" y="37" font-family="Arial" font-size="18" font-weight="700" fill="#292B31" text-anchor="start">Classic burger</text>
+<text x="18" y="66" font-family="Arial" font-size="16" font-weight="400" fill="#45474D" text-anchor="start">Chips included     •     R95</text>
+</g>
+<g transform="translate(20 360)">
+<rect x="0" y="0" width="350" height="92" rx="10" fill-opacity="0.82" fill="#FFFFFF" stroke="#D5D6DB" stroke-width="2"/>
+<text x="18" y="37" font-family="Arial" font-size="18" font-weight="700" fill="#292B31" text-anchor="start">Quantity      −    1    +</text>
+<text x="18" y="66" font-family="Arial" font-size="16" font-weight="400" fill="#45474D" text-anchor="start">Edit meal     /     Remove</text>
+</g>
+<g transform="translate(20 463)">
+<rect x="0" y="0" width="350" height="92" rx="10" fill-opacity="0.82" fill="#FFFFFF" stroke="#D5D6DB" stroke-width="2"/>
+<text x="18" y="37" font-family="Arial" font-size="18" font-weight="700" fill="#292B31" text-anchor="start">Subtotal</text>
+<text x="18" y="66" font-family="Arial" font-size="16" font-weight="400" fill="#45474D" text-anchor="start">1 meal</text>
+</g>
+<g transform="translate(20 566)">
+<rect x="0" y="0" width="350" height="92" rx="10" fill-opacity="0.82" fill="#FFFFFF" stroke="#D5D6DB" stroke-width="2"/>
+<text x="18" y="37" font-family="Arial" font-size="18" font-weight="700" fill="#292B31" text-anchor="start">Total</text>
+<text x="18" y="66" font-family="Arial" font-size="16" font-weight="400" fill="#45474D" text-anchor="start">R95</text>
+</g>
+<rect x="20" y="694" width="350" height="65" rx="32" fill="#45474D" stroke="none" stroke-width="2"/>
+<text x="195" y="734" font-family="Arial" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">Checkout   •   R95</text>
+<rect x="137" y="780" width="116" height="5" rx="2" fill="#292B31" stroke="none" stroke-width="2"/>
+</g>
+<g transform="translate(1586 250)">
+<rect x="0" y="0" width="390" height="800" rx="32" fill="#F4F5F6" stroke="#A3A3AA" stroke-width="2"/>
+<text x="25" y="48" font-family="Arial" font-size="14" font-weight="700" fill="#45474D" text-anchor="start">VELVET ORBIT</text>
+<text x="362" y="48" font-family="Arial" font-size="15" font-weight="700" fill="#45474D" text-anchor="end">04</text>
+<text x="24" y="107" font-family="Arial" font-size="36" font-weight="700" fill="#292B31" text-anchor="start">Checkout</text>
+<g transform="translate(137 133)">
+<rect x="0" y="0" width="116" height="100" rx="10" fill="#E3E4E9" stroke="none" stroke-width="2"/>
+<path d="M6 6L110 94M110 6L6 94" stroke="#B7BBC2" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(20 257)">
+<rect x="0" y="0" width="350" height="92" rx="10" fill-opacity="0.82" fill="#FFFFFF" stroke="#D5D6DB" stroke-width="2"/>
+<text x="18" y="37" font-family="Arial" font-size="18" font-weight="700" fill="#292B31" text-anchor="start">Deliver to Thato</text>
+<text x="18" y="66" font-family="Arial" font-size="16" font-weight="400" fill="#45474D" text-anchor="start">12 Park Street, Pretoria</text>
+</g>
+<g transform="translate(20 360)">
+<rect x="0" y="0" width="350" height="92" rx="10" fill-opacity="0.82" fill="#FFFFFF" stroke="#D5D6DB" stroke-width="2"/>
+<text x="18" y="37" font-family="Arial" font-size="18" font-weight="700" fill="#292B31" text-anchor="start">Payment method</text>
+<text x="18" y="66" font-family="Arial" font-size="16" font-weight="400" fill="#45474D" text-anchor="start">Test Visa    ••••    4242</text>
+</g>
+<g transform="translate(20 463)">
+<rect x="0" y="0" width="350" height="92" rx="10" fill-opacity="0.82" fill="#FFFFFF" stroke="#D5D6DB" stroke-width="2"/>
+<text x="18" y="37" font-family="Arial" font-size="18" font-weight="700" fill="#292B31" text-anchor="start">Classic burger × 1</text>
+<text x="18" y="66" font-family="Arial" font-size="16" font-weight="400" fill="#45474D" text-anchor="start">Chips included</text>
+</g>
+<g transform="translate(20 566)">
+<rect x="0" y="0" width="350" height="92" rx="10" fill-opacity="0.82" fill="#FFFFFF" stroke="#D5D6DB" stroke-width="2"/>
+<text x="18" y="37" font-family="Arial" font-size="18" font-weight="700" fill="#292B31" text-anchor="start">Total due</text>
+<text x="18" y="66" font-family="Arial" font-size="16" font-weight="400" fill="#45474D" text-anchor="start">R95</text>
+</g>
+<rect x="20" y="694" width="350" height="65" rx="32" fill="#45474D" stroke="none" stroke-width="2"/>
+<text x="195" y="734" font-family="Arial" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">Pay R95   •   Demo</text>
+<rect x="137" y="780" width="116" height="5" rx="2" fill="#292B31" stroke="none" stroke-width="2"/>
+</g>
+<g transform="translate(56 1125)">
+<rect x="0" y="0" width="390" height="800" rx="32" fill="#F4F5F6" stroke="#A3A3AA" stroke-width="2"/>
+<text x="25" y="48" font-family="Arial" font-size="14" font-weight="700" fill="#45474D" text-anchor="start">VELVET ORBIT</text>
+<text x="362" y="48" font-family="Arial" font-size="15" font-weight="700" fill="#45474D" text-anchor="end">05</text>
+<text x="24" y="107" font-family="Arial" font-size="36" font-weight="700" fill="#292B31" text-anchor="start">Order received</text>
+<g transform="translate(137 133)">
+<rect x="0" y="0" width="116" height="100" rx="10" fill="#E3E4E9" stroke="none" stroke-width="2"/>
+<path d="M6 6L110 94M110 6L6 94" stroke="#B7BBC2" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(20 257)">
+<rect x="0" y="0" width="350" height="92" rx="10" fill-opacity="0.82" fill="#FFFFFF" stroke="#D5D6DB" stroke-width="2"/>
+<text x="18" y="37" font-family="Arial" font-size="18" font-weight="700" fill="#292B31" text-anchor="start">Thank you, Thato</text>
+<text x="18" y="66" font-family="Arial" font-size="16" font-weight="400" fill="#45474D" text-anchor="start">Your test payment went through.</text>
+</g>
+<g transform="translate(20 360)">
+<rect x="0" y="0" width="350" height="92" rx="10" fill-opacity="0.82" fill="#FFFFFF" stroke="#D5D6DB" stroke-width="2"/>
+<text x="18" y="37" font-family="Arial" font-size="18" font-weight="700" fill="#292B31" text-anchor="start">Receipt</text>
+<text x="18" y="66" font-family="Arial" font-size="16" font-weight="400" fill="#45474D" text-anchor="start">VO-00001</text>
+</g>
+<g transform="translate(20 463)">
+<rect x="0" y="0" width="350" height="92" rx="10" fill-opacity="0.82" fill="#FFFFFF" stroke="#D5D6DB" stroke-width="2"/>
+<text x="18" y="37" font-family="Arial" font-size="18" font-weight="700" fill="#292B31" text-anchor="start">Classic burger × 1</text>
+<text x="18" y="66" font-family="Arial" font-size="16" font-weight="400" fill="#45474D" text-anchor="start">Chips included</text>
+</g>
+<g transform="translate(20 566)">
+<rect x="0" y="0" width="350" height="92" rx="10" fill-opacity="0.82" fill="#FFFFFF" stroke="#D5D6DB" stroke-width="2"/>
+<text x="18" y="37" font-family="Arial" font-size="18" font-weight="700" fill="#292B31" text-anchor="start">Paid</text>
+<text x="18" y="66" font-family="Arial" font-size="16" font-weight="400" fill="#45474D" text-anchor="start">R95</text>
+</g>
+<rect x="20" y="694" width="350" height="65" rx="32" fill="#45474D" stroke="none" stroke-width="2"/>
+<text x="195" y="734" font-family="Arial" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">View my orders</text>
+<rect x="137" y="780" width="116" height="5" rx="2" fill="#292B31" stroke="none" stroke-width="2"/>
+</g>
+<g transform="translate(566 1125)">
+<rect x="0" y="0" width="390" height="800" rx="32" fill="#F4F5F6" stroke="#A3A3AA" stroke-width="2"/>
+<text x="25" y="48" font-family="Arial" font-size="14" font-weight="700" fill="#45474D" text-anchor="start">VELVET ORBIT</text>
+<text x="362" y="48" font-family="Arial" font-size="15" font-weight="700" fill="#45474D" text-anchor="end">06</text>
+<text x="24" y="107" font-family="Arial" font-size="36" font-weight="700" fill="#292B31" text-anchor="start">My orders</text>
+<g transform="translate(195 182)">
+<circle cx="0" cy="0" r="46" fill="#DBDDE0"/>
+<text x="0" y="9" font-family="Arial" font-size="26" font-weight="700" fill="#292B31" text-anchor="middle">VO</text>
+</g>
+<g transform="translate(20 257)">
+<rect x="0" y="0" width="350" height="92" rx="10" fill-opacity="0.82" fill="#FFFFFF" stroke="#D5D6DB" stroke-width="2"/>
+<text x="18" y="37" font-family="Arial" font-size="18" font-weight="700" fill="#292B31" text-anchor="start">VO-00001</text>
+<text x="18" y="66" font-family="Arial" font-size="16" font-weight="400" fill="#45474D" text-anchor="start">Classic burger    •    R95</text>
+</g>
+<g transform="translate(20 360)">
+<rect x="0" y="0" width="350" height="92" rx="10" fill-opacity="0.82" fill="#FFFFFF" stroke="#D5D6DB" stroke-width="2"/>
+<text x="18" y="37" font-family="Arial" font-size="18" font-weight="700" fill="#292B31" text-anchor="start">Preparing</text>
+<text x="18" y="66" font-family="Arial" font-size="16" font-weight="400" fill="#45474D" text-anchor="start">The kitchen is making your meal.</text>
+</g>
+<g transform="translate(20 463)">
+<rect x="0" y="0" width="350" height="92" rx="10" fill-opacity="0.82" fill="#FFFFFF" stroke="#D5D6DB" stroke-width="2"/>
+<text x="18" y="37" font-family="Arial" font-size="18" font-weight="700" fill="#292B31" text-anchor="start">Delivery address</text>
+<text x="18" y="66" font-family="Arial" font-size="16" font-weight="400" fill="#45474D" text-anchor="start">12 Park Street, Pretoria</text>
+</g>
+<g transform="translate(20 566)">
+<rect x="0" y="0" width="350" height="92" rx="10" fill-opacity="0.82" fill="#FFFFFF" stroke="#D5D6DB" stroke-width="2"/>
+<text x="18" y="37" font-family="Arial" font-size="18" font-weight="700" fill="#292B31" text-anchor="start">Refresh status</text>
+<text x="18" y="66" font-family="Arial" font-size="16" font-weight="400" fill="#45474D" text-anchor="start">Check for updates</text>
+</g>
+<rect x="20" y="694" width="350" height="65" rx="32" fill="#45474D" stroke="none" stroke-width="2"/>
+<text x="195" y="734" font-family="Arial" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">Back to menu</text>
+<rect x="137" y="780" width="116" height="5" rx="2" fill="#292B31" stroke="none" stroke-width="2"/>
+</g>
+<g transform="translate(1076 1125)">
+<rect x="0" y="0" width="390" height="800" rx="32" fill="#F4F5F6" stroke="#A3A3AA" stroke-width="2"/>
+<text x="25" y="48" font-family="Arial" font-size="14" font-weight="700" fill="#45474D" text-anchor="start">VELVET ORBIT</text>
+<text x="362" y="48" font-family="Arial" font-size="15" font-weight="700" fill="#45474D" text-anchor="end">07</text>
+<text x="24" y="107" font-family="Arial" font-size="36" font-weight="700" fill="#292B31" text-anchor="start">Sign in</text>
+<g transform="translate(195 182)">
+<circle cx="0" cy="0" r="46" fill="#DBDDE0"/>
+<text x="0" y="9" font-family="Arial" font-size="26" font-weight="700" fill="#292B31" text-anchor="middle">TM</text>
+</g>
+<g transform="translate(20 257)">
+<rect x="0" y="0" width="350" height="92" rx="10" fill-opacity="0.82" fill="#FFFFFF" stroke="#D5D6DB" stroke-width="2"/>
+<text x="18" y="37" font-family="Arial" font-size="18" font-weight="700" fill="#292B31" text-anchor="start">Email</text>
+<text x="18" y="66" font-family="Arial" font-size="16" font-weight="400" fill="#45474D" text-anchor="start">Enter your email</text>
+</g>
+<g transform="translate(20 360)">
+<rect x="0" y="0" width="350" height="92" rx="10" fill-opacity="0.82" fill="#FFFFFF" stroke="#D5D6DB" stroke-width="2"/>
+<text x="18" y="37" font-family="Arial" font-size="18" font-weight="700" fill="#292B31" text-anchor="start">Password</text>
+<text x="18" y="66" font-family="Arial" font-size="16" font-weight="400" fill="#45474D" text-anchor="start">Enter your password</text>
+</g>
+<g transform="translate(20 463)">
+<rect x="0" y="0" width="350" height="92" rx="10" fill-opacity="0.82" fill="#FFFFFF" stroke="#D5D6DB" stroke-width="2"/>
+<text x="18" y="37" font-family="Arial" font-size="18" font-weight="700" fill="#292B31" text-anchor="start">New customer?</text>
+<text x="18" y="66" font-family="Arial" font-size="16" font-weight="400" fill="#45474D" text-anchor="start">Create an account</text>
+</g>
+<g transform="translate(20 566)">
+<rect x="0" y="0" width="350" height="92" rx="10" fill-opacity="0.82" fill="#FFFFFF" stroke="#D5D6DB" stroke-width="2"/>
+<text x="18" y="37" font-family="Arial" font-size="18" font-weight="700" fill="#292B31" text-anchor="start">Your cart</text>
+<text x="18" y="66" font-family="Arial" font-size="16" font-weight="400" fill="#45474D" text-anchor="start">Your meal stays here while you sign in.</text>
+</g>
+<rect x="20" y="694" width="350" height="65" rx="32" fill="#45474D" stroke="none" stroke-width="2"/>
+<text x="195" y="734" font-family="Arial" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">Sign in</text>
+<rect x="137" y="780" width="116" height="5" rx="2" fill="#292B31" stroke="none" stroke-width="2"/>
+</g>
+<g transform="translate(1586 1125)">
+<rect x="0" y="0" width="390" height="800" rx="32" fill="#F4F5F6" stroke="#A3A3AA" stroke-width="2"/>
+<text x="25" y="48" font-family="Arial" font-size="14" font-weight="700" fill="#45474D" text-anchor="start">VELVET ORBIT</text>
+<text x="362" y="48" font-family="Arial" font-size="15" font-weight="700" fill="#45474D" text-anchor="end">08</text>
+<text x="24" y="107" font-family="Arial" font-size="36" font-weight="700" fill="#292B31" text-anchor="start">My profile</text>
+<g transform="translate(195 182)">
+<circle cx="0" cy="0" r="46" fill="#DBDDE0"/>
+<text x="0" y="9" font-family="Arial" font-size="26" font-weight="700" fill="#292B31" text-anchor="middle">TM</text>
+</g>
+<g transform="translate(20 257)">
+<rect x="0" y="0" width="350" height="92" rx="10" fill-opacity="0.82" fill="#FFFFFF" stroke="#D5D6DB" stroke-width="2"/>
+<text x="18" y="37" font-family="Arial" font-size="18" font-weight="700" fill="#292B31" text-anchor="start">Personal details</text>
+<text x="18" y="66" font-family="Arial" font-size="16" font-weight="400" fill="#45474D" text-anchor="start">Name and surname</text>
+</g>
+<g transform="translate(20 360)">
+<rect x="0" y="0" width="350" height="92" rx="10" fill-opacity="0.82" fill="#FFFFFF" stroke="#D5D6DB" stroke-width="2"/>
+<text x="18" y="37" font-family="Arial" font-size="18" font-weight="700" fill="#292B31" text-anchor="start">Contact</text>
+<text x="18" y="66" font-family="Arial" font-size="16" font-weight="400" fill="#45474D" text-anchor="start">Phone and email</text>
+</g>
+<g transform="translate(20 463)">
+<rect x="0" y="0" width="350" height="92" rx="10" fill-opacity="0.82" fill="#FFFFFF" stroke="#D5D6DB" stroke-width="2"/>
+<text x="18" y="37" font-family="Arial" font-size="18" font-weight="700" fill="#292B31" text-anchor="start">Delivery address</text>
+<text x="18" y="66" font-family="Arial" font-size="16" font-weight="400" fill="#45474D" text-anchor="start">Street and city</text>
+</g>
+<g transform="translate(20 566)">
+<rect x="0" y="0" width="350" height="92" rx="10" fill-opacity="0.82" fill="#FFFFFF" stroke="#D5D6DB" stroke-width="2"/>
+<text x="18" y="37" font-family="Arial" font-size="18" font-weight="700" fill="#292B31" text-anchor="start">Saved test card</text>
+<text x="18" y="66" font-family="Arial" font-size="16" font-weight="400" fill="#45474D" text-anchor="start">Change payment method</text>
+</g>
+<rect x="20" y="694" width="350" height="65" rx="32" fill="#45474D" stroke="none" stroke-width="2"/>
+<text x="195" y="734" font-family="Arial" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">Save changes</text>
+<rect x="137" y="780" width="116" height="5" rx="2" fill="#292B31" stroke="none" stroke-width="2"/>
+</g>
+</svg>
