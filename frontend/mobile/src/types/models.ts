@@ -1,5 +1,3 @@
-import type { ImageSourcePropType } from 'react-native';
-
 export type Choice = { name: string; price?: number };
 export type PricedChoice = { name: string; price: number };
 
@@ -16,7 +14,8 @@ export type Dish = {
   removable?: Choice[];
 };
 
-export type MenuItem = Dish & { image: ImageSourcePropType };
+// React Native assigns a numeric ID to each bundled photo.
+export type MenuItem = Dish & { image: number };
 
 export type Restaurant = {
   name: string;

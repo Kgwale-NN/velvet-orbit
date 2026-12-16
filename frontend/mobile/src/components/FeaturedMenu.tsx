@@ -1,7 +1,9 @@
 import { displayFont } from '../theme/fonts';
 import { colors } from '../theme/colors';
 import { useState } from 'react';
-import { ImageBackground, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { Image } from 'expo-image';
+import { Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { photoRatio } from '../utils/photoRatio';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { MenuItem } from '../types/models';
@@ -16,7 +18,9 @@ export default function FeaturedMenu({ items, onView }: Props) {
   const { left, right } = useSafeAreaInsets();
   const width = screenWidth - left - right;
   const [page, setPage] = useState(0);
-  const featured = items.filter(item => item.image).slice(0, 4);
+  const available = items.filter(item => item.image);
+  const portraits = available.filter(item => photoRatio(item.image) < 1);
+  const featured = (portraits.length ? portraits : available).slice(0, 4);
   if (!featured.length) return null;
 
   return (
@@ -28,12 +32,11 @@ export default function FeaturedMenu({ items, onView }: Props) {
       onMomentumScrollEnd={event => setPage(Math.round(event.nativeEvent.contentOffset.x / width))}
     >
       {featured.map((item, index) => (
-        <ImageBackground
+        <View
           key={item.id}
-          source={item.image}
-          resizeMode="cover"
           style={[styles.slide, { width, minHeight: Math.max(420, height * 0.73) }]}
         >
+          <Image source={item.image} contentFit="cover" contentPosition="center" style={StyleSheet.absoluteFill} />
           <LinearGradient
             pointerEvents="none"
             colors={['#FFFFFF75', '#FFFFFF00', '#FFFFFF00', '#FFFFFFA8', '#FFFFFFB8']}
@@ -55,7 +58,7 @@ export default function FeaturedMenu({ items, onView }: Props) {
               <View key={dish.id} style={[styles.dot, dish.id === item.id && styles.active]} />
             ))}
           </View>
-        </ImageBackground>
+        </View>
       ))}
     </ScrollView>
   );
