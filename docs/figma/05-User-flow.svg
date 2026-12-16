@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1050" viewBox="0 0 1600 1050">
+<rect x="0" y="0" width="1600" height="1050" rx="0" fill="#F8F7FC" stroke="none" stroke-width="2"/>
+<text x="64" y="65" font-family="Arial" font-size="19" font-weight="700" fill="#502D85" text-anchor="start">VELVET ORBIT     /     RESTAURANT APP</text>
+<text x="1536" y="65" font-family="Arial" font-size="19" font-weight="700" fill="#502D85" text-anchor="end">05    /    UX DESIGN</text>
+<text x="64" y="143" font-family="Arial" font-size="60" font-weight="700" fill="#251B40" text-anchor="start">User flow</text>
+<text x="64" y="188" font-family="Arial" font-size="24" font-weight="400" fill="#635D74" text-anchor="start">From the first menu visit to checking delivery progress. Peach boxes show decisions.</text>
+<rect x="74" y="258" width="284" height="84" rx="20" fill="#251B40" stroke="none" stroke-width="2"/>
+<text x="216" y="308" font-family="Arial" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">Browse menu</text>
+<rect x="464" y="258" width="284" height="84" rx="20" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="606" y="308" font-family="Arial" font-size="22" font-weight="700" fill="#251B40" text-anchor="middle">Choose a dish</text>
+<path d="M358 300h106" stroke="#502D85" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M454 306L464 300L454 294" stroke="#502D85" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="854" y="258" width="284" height="84" rx="20" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="996" y="308" font-family="Arial" font-size="22" font-weight="700" fill="#251B40" text-anchor="middle">Customise meal</text>
+<path d="M748 300h106" stroke="#502D85" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M844 306L854 300L844 294" stroke="#502D85" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1244" y="258" width="284" height="84" rx="20" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="1386" y="308" font-family="Arial" font-size="22" font-weight="700" fill="#251B40" text-anchor="middle">Review cart</text>
+<path d="M1138 300h106" stroke="#502D85" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1234 306L1244 300L1234 294" stroke="#502D85" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1386 342V468" stroke="#502D85" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1380 458L1386 468L1392 458" stroke="#502D85" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1401" y="411" font-family="Arial" font-size="18" font-weight="700" fill="#502D85" text-anchor="start">Checkout</text>
+<rect x="1244" y="468" width="284" height="84" rx="20" fill="#FFE2CF" stroke="none" stroke-width="2"/>
+<text x="1386" y="518" font-family="Arial" font-size="22" font-weight="700" fill="#251B40" text-anchor="middle">Signed in?</text>
+<rect x="854" y="468" width="284" height="84" rx="20" fill="#E8DEFC" stroke="none" stroke-width="2"/>
+<text x="996" y="518" font-family="Arial" font-size="22" font-weight="700" fill="#251B40" text-anchor="middle">Sign in or register</text>
+<rect x="464" y="468" width="284" height="84" rx="20" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="606" y="518" font-family="Arial" font-size="22" font-weight="700" fill="#251B40" text-anchor="middle">Check address &amp; card</text>
+<rect x="74" y="468" width="284" height="84" rx="20" fill="#E8DEFC" stroke="none" stroke-width="2"/>
+<text x="216" y="518" font-family="Arial" font-size="22" font-weight="700" fill="#251B40" text-anchor="middle">Pay test amount</text>
+<path d="M1244 510H1138" stroke="#502D85" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1148 504L1138 510L1148 516" stroke="#502D85" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1177" y="496" font-family="Arial" font-size="18" font-weight="700" fill="#502D85" text-anchor="start">No</text>
+<path d="M854 510H748" stroke="#502D85" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M758 504L748 510L758 516" stroke="#502D85" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1386 552V608H606V552" stroke="#502D85" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M612 562L606 552L600 562" stroke="#502D85" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1190" y="594" font-family="Arial" font-size="18" font-weight="700" fill="#502D85" text-anchor="start">Yes</text>
+<path d="M464 510H358" stroke="#502D85" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M368 504L358 510L368 516" stroke="#502D85" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="74" y="678" width="284" height="84" rx="20" fill="#FFE2CF" stroke="none" stroke-width="2"/>
+<text x="216" y="728" font-family="Arial" font-size="22" font-weight="700" fill="#251B40" text-anchor="middle">Payment passed?</text>
+<path d="M216 552V678" stroke="#502D85" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M210 668L216 678L222 668" stroke="#502D85" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="464" y="678" width="284" height="84" rx="20" fill="#CDF0E4" stroke="none" stroke-width="2"/>
+<text x="606" y="728" font-family="Arial" font-size="22" font-weight="700" fill="#251B40" text-anchor="middle">Show receipt</text>
+<rect x="854" y="678" width="284" height="84" rx="20" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="996" y="728" font-family="Arial" font-size="22" font-weight="700" fill="#251B40" text-anchor="middle">Open My orders</text>
+<rect x="1244" y="678" width="284" height="84" rx="20" fill="#251B40" stroke="none" stroke-width="2"/>
+<text x="1386" y="728" font-family="Arial" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">Check status</text>
+<path d="M358 720h106" stroke="#502D85" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M454 726L464 720L454 714" stroke="#502D85" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="397" y="705" font-family="Arial" font-size="18" font-weight="700" fill="#502D85" text-anchor="start">Yes</text>
+<path d="M748 720h106" stroke="#502D85" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M844 726L854 720L844 714" stroke="#502D85" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1138 720h106" stroke="#502D85" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1234 726L1244 720L1234 714" stroke="#502D85" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="74" y="871" width="284" height="84" rx="20" fill="#E8DEFC" stroke="none" stroke-width="2"/>
+<text x="216" y="921" font-family="Arial" font-size="22" font-weight="700" fill="#251B40" text-anchor="middle">Keep cart</text>
+<path d="M216 762V871" stroke="#502D85" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M210 861L216 871L222 861" stroke="#502D85" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="232" y="820" font-family="Arial" font-size="18" font-weight="700" fill="#502D85" text-anchor="start">No</text>
+<path d="M74 913H42V510H74" stroke="#502D85" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M64 516L74 510L64 504" stroke="#502D85" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="385" y="920" font-family="Arial" font-size="21" font-weight="700" fill="#502D85" text-anchor="start">Retry payment with the same meals.</text>
+<text x="464" y="810" font-family="Arial" font-size="21" font-weight="400" fill="#635D74" text-anchor="start">A successful payment clears the cart and saves the order.</text>
+</svg>
