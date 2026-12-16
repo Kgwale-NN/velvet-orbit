@@ -1,3 +1,4 @@
+import { control } from '../theme/controls';
 import { displayFont } from '../theme/fonts';
 import type { Choice } from '../types/models';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
@@ -57,8 +58,10 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: colors.glass,
-    borderRadius: 18,
+    ...control,
+    backgroundColor: colors.white,
+    borderWidth: 1,
+    borderColor: colors.border,
     padding: 13,
     gap: 8,
   },

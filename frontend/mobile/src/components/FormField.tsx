@@ -1,3 +1,4 @@
+import { control } from '../theme/controls';
 import type { TextInputProps } from 'react-native';
 import { StyleSheet, Text, TextInput, View } from 'react-native';
 import { colors } from '../theme/colors';
@@ -26,11 +27,12 @@ const styles = StyleSheet.create({
   field: { gap: 6 },
   label: { fontSize: 15, fontWeight: '600', color: colors.text },
   input: {
-    backgroundColor: colors.glass,
+    ...control,
+    backgroundColor: colors.white,
     borderColor: colors.border,
     borderWidth: 1,
-    borderRadius: 16,
-    padding: 14,
+    paddingHorizontal: 14,
+    paddingVertical: 8,
     fontSize: 16,
     color: colors.text,
   },

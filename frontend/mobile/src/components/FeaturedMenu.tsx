@@ -1,8 +1,9 @@
+import AppButton from './AppButton';
 import { displayFont } from '../theme/fonts';
 import { colors } from '../theme/colors';
 import { useState } from 'react';
 import { Image } from 'expo-image';
-import { Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { photoRatio } from '../utils/photoRatio';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -45,14 +46,12 @@ export default function FeaturedMenu({ items, onView }: Props) {
           />
           <Text style={styles.title} accessibilityRole="header">{item.name}</Text>
           <Text style={styles.description}>{item.description}</Text>
-          <Pressable
-            accessibilityRole="button"
+          <AppButton
+            title="View Item"
             accessibilityLabel={`View item, ${item.name}, R${item.price}`}
             onPress={() => onView(item)}
-            style={({ pressed }) => [styles.button, pressed && { opacity: 0.7 }]}
-          >
-            <Text style={styles.action}>View Item</Text>
-          </Pressable>
+            style={styles.button}
+          />
           <View style={styles.dots} accessibilityLabel={`Dish ${index + 1} of ${featured.length}`}>
             {featured.map(dish => (
               <View key={dish.id} style={[styles.dot, dish.id === item.id && styles.active]} />
@@ -68,8 +67,7 @@ const styles = StyleSheet.create({
   slide: { backgroundColor: colors.pink, justifyContent: 'flex-end', padding: 18, paddingTop: 195 },
   title: { fontSize: 36, fontFamily: displayFont, letterSpacing: -1.5, color: '#090909' },
   description: { fontSize: 14, lineHeight: 19, color: '#252525', marginTop: 6 },
-  button: { backgroundColor: '#080808', borderRadius: 28, alignSelf: 'flex-start', marginTop: 19, paddingHorizontal: 40, paddingVertical: 14 },
-  action: { fontSize: 15, fontWeight: '600', color: 'white' },
+  button: { alignSelf: 'flex-start', marginTop: 19, paddingHorizontal: 40 },
   dots: { flexDirection: 'row', gap: 5, marginTop: 13 },
   dot: { width: 6, height: 6, borderRadius: 3, backgroundColor: '#00000042' },
   active: { width: 14, backgroundColor: '#111' },

@@ -1,3 +1,4 @@
+import { control } from '../theme/controls';
 import { displayFont } from '../theme/fonts';
 import { colors } from '../theme/colors';
 import { StyleSheet } from 'react-native';
@@ -8,19 +9,16 @@ export const styles = StyleSheet.create({
   tight: { gap: 6 },
   row: { flexDirection: 'row', gap: 10 },
   column: { flex: 1, minWidth: 0 },
-  heading: { color: '#111', fontSize: 24, fontFamily: displayFont, letterSpacing: -0.8, textAlign: 'center' },
-  label: { color: '#292929', fontSize: 14, fontWeight: '500' },
-  field: { borderWidth: 1, borderColor: '#D9D9D9', borderRadius: 12, marginTop: 6 },
-  input: { color: '#101010', fontSize: 16, height: 46, paddingHorizontal: 14, paddingVertical: 0 },
+  heading: { color: colors.text, fontSize: 24, fontFamily: displayFont, letterSpacing: -0.8, textAlign: 'center' },
+  label: { color: colors.text, fontSize: 14, fontWeight: '500' },
+  field: { borderWidth: 1, backgroundColor: colors.white, borderColor: colors.border, borderRadius: control.borderRadius, marginTop: 6 },
+  input: { color: colors.text, fontSize: 16, height: control.minHeight, paddingHorizontal: 14, paddingVertical: 0 },
   short: { height: 38 },
   eye: { width: 44, alignItems: 'center', justifyContent: 'center' },
-  card: { minHeight: 44, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4 },
-  cardText: { fontSize: 13, color: '#292929', fontWeight: '500', textAlign: 'center' },
+  card: { minHeight: control.minHeight, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4 },
+  cardText: { fontSize: 13, color: colors.text, fontWeight: '500', textAlign: 'center' },
   selected: { backgroundColor: colors.pink, borderColor: colors.text },
-  error: { color: '#AC1D2C', fontSize: 14 },
-  submit: { backgroundColor: '#101010', minHeight: 46, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
-  submitText: { fontSize: 14, fontWeight: '600', color: '#FFFFFF' },
-  pressed: { opacity: 0.65 },
-  footerText: { textAlign: 'center', fontSize: 14, color: '#424242' },
+  error: { color: colors.danger, fontSize: 14 },
+  footerText: { textAlign: 'center', fontSize: 14, color: colors.text },
   signUp: { textDecorationLine: 'underline', fontWeight: '500' },
 });

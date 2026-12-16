@@ -83,5 +83,5 @@ const styles = StyleSheet.create({
     paddingTop: 48,
     paddingBottom: 24,
   },
-  actions: { width: '84%', maxWidth: 420, gap: 12 },
+  actions: { width: '100%', maxWidth: 462, paddingHorizontal: 16, gap: 10 },
 });

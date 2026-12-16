@@ -1,3 +1,4 @@
+import { control } from '../theme/controls';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { colors } from '../theme/colors';
 
@@ -38,9 +39,8 @@ const styles = StyleSheet.create({
   number: { color: colors.text, fontSize: 20, fontWeight: '700' },
   button: {
     backgroundColor: colors.pink,
-    borderRadius: 24,
-    width: 46,
-    height: 46,
+    ...control,
+    width: control.minHeight,
     alignItems: 'center',
     justifyContent: 'center',
   },

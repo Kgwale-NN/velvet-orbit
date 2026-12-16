@@ -1,5 +1,5 @@
-import { colors } from '../theme/colors';
-import { Pressable, ScrollView, StyleSheet, Text } from 'react-native';
+import AppButton from './AppButton';
+import { ScrollView, StyleSheet } from 'react-native';
 
 type Props = {
   categories: string[];
@@ -15,17 +15,13 @@ export default function CategoryFilter({ categories, selected, onSelect }: Props
         const active = category === selected;
 
         return (
-          <Pressable
+          <AppButton
             key={category}
-            accessibilityRole="button"
-            accessibilityState={{ selected: active }}
+            title={category}
+            selected={active}
+            secondary={!active}
             onPress={() => onSelect(category)}
-            style={[styles.pill, active && styles.selected]}
-          >
-            <Text style={[styles.label, active && styles.selectedLabel]}>
-              {category}
-            </Text>
-          </Pressable>
+          />
         );
       })}
     </ScrollView>
@@ -34,15 +30,4 @@ export default function CategoryFilter({ categories, selected, onSelect }: Props
 
 const styles = StyleSheet.create({
   row: { gap: 8, paddingVertical: 16 },
-  pill: {
-    paddingHorizontal: 18,
-    paddingVertical: 12,
-    borderRadius: 28,
-    borderWidth: 1,
-    borderColor: '#E4E4E4',
-    backgroundColor: '#FFF',
-  },
-  label: { color: '#111', fontWeight: '600', fontSize: 14 },
-  selected: { backgroundColor: colors.pink, borderColor: colors.pink },
-  selectedLabel: { fontWeight: '700' },
 });

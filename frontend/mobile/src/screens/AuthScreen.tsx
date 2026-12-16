@@ -1,3 +1,5 @@
+import AppButton from '../components/AppButton';
+import { colors } from '../theme/colors';
 import type { AccountForm, Session } from '../types/models';
 import { useEffect, useState } from 'react';
 import { KeyboardAvoidingView, Modal, Platform, Pressable, StatusBar, StyleSheet, Keyboard, Text, View, useWindowDimensions } from 'react-native';
@@ -94,7 +96,7 @@ export default function AuthScreen({ onClose, onSuccess }: Props) {
           >
             <View style={[styles.form, compact && styles.tight, wide && layout.columns]}>
               {space >= (registering ? 740 : 420) && (
-                <View style={layout.logo}><Wordmark size={23} color="#101010" /></View>
+                <View style={layout.logo}><Wordmark size={23} color={colors.text} /></View>
               )}
               {space >= (registering ? 600 : 370) && (
                 <Text accessibilityRole="header" style={styles.heading}>
@@ -107,14 +109,11 @@ export default function AuthScreen({ onClose, onSuccess }: Props) {
                 <AccountFields {...fields} />
               )}
               {!!error && !editing && <Text accessibilityRole="alert" style={styles.error}>{error}</Text>}
-              <Pressable
-                accessibilityRole="button"
+              <AppButton
+                title={editing ? 'Done' : busy ? 'Please wait…' : title}
                 disabled={busy}
                 onPress={editing ? Keyboard.dismiss : submit}
-                style={({ pressed }) => [styles.submit, (pressed || busy) && styles.pressed]}
-              >
-                <Text style={styles.submitText}>{editing ? 'Done' : busy ? 'Please wait…' : title}</Text>
-              </Pressable>
+              />
               {!editing && (
                 <Pressable accessibilityRole="button" disabled={busy} onPress={switchMode} hitSlop={6}>
                   <Text style={styles.footerText}>
@@ -136,7 +135,7 @@ export default function AuthScreen({ onClose, onSuccess }: Props) {
 }
 
 const layout = StyleSheet.create({
-  page: { flex: 1, backgroundColor: '#FFF' },
+  page: { flex: 1, backgroundColor: colors.white },
   fill: { flex: 1 },
   center: { flex: 1, justifyContent: 'center', paddingHorizontal: 16, paddingTop: 32 },
   wide: { paddingHorizontal: 48, paddingTop: 0 },

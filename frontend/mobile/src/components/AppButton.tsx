@@ -1,4 +1,5 @@
-import { Pressable, StyleSheet, Text } from 'react-native';
+import { control } from '../theme/controls';
+import { Pressable, StyleSheet, Text, type StyleProp, type ViewStyle } from 'react-native';
 import { colors } from '../theme/colors';
 
 type Props = {
@@ -6,18 +7,27 @@ type Props = {
   onPress: () => void;
   disabled?: boolean;
   secondary?: boolean;
+  accessibilityLabel?: string;
+  selected?: boolean;
+  style?: StyleProp<ViewStyle>;
 };
 
-export default function AppButton({ title, onPress, disabled = false, secondary = false }: Props) {
+export default function AppButton({
+  title, onPress, disabled = false, secondary = false, accessibilityLabel, selected, style,
+}: Props) {
   return (
     <Pressable
       accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel ?? title}
+      accessibilityState={{ disabled, selected }}
       onPress={onPress}
       disabled={disabled}
       style={({ pressed }) => [
         styles.button,
         secondary && styles.secondary,
-        (pressed || disabled) && styles.pressed,
+        style,
+        pressed && styles.pressed,
+        disabled && styles.disabled,
       ]}
     >
       <Text style={styles.label}>{title}</Text>
@@ -28,15 +38,19 @@ export default function AppButton({ title, onPress, disabled = false, secondary 
 const styles = StyleSheet.create({
   button: {
     backgroundColor: colors.pink,
-    padding: 17,
-    borderRadius: 30,
+    ...control,
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingHorizontal: 16,
+    paddingVertical: 8,
   },
-  secondary: { backgroundColor: colors.white },
-  pressed: { opacity: 0.8 },
+  secondary: { backgroundColor: colors.white, borderWidth: 1, borderColor: colors.border },
+  pressed: { opacity: 0.75 },
+  disabled: { opacity: 0.45 },
   label: {
     color: colors.text,
-    fontWeight: '700',
-    fontSize: 17,
+    fontWeight: '600',
+    fontSize: 14,
     textAlign: 'center',
   },
 });
