@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="1190" viewBox="0 0 1360 1190">
+<rect width="1360" height="1190" fill="#f6f4fa"/>
+<g font-family="Arial, sans-serif" fill="#291b42">
+<text x="60" y="62" font-size="19" font-weight="bold" letter-spacing="4">VELVET ORBIT   /   PRODUCT DESIGN</text>
+<text x="60" y="138" font-size="60" font-weight="bold">User stories</text>
+<g transform="translate(60 185)">
+<rect width="610" height="148" rx="20" fill="#e8e1fb"/>
+<text x="24" y="42" font-size="23" font-weight="bold">01   Browse the menu</text>
+<text x="24" y="84" font-size="20">As a guest, I want to filter meals by category</text>
+<text x="24" y="113" font-size="20">so I can find a dish before signing in.</text></g>
+<g transform="translate(690 185)">
+<rect width="610" height="148" rx="20" fill="#e8e1fb"/>
+<text x="24" y="42" font-size="23" font-weight="bold">02   Customise a meal</text>
+<text x="24" y="84" font-size="20">As a guest, I want to pick sides and extras</text>
+<text x="24" y="113" font-size="20">so I can see the full price before adding a meal.</text></g>
+<g transform="translate(60 349)">
+<rect width="610" height="148" rx="20" fill="#e8e1fb"/>
+<text x="24" y="42" font-size="23" font-weight="bold">03   Review my cart</text>
+<text x="24" y="84" font-size="20">As a shopper, I want to edit or remove meals</text>
+<text x="24" y="113" font-size="20">so I can correct my order before checkout.</text></g>
+<g transform="translate(690 349)">
+<rect width="610" height="148" rx="20" fill="#e8e1fb"/>
+<text x="24" y="42" font-size="23" font-weight="bold">04   Keep my cart</text>
+<text x="24" y="84" font-size="20">As a new customer, I want to register at checkout</text>
+<text x="24" y="113" font-size="20">so I can keep the meals I already picked.</text></g>
+<g transform="translate(60 513)">
+<rect width="610" height="148" rx="20" fill="#ffeadc"/>
+<text x="24" y="42" font-size="23" font-weight="bold">05   Update my profile</text>
+<text x="24" y="84" font-size="20">As a customer, I want to update my contact details</text>
+<text x="24" y="113" font-size="20">so the restaurant knows how to reach me.</text></g>
+<g transform="translate(690 513)">
+<rect width="610" height="148" rx="20" fill="#ffeadc"/>
+<text x="24" y="42" font-size="23" font-weight="bold">06   Choose delivery details</text>
+<text x="24" y="84" font-size="20">As a customer, I want to change my drop-off address</text>
+<text x="24" y="113" font-size="20">so I can order elsewhere without changing my profile.</text></g>
+<g transform="translate(60 677)">
+<rect width="610" height="148" rx="20" fill="#ffeadc"/>
+<text x="24" y="42" font-size="23" font-weight="bold">07   Place an order</text>
+<text x="24" y="84" font-size="20">As a customer, I want a receipt with my order number</text>
+<text x="24" y="113" font-size="20">so I know the restaurant received my order.</text></g>
+<g transform="translate(690 677)">
+<rect width="610" height="148" rx="20" fill="#ffeadc"/>
+<text x="24" y="42" font-size="23" font-weight="bold">08   Track delivery</text>
+<text x="24" y="84" font-size="20">As a customer, I want to see my order status</text>
+<text x="24" y="113" font-size="20">so I know when my meal is out for delivery.</text></g>
+<g transform="translate(60 841)">
+<rect width="610" height="148" rx="20" fill="#dceef7"/>
+<text x="24" y="42" font-size="23" font-weight="bold">09   Manage the menu</text>
+<text x="24" y="84" font-size="20">As an admin, I want to update prices and availability</text>
+<text x="24" y="113" font-size="20">so customers can order dishes we can serve.</text></g>
+<g transform="translate(690 841)">
+<rect width="610" height="148" rx="20" fill="#dceef7"/>
+<text x="24" y="42" font-size="23" font-weight="bold">10   Update restaurant details</text>
+<text x="24" y="84" font-size="20">As an admin, I want to edit our hours and address</text>
+<text x="24" y="113" font-size="20">so customers have the right information.</text></g>
+<g transform="translate(60 1005)">
+<rect width="610" height="148" rx="20" fill="#dceef7"/>
+<text x="24" y="42" font-size="23" font-weight="bold">11   Process orders</text>
+<text x="24" y="84" font-size="20">As an admin, I want to read each meal request</text>
+<text x="24" y="113" font-size="20">so the kitchen can prepare the right order.</text></g>
+<g transform="translate(690 1005)">
+<rect width="610" height="148" rx="20" fill="#dceef7"/>
+<text x="24" y="42" font-size="23" font-weight="bold">12   Review sales</text>
+<text x="24" y="84" font-size="20">As an admin, I want to compare sales and top dishes</text>
+<text x="24" y="113" font-size="20">so I can plan what to stock next week.</text></g></g></svg>
