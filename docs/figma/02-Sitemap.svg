@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1050" viewBox="0 0 1600 1050">
+<rect x="0" y="0" width="1600" height="1050" rx="0" fill="#F8F7FC" stroke="none" stroke-width="2"/>
+<text x="64" y="65" font-family="Arial" font-size="19" font-weight="700" fill="#502D85" text-anchor="start">VELVET ORBIT     /     RESTAURANT APP</text>
+<text x="1536" y="65" font-family="Arial" font-size="19" font-weight="700" fill="#502D85" text-anchor="end">01    /    UX DESIGN</text>
+<text x="64" y="143" font-family="Arial" font-size="60" font-weight="700" fill="#251B40" text-anchor="start">Sitemap</text>
+<text x="64" y="188" font-family="Arial" font-size="24" font-weight="400" fill="#635D74" text-anchor="start">The mobile menu is open to everyone. Staff use a separate browser dashboard.</text>
+<rect x="60" y="234" width="866" height="748" rx="36" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<rect x="956" y="234" width="584" height="748" rx="36" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<rect x="253" y="290" width="480" height="86" rx="22" fill="#251B40" stroke="none" stroke-width="2"/>
+<text x="493" y="341" font-family="Arial" font-size="25" font-weight="700" fill="#FFFFFF" text-anchor="middle">Mobile app  /  Our menu</text>
+<path d="M493 376V426 M211 426H775" stroke="#A197BC" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M211 426V474 M111 542V842" stroke="#A197BC" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="86" y="474" width="250" height="70" rx="19" fill="#E8DEFC" stroke="none" stroke-width="2"/>
+<text x="211" y="518" font-family="Arial" font-size="23" font-weight="700" fill="#251B40" text-anchor="middle">Explore</text>
+<path d="M111 632h20" stroke="#A197BC" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="111" cy="632" r="5" fill="#502D85"/>
+<rect x="129" y="594" width="207" height="76" rx="16" fill="#F8F7FC" stroke="none" stroke-width="2"/>
+<text x="232" y="639" font-family="Arial" font-size="19" font-weight="400" fill="#251B40" text-anchor="middle">How to order</text>
+<path d="M111 737h20" stroke="#A197BC" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="111" cy="737" r="5" fill="#502D85"/>
+<rect x="129" y="699" width="207" height="76" rx="16" fill="#F8F7FC" stroke="none" stroke-width="2"/>
+<text x="232" y="744" font-family="Arial" font-size="19" font-weight="400" fill="#251B40" text-anchor="middle">Dish details</text>
+<path d="M111 842h20" stroke="#A197BC" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="111" cy="842" r="5" fill="#502D85"/>
+<rect x="129" y="804" width="207" height="76" rx="16" fill="#F8F7FC" stroke="none" stroke-width="2"/>
+<text x="232" y="849" font-family="Arial" font-size="19" font-weight="400" fill="#251B40" text-anchor="middle">Customise meal</text>
+<path d="M493 426V474 M393 542V842" stroke="#A197BC" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="368" y="474" width="250" height="70" rx="19" fill="#E8DEFC" stroke="none" stroke-width="2"/>
+<text x="493" y="518" font-family="Arial" font-size="23" font-weight="700" fill="#251B40" text-anchor="middle">Cart</text>
+<path d="M393 632h20" stroke="#A197BC" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="393" cy="632" r="5" fill="#502D85"/>
+<rect x="411" y="594" width="207" height="76" rx="16" fill="#F8F7FC" stroke="none" stroke-width="2"/>
+<text x="514" y="639" font-family="Arial" font-size="19" font-weight="400" fill="#251B40" text-anchor="middle">Edit meal</text>
+<path d="M393 737h20" stroke="#A197BC" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="393" cy="737" r="5" fill="#502D85"/>
+<rect x="411" y="699" width="207" height="76" rx="16" fill="#F8F7FC" stroke="none" stroke-width="2"/>
+<text x="514" y="744" font-family="Arial" font-size="19" font-weight="400" fill="#251B40" text-anchor="middle">Checkout *</text>
+<path d="M393 842h20" stroke="#A197BC" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="393" cy="842" r="5" fill="#502D85"/>
+<rect x="411" y="804" width="207" height="76" rx="16" fill="#F8F7FC" stroke="none" stroke-width="2"/>
+<text x="514" y="849" font-family="Arial" font-size="19" font-weight="400" fill="#251B40" text-anchor="middle">Confirmation *</text>
+<path d="M775 426V474 M675 542V842" stroke="#A197BC" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="650" y="474" width="250" height="70" rx="19" fill="#E8DEFC" stroke="none" stroke-width="2"/>
+<text x="775" y="518" font-family="Arial" font-size="23" font-weight="700" fill="#251B40" text-anchor="middle">Account</text>
+<path d="M675 632h20" stroke="#A197BC" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="675" cy="632" r="5" fill="#502D85"/>
+<rect x="693" y="594" width="207" height="76" rx="16" fill="#F8F7FC" stroke="none" stroke-width="2"/>
+<text x="796" y="639" font-family="Arial" font-size="19" font-weight="400" fill="#251B40" text-anchor="middle">Sign in or join</text>
+<path d="M675 737h20" stroke="#A197BC" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="675" cy="737" r="5" fill="#502D85"/>
+<rect x="693" y="699" width="207" height="76" rx="16" fill="#F8F7FC" stroke="none" stroke-width="2"/>
+<text x="796" y="744" font-family="Arial" font-size="19" font-weight="400" fill="#251B40" text-anchor="middle">My profile *</text>
+<path d="M675 842h20" stroke="#A197BC" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="675" cy="842" r="5" fill="#502D85"/>
+<rect x="693" y="804" width="207" height="76" rx="16" fill="#F8F7FC" stroke="none" stroke-width="2"/>
+<text x="796" y="849" font-family="Arial" font-size="19" font-weight="400" fill="#251B40" text-anchor="middle">My orders *</text>
+<rect x="1008" y="290" width="480" height="86" rx="22" fill="#251B40" stroke="none" stroke-width="2"/>
+<text x="1248" y="341" font-family="Arial" font-size="25" font-weight="700" fill="#FFFFFF" text-anchor="middle">Staff dashboard  /  Sign in</text>
+<path d="M1248 376V426 M1107 426H1389" stroke="#A197BC" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1107 426V474 M1007 542V842" stroke="#A197BC" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="982" y="474" width="250" height="70" rx="19" fill="#FFE2CF" stroke="none" stroke-width="2"/>
+<text x="1107" y="518" font-family="Arial" font-size="23" font-weight="700" fill="#251B40" text-anchor="middle">Menu</text>
+<path d="M1007 632h20" stroke="#A197BC" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1007" cy="632" r="5" fill="#502D85"/>
+<rect x="1025" y="594" width="207" height="76" rx="16" fill="#F8F7FC" stroke="none" stroke-width="2"/>
+<text x="1128" y="639" font-family="Arial" font-size="19" font-weight="400" fill="#251B40" text-anchor="middle">Restaurant details</text>
+<path d="M1007 737h20" stroke="#A197BC" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1007" cy="737" r="5" fill="#502D85"/>
+<rect x="1025" y="699" width="207" height="76" rx="16" fill="#F8F7FC" stroke="none" stroke-width="2"/>
+<text x="1128" y="744" font-family="Arial" font-size="19" font-weight="400" fill="#251B40" text-anchor="middle">Add dish</text>
+<path d="M1007 842h20" stroke="#A197BC" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1007" cy="842" r="5" fill="#502D85"/>
+<rect x="1025" y="804" width="207" height="76" rx="16" fill="#F8F7FC" stroke="none" stroke-width="2"/>
+<text x="1128" y="849" font-family="Arial" font-size="19" font-weight="400" fill="#251B40" text-anchor="middle">Edit or delete dish</text>
+<path d="M1389 426V474 M1289 542V842" stroke="#A197BC" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1264" y="474" width="250" height="70" rx="19" fill="#FFE2CF" stroke="none" stroke-width="2"/>
+<text x="1389" y="518" font-family="Arial" font-size="23" font-weight="700" fill="#251B40" text-anchor="middle">Orders &amp; sales</text>
+<path d="M1289 632h20" stroke="#A197BC" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1289" cy="632" r="5" fill="#502D85"/>
+<rect x="1307" y="594" width="207" height="76" rx="16" fill="#F8F7FC" stroke="none" stroke-width="2"/>
+<text x="1410" y="639" font-family="Arial" font-size="19" font-weight="400" fill="#251B40" text-anchor="middle">Sales charts</text>
+<path d="M1289 737h20" stroke="#A197BC" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1289" cy="737" r="5" fill="#502D85"/>
+<rect x="1307" y="699" width="207" height="76" rx="16" fill="#F8F7FC" stroke="none" stroke-width="2"/>
+<text x="1410" y="744" font-family="Arial" font-size="19" font-weight="400" fill="#251B40" text-anchor="middle">Order history</text>
+<path d="M1289 842h20" stroke="#A197BC" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1289" cy="842" r="5" fill="#502D85"/>
+<rect x="1307" y="804" width="207" height="76" rx="16" fill="#F8F7FC" stroke="none" stroke-width="2"/>
+<text x="1410" y="849" font-family="Arial" font-size="19" font-weight="400" fill="#251B40" text-anchor="middle">Receipt &amp; status</text>
+<text x="97" y="947" font-family="Arial" font-size="20" font-weight="700" fill="#502D85" text-anchor="start">* Requires a customer account</text>
+<text x="997" y="947" font-family="Arial" font-size="20" font-weight="700" fill="#502D85" text-anchor="start">All dashboard screens require admin access.</text>
+</svg>
