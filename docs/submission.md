@@ -22,6 +22,20 @@ Start with the [setup instructions](../README.md). Use a fresh database or the o
 5. **Staff tools.** Grant a separate test account admin access using the README. Change the restaurant hours and the price of a dish. Pull down on the phone menu to see the changes. Add a dish, mark it sold out and delete the test dish.
 6. **Order tracking.** Open Orders & sales. Find the receipt and check its original total. Move it through Preparing, Out for delivery and Delivered. Refresh My orders in the buyer account after each step. The staff account's personal order history should not include the buyer's order.
 
+## Account inputs
+
+The assignment requires at least one working sign-in method. Velvet Orbit uses email and password. The Google and Apple buttons explain that those providers are unavailable in this demo.
+
+| Screen | What to enter |
+| --- | --- |
+| [Sign in](../frontend/mobile/src/components/LoginForm.tsx) | Registered email and password |
+| [Sign up, step 1](../frontend/mobile/src/components/SignUpForm.tsx) | Email and password. Tick the demo reminder and tap Continue. |
+| Sign up, step 2 | Name, surname, contact number, delivery address and a test card. Tap Sign up. |
+
+The app requires at least eight characters for a new password and 9 to 15 digits for the phone number. These are app validation choices. The assignment allows fake cards, so the app saves the selected test card ID. Use fictional details only.
+
+Sign out and sign back in with just the email and password. Open My profile to check the saved contact details and card. Guests can browse and build a cart, but only signed-in customers can place orders.
+
 ## Where to inspect the requirements
 
 | Requirement | Implementation |
@@ -39,7 +53,7 @@ Start with the [setup instructions](../README.md). Use a fresh database or the o
 From the repository root, run the following with Node.js 24. The tests create isolated data.
 
 ```sh
-node --test backend/tests/accounts.test.mjs backend/tests/dashboard.test.mjs frontend/mobile/tests/cart.test.mjs
+node --test backend/tests/accounts.test.mjs backend/tests/dashboard.test.mjs frontend/mobile/tests/cart.test.mjs frontend/mobile/tests/registration.test.mjs
 ```
 
 The tests cover order totals, account access, profile changes, duplicate submissions, persistence, menu edits, admin permissions, cancellation, chart calculations and delivery. The browser dashboard has also been exercised with temporary demo orders.

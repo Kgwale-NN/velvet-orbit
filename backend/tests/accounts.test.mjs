@@ -45,6 +45,29 @@ test('registration checks contact details and only accepts demo card IDs', async
   assert.equal(api.db.prepare('SELECT count(*) AS n FROM users').get().n, 0);
 });
 
+test('signing back in with only email and password restores all registration details', async t => {
+  const api = await start(':memory:');
+  t.after(() => api.close());
+  const registration = await api.request('register', customer);
+  assert.equal(registration.status, 200);
+  await api.request('logout', {}, registration.token);
+
+  const { email, password, name, surname, phone, address, cardId } = customer;
+  for (const incomplete of [{ email }, { password }]) {
+    const rejected = await api.request('login', incomplete);
+    assert.equal(rejected.status, 400);
+    assert.equal(rejected.token, undefined);
+  }
+
+  const login = await api.request('login', { email, password });
+  assert.equal(login.status, 200);
+  const profile = await api.request('me', undefined, login.token);
+  assert.equal(profile.status, 200);
+  assert.deepEqual(profile.user, {
+    uid: registration.user.uid, email, name, surname, phone, address, cardId,
+  });
+});
+
 test('registration, duplicate email, login, private account and logout', async t => {
   const api = await start(':memory:');
   t.after(() => api.close());
