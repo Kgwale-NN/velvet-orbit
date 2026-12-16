@@ -163,7 +163,7 @@ export default function HomeScreen() {
         ListHeaderComponent={
           <View>
             <View onLayout={event => setBannerHeight(event.nativeEvent.layout.height)}>
-              <FeaturedMenu items={menu} onOrder={viewDish} />
+              <FeaturedMenu items={menu} onView={viewDish} />
             </View>
             <View style={[styles.section, !bannerHeight && { paddingTop: insets.top + 24 }]}>
               <Text style={styles.tag}>{restaurant.name}</Text>

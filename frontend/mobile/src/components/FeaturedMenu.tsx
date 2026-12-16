@@ -6,10 +6,10 @@ import type { MenuItem } from '../types/models';
 
 type Props = {
   items: MenuItem[];
-  onOrder: (item: MenuItem) => void;
+  onView: (item: MenuItem) => void;
 };
 
-export default function FeaturedMenu({ items, onOrder }: Props) {
+export default function FeaturedMenu({ items, onView }: Props) {
   const { width: screenWidth, height } = useWindowDimensions();
   const { left, right } = useSafeAreaInsets();
   const width = screenWidth - left - right;
@@ -42,11 +42,11 @@ export default function FeaturedMenu({ items, onOrder }: Props) {
           <Text style={styles.description}>{item.description}</Text>
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={`Order ${item.name} for R${item.price}`}
-            onPress={() => onOrder(item)}
+            accessibilityLabel={`View item, ${item.name}, R${item.price}`}
+            onPress={() => onView(item)}
             style={({ pressed }) => [styles.button, pressed && { opacity: 0.7 }]}
           >
-            <Text style={styles.action}>Order Now</Text>
+            <Text style={styles.action}>View Item</Text>
           </Pressable>
           <View style={styles.dots} accessibilityLabel={`Dish ${index + 1} of ${featured.length}`}>
             {featured.map(dish => (
