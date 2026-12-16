@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="800" viewBox="0 0 390 800">
+<rect x="0" y="0" width="390" height="800" rx="0" fill="#F1EBFF" stroke="none" stroke-width="2"/>
+<circle cx="296" cy="126" r="135" fill="#FFE2CF"/>
+<circle cx="30" cy="482" r="192" fill="#D0E5FF"/>
+<circle cx="310" cy="716" r="152" fill="#E8DEFC"/>
+<text x="25" y="48" font-family="Arial" font-size="14" font-weight="700" fill="#502D85" text-anchor="start">VELVET ORBIT</text>
+<text x="362" y="48" font-family="Arial" font-size="15" font-weight="700" fill="#502D85" text-anchor="end">TM</text>
+<text x="24" y="107" font-family="Arial" font-size="36" font-weight="700" fill="#251B40" text-anchor="start">Your burger</text>
+<g transform="translate(137 133)">
+<g transform="translate(0 2)">
+<rect x="0" y="0" width="116" height="96" rx="23" fill="#FFE9CB" stroke="none" stroke-width="2"/>
+<rect x="14" y="63" width="88" height="17" rx="9" fill="#CF702C" stroke="none" stroke-width="2"/>
+<rect x="10" y="50" width="96" height="16" rx="8" fill="#653225" stroke="none" stroke-width="2"/>
+<path d="M14 50L48 46L80 58L102 47" stroke="#FFB92D" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 42Q21 35 34 42T60 42T84 42T104 42" stroke="#559942" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14 36C14 -1 102 -1 102 36Z" stroke="#E99542" stroke-width="1" fill="#E99542" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="48" cy="18" r="2" fill="#FFFFFF"/>
+<circle cx="66" cy="25" r="2" fill="#FFFFFF"/>
+<circle cx="76" cy="18" r="2" fill="#FFFFFF"/>
+</g>
+</g>
+<g transform="translate(20 257)">
+<rect x="0" y="0" width="350" height="92" rx="25" fill-opacity="0.82" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2"/>
+<text x="18" y="37" font-family="Arial" font-size="18" font-weight="700" fill="#251B40" text-anchor="start">Classic burger</text>
+<text x="18" y="66" font-family="Arial" font-size="16" font-weight="400" fill="#502D85" text-anchor="start">R95    •    Chips included</text>
+</g>
+<g transform="translate(20 360)">
+<rect x="0" y="0" width="350" height="92" rx="25" fill-opacity="0.82" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2"/>
+<text x="18" y="37" font-family="Arial" font-size="18" font-weight="700" fill="#251B40" text-anchor="start">Ingredients</text>
+<text x="18" y="66" font-family="Arial" font-size="16" font-weight="400" fill="#502D85" text-anchor="start">Tomato     •     Remove</text>
+</g>
+<g transform="translate(20 463)">
+<rect x="0" y="0" width="350" height="92" rx="25" fill-opacity="0.82" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2"/>
+<text x="18" y="37" font-family="Arial" font-size="18" font-weight="700" fill="#251B40" text-anchor="start">Extras</text>
+<text x="18" y="66" font-family="Arial" font-size="16" font-weight="400" fill="#502D85" text-anchor="start">+ Cheddar     R12</text>
+</g>
+<g transform="translate(20 566)">
+<rect x="0" y="0" width="350" height="92" rx="25" fill-opacity="0.82" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2"/>
+<text x="18" y="37" font-family="Arial" font-size="18" font-weight="700" fill="#251B40" text-anchor="start">Quantity</text>
+<text x="18" y="66" font-family="Arial" font-size="16" font-weight="400" fill="#502D85" text-anchor="start">−          1          +</text>
+</g>
+<rect x="20" y="694" width="350" height="65" rx="32" fill="#502D85" stroke="none" stroke-width="2"/>
+<text x="195" y="734" font-family="Arial" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">Add to cart   •   R95</text>
+<rect x="137" y="780" width="116" height="5" rx="2" fill="#251B40" stroke="none" stroke-width="2"/>
+</svg>
