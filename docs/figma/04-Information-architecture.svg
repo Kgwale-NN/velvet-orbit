@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1050" viewBox="0 0 1600 1050">
+<rect x="0" y="0" width="1600" height="1050" rx="0" fill="#F8F7FC" stroke="none" stroke-width="2"/>
+<text x="64" y="65" font-family="Arial" font-size="19" font-weight="700" fill="#502D85" text-anchor="start">VELVET ORBIT     /     RESTAURANT APP</text>
+<text x="1536" y="65" font-family="Arial" font-size="19" font-weight="700" fill="#502D85" text-anchor="end">04    /    UX DESIGN</text>
+<text x="64" y="143" font-family="Arial" font-size="60" font-weight="700" fill="#251B40" text-anchor="start">Information architecture</text>
+<text x="64" y="188" font-family="Arial" font-size="24" font-weight="400" fill="#635D74" text-anchor="start">What people need to know, how the app groups it and who can change it.</text>
+<g transform="translate(64 240)">
+<rect x="0" y="0" width="1472" height="74" rx="14" fill="#251B40" stroke="none" stroke-width="2"/>
+<text x="24" y="46" font-family="Arial" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="start">AREA</text>
+<text x="259" y="46" font-family="Arial" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="start">INFORMATION</text>
+<text x="710" y="46" font-family="Arial" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="start">CUSTOMER ACCESS</text>
+<text x="1094" y="46" font-family="Arial" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="start">STAFF ACCESS</text>
+</g>
+<g transform="translate(64 322)">
+<rect x="0" y="0" width="1472" height="74" rx="14" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="24" y="46" font-family="Arial" font-size="21" font-weight="700" fill="#502D85" text-anchor="start">Restaurant</text>
+<text x="259" y="46" font-family="Arial" font-size="21" font-weight="400" fill="#251B40" text-anchor="start">Name, address, opening hours</text>
+<text x="710" y="46" font-family="Arial" font-size="21" font-weight="400" fill="#251B40" text-anchor="start">Check restaurant details</text>
+<text x="1094" y="46" font-family="Arial" font-size="21" font-weight="400" fill="#251B40" text-anchor="start">Edit details and hours</text>
+</g>
+<g transform="translate(64 404)">
+<rect x="0" y="0" width="1472" height="74" rx="14" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="24" y="46" font-family="Arial" font-size="21" font-weight="700" fill="#502D85" text-anchor="start">Menu</text>
+<text x="259" y="46" font-family="Arial" font-size="21" font-weight="400" fill="#251B40" text-anchor="start">Category, photo, price, availability</text>
+<text x="710" y="46" font-family="Arial" font-size="21" font-weight="400" fill="#251B40" text-anchor="start">Browse by food category</text>
+<text x="1094" y="46" font-family="Arial" font-size="21" font-weight="400" fill="#251B40" text-anchor="start">Add, update or hide dishes</text>
+</g>
+<g transform="translate(64 486)">
+<rect x="0" y="0" width="1472" height="74" rx="14" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="24" y="46" font-family="Arial" font-size="21" font-weight="700" fill="#502D85" text-anchor="start">Meal</text>
+<text x="259" y="46" font-family="Arial" font-size="21" font-weight="400" fill="#251B40" text-anchor="start">Ingredients, extras, quantity, total</text>
+<text x="710" y="46" font-family="Arial" font-size="21" font-weight="400" fill="#251B40" text-anchor="start">Customise a dish</text>
+<text x="1094" y="46" font-family="Arial" font-size="21" font-weight="400" fill="#251B40" text-anchor="start">Read choices on receipt</text>
+</g>
+<g transform="translate(64 568)">
+<rect x="0" y="0" width="1472" height="74" rx="14" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="24" y="46" font-family="Arial" font-size="21" font-weight="700" fill="#502D85" text-anchor="start">Cart</text>
+<text x="259" y="46" font-family="Arial" font-size="21" font-weight="400" fill="#251B40" text-anchor="start">Selected meals and subtotal</text>
+<text x="710" y="46" font-family="Arial" font-size="21" font-weight="400" fill="#251B40" text-anchor="start">Edit or remove meals</text>
+<text x="1094" y="46" font-family="Arial" font-size="21" font-weight="400" fill="#251B40" text-anchor="start">No access to private carts</text>
+</g>
+<g transform="translate(64 650)">
+<rect x="0" y="0" width="1472" height="74" rx="14" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="24" y="46" font-family="Arial" font-size="21" font-weight="700" fill="#502D85" text-anchor="start">Account</text>
+<text x="259" y="46" font-family="Arial" font-size="21" font-weight="400" fill="#251B40" text-anchor="start">Contact details and delivery address</text>
+<text x="710" y="46" font-family="Arial" font-size="21" font-weight="400" fill="#251B40" text-anchor="start">Edit own profile</text>
+<text x="1094" y="46" font-family="Arial" font-size="21" font-weight="400" fill="#251B40" text-anchor="start">See delivery details on order</text>
+</g>
+<g transform="translate(64 732)">
+<rect x="0" y="0" width="1472" height="74" rx="14" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="24" y="46" font-family="Arial" font-size="21" font-weight="700" fill="#502D85" text-anchor="start">Checkout</text>
+<text x="259" y="46" font-family="Arial" font-size="21" font-weight="400" fill="#251B40" text-anchor="start">Address, test card and amount due</text>
+<text x="710" y="46" font-family="Arial" font-size="21" font-weight="400" fill="#251B40" text-anchor="start">Confirm simulated payment</text>
+<text x="1094" y="46" font-family="Arial" font-size="21" font-weight="400" fill="#251B40" text-anchor="start">See order total</text>
+</g>
+<g transform="translate(64 814)">
+<rect x="0" y="0" width="1472" height="74" rx="14" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="24" y="46" font-family="Arial" font-size="21" font-weight="700" fill="#502D85" text-anchor="start">Orders</text>
+<text x="259" y="46" font-family="Arial" font-size="21" font-weight="400" fill="#251B40" text-anchor="start">Reference, receipt and status</text>
+<text x="710" y="46" font-family="Arial" font-size="21" font-weight="400" fill="#251B40" text-anchor="start">View own orders after sign-in</text>
+<text x="1094" y="46" font-family="Arial" font-size="21" font-weight="400" fill="#251B40" text-anchor="start">Find orders and update status</text>
+</g>
+<g transform="translate(64 896)">
+<rect x="0" y="0" width="1472" height="74" rx="14" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="24" y="46" font-family="Arial" font-size="21" font-weight="700" fill="#502D85" text-anchor="start">Sales</text>
+<text x="259" y="46" font-family="Arial" font-size="21" font-weight="400" fill="#251B40" text-anchor="start">Daily totals and popular dishes</text>
+<text x="710" y="46" font-family="Arial" font-size="21" font-weight="400" fill="#251B40" text-anchor="start">No access</text>
+<text x="1094" y="46" font-family="Arial" font-size="21" font-weight="400" fill="#251B40" text-anchor="start">Review sales charts</text>
+</g>
+<text x="72" y="1012" font-family="Arial" font-size="21" font-weight="700" fill="#502D85" text-anchor="start">Menu categories     /     All     •     Mains     •     Sides     •     Desserts     •     Drinks</text>
+</svg>
