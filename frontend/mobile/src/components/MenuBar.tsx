@@ -1,42 +1,41 @@
 import { colors } from '../theme/colors';
+import { getMenuTabs, type MenuTab } from '../data/menuTabs';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { BlurView } from 'expo-blur';
 import { SymbolView } from 'expo-symbols';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-const tabs = [
-  { label: 'Home', icon: { ios: 'house', android: 'home' } },
-  { label: 'Menu', icon: { ios: 'list.bullet.rectangle', android: 'list_alt' } },
-  { label: 'Cart', icon: { ios: 'bag', android: 'shopping_bag' } },
-  { label: 'Orders', icon: { ios: 'clock', android: 'history' } },
-  { label: 'Profile', icon: { ios: 'person', android: 'person' } },
-] as const;
-
-export type MenuTab = typeof tabs[number]['label'];
+const icons = {
+  Menu: { ios: 'fork.knife', android: 'restaurant' },
+  Cart: { ios: 'bag', android: 'shopping_bag' },
+  'Sign in': { ios: 'arrow.right.square', android: 'login' },
+  'Sign up': { ios: 'person.badge.plus', android: 'person_add' },
+  Orders: { ios: 'clock', android: 'history' },
+  Profile: { ios: 'person', android: 'person' },
+} as const;
 
 type Props = {
-  active: MenuTab;
   count: number;
   signedIn: boolean;
   busy: boolean;
   onSelect: (tab: MenuTab) => void;
 };
 
-export default function MenuBar({ active, count, signedIn, busy, onSelect }: Props) {
+export default function MenuBar({ count, signedIn, busy, onSelect }: Props) {
   const { bottom } = useSafeAreaInsets();
   return (
     <View style={[styles.shadow, { bottom: Math.max(12, bottom) }]}>
       <BlurView tint="light" intensity={80} style={styles.bar}>
-        {tabs.map(({ label, icon }) => {
-          const selected = label === active;
-          const title = label === 'Profile' && !signedIn ? 'Sign in' : label;
+        {getMenuTabs(signedIn).map(label => {
+          const icon = icons[label];
+          const selected = label === 'Menu';
           return (
             <Pressable key={label} accessibilityRole="tab" accessibilityState={{ selected }}
-              accessibilityLabel={label === 'Cart' ? `Cart, ${count} items` : title}
+              accessibilityLabel={label === 'Cart' ? `Cart, ${count} items` : label}
               disabled={busy} onPress={() => onSelect(label)}
               style={[styles.tab, selected && styles.active]}>
               <SymbolView name={{ ...icon, web: icon.android }} size={23} tintColor="#111" />
-              <Text style={styles.label}>{title}</Text>
+              <Text style={styles.label}>{label}</Text>
               {label === 'Cart' && count > 0 && <Text style={styles.badge}>{count}</Text>}
             </Pressable>
           );

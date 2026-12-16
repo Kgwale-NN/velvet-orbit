@@ -1,7 +1,8 @@
 import { displayFont } from '../theme/fonts';
 import { colors } from '../theme/colors';
 import FeaturedMenu from '../components/FeaturedMenu';
-import MenuBar, { type MenuTab } from '../components/MenuBar';
+import MenuBar from '../components/MenuBar';
+import type { MenuTab } from '../data/menuTabs';
 import type { Dish, MenuItem, Restaurant, Meal, CartEntry, User, Session, PendingOrder } from '../types/models';
 import { useEffect, useRef, useState } from 'react';
 import { Alert, FlatList, Pressable, StatusBar, StyleSheet, Text, View } from 'react-native';
@@ -29,7 +30,7 @@ export default function HomeScreen() {
   const pendingOrder = useRef<PendingOrder | null>(null);
   const [showCart, setShowCart] = useState(false);
   const [session, setSession] = useState<Session | null>(null);
-  const [showAuth, setShowAuth] = useState(false);
+  const [authMode, setAuthMode] = useState<'Sign in' | 'Sign up' | null>(null);
   const [profileToken, setProfileToken] = useState<string | null>(null);
   const [loadingProfile, setLoadingProfile] = useState(false);
   const token = session?.token;
@@ -91,7 +92,7 @@ export default function HomeScreen() {
 
   function handleAccount() {
     if (!session) {
-      setShowAuth(true);
+      setAuthMode('Sign in');
       return;
     }
     endSession();
@@ -107,17 +108,16 @@ export default function HomeScreen() {
 
   const list = useRef<FlatList<MenuItem>>(null);
   const [bannerHeight, setBannerHeight] = useState(0);
-  const [activeTab, setActiveTab] = useState<MenuTab>('Home');
   const insets = useSafeAreaInsets();
 
   function selectTab(tab: MenuTab) {
-    if (tab === 'Home' || tab === 'Menu') {
-      const offset = tab === 'Home' ? 0 : Math.max(0, bannerHeight - insets.top);
+    if (tab === 'Menu') {
+      const offset = Math.max(0, bannerHeight - insets.top);
       list.current?.scrollToOffset({ offset, animated: true });
     } else if (tab === 'Cart') {
       setShowCart(true);
     } else if (!session) {
-      setShowAuth(true);
+      setAuthMode(tab === 'Sign up' ? 'Sign up' : 'Sign in');
     } else if (tab === 'Orders') {
       setShowOrders(true);
     } else {
@@ -155,10 +155,6 @@ export default function HomeScreen() {
         refreshing={refreshing}
         onRefresh={refreshMenu}
         progressViewOffset={insets.top}
-        onScroll={event => {
-          const offset = event.nativeEvent.contentOffset.y;
-          setActiveTab(offset > 0 && offset >= bannerHeight - insets.top - 10 ? 'Menu' : 'Home');
-        }}
         contentContainerStyle={{ paddingBottom: insets.bottom + 108 }}
         data={visibleItems}
         keyExtractor={item => item.id}
@@ -194,7 +190,7 @@ export default function HomeScreen() {
           </View>
         }
       />
-      <MenuBar active={activeTab} count={itemCount} signedIn={!!session} busy={loadingProfile} onSelect={selectTab} />
+      <MenuBar count={itemCount} signedIn={!!session} busy={loadingProfile} onSelect={selectTab} />
       {selectedItem && (
         <ItemScreen item={selectedItem} onClose={() => setSelectedItem(null)} onSave={addToCart} />
       )}
@@ -204,10 +200,10 @@ export default function HomeScreen() {
           session={session} onSignIn={setSession} onExpired={sessionExpired}
           pendingOrder={pendingOrder} />
       )}
-      {showAuth && (
-        <AuthScreen onClose={() => setShowAuth(false)} onSuccess={result => {
+      {authMode && (
+        <AuthScreen initialMode={authMode} onClose={() => setAuthMode(null)} onSuccess={result => {
           setSession(result);
-          setShowAuth(false);
+          setAuthMode(null);
         }} />
       )}
       {session && showOrders && (

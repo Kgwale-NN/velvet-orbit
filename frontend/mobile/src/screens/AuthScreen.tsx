@@ -17,12 +17,13 @@ const emptyForm = {
 };
 
 type Props = {
+  initialMode?: 'Sign in' | 'Sign up';
   onClose: () => void;
   onSuccess: (session: Session) => void;
 };
 
-export default function AuthScreen({ onClose, onSuccess }: Props) {
-  const [registering, setRegistering] = useState(false);
+export default function AuthScreen({ onClose, onSuccess, initialMode = 'Sign in' }: Props) {
+  const [registering, setRegistering] = useState(initialMode === 'Sign up');
   const [form, setForm] = useState(emptyForm);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -81,7 +82,7 @@ export default function AuthScreen({ onClose, onSuccess }: Props) {
 
   function back() {
     if (busy) return;
-    if (registering) switchMode();
+    if (title !== initialMode) switchMode();
     else onClose();
   }
 
@@ -124,7 +125,7 @@ export default function AuthScreen({ onClose, onSuccess }: Props) {
               )}
             </View>
             <View style={layout.back}>
-              <BackButton label={registering ? 'Back to sign in' : 'Back'} onPress={back} disabled={busy} />
+              <BackButton label={title === initialMode ? 'Back' : 'Back to ' + initialMode.toLowerCase()} onPress={back} disabled={busy} />
             </View>
           </View>
         </KeyboardAvoidingView>
