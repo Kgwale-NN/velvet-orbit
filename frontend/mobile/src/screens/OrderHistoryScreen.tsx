@@ -1,7 +1,8 @@
+import BackButton from '../components/BackButton';
 import { displayFont } from '../theme/fonts';
 import type { PastOrder } from '../types/models';
 import { useEffect, useState } from 'react';
-import { FlatList, Modal, Pressable, StyleSheet, Text, View } from 'react-native';
+import { FlatList, Modal, StyleSheet, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import GlassCard from '../components/GlassCard';
@@ -40,9 +41,7 @@ export default function OrderHistoryScreen({ token, onClose, onExpired }: Props)
     <Modal animationType="slide" onRequestClose={onClose}>
       <LinearGradient colors={colors.background} style={styles.screen}>
         <SafeAreaView style={styles.screen}>
-          <Pressable accessibilityRole="button" onPress={onClose}>
-            <Text style={styles.link}>‹  Back to menu</Text>
-          </Pressable>
+          <BackButton onPress={onClose} />
           <FlatList
             data={orders}
             keyExtractor={order => order.number}
@@ -84,7 +83,6 @@ export default function OrderHistoryScreen({ token, onClose, onExpired }: Props)
 const styles = StyleSheet.create({
   screen: { flex: 1 },
   content: { paddingHorizontal: 18, paddingBottom: 24, gap: 16 },
-  link: { color: colors.text, padding: 16, fontSize: 17, fontWeight: '700' },
   title: { fontSize: 34, color: colors.text, fontFamily: displayFont },
   body: { fontSize: 15, lineHeight: 21, color: colors.text },
   bold: { fontSize: 17, color: colors.text, fontWeight: '700' },

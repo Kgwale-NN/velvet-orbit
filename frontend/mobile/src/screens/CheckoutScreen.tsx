@@ -1,3 +1,4 @@
+import BackButton from '../components/BackButton';
 import { displayFont } from '../theme/fonts';
 import type { CartEntry, User, PendingOrder, Receipt } from '../types/models';
 import { useState } from 'react';
@@ -65,9 +66,7 @@ export default function CheckoutScreen({ cart, user, token, pendingOrder, onClos
         <SafeAreaView style={styles.screen}>
           {receipt ? <ConfirmationScreen order={receipt} onDone={onDone} /> : (
             <KeyboardAvoidingView style={styles.screen} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
-              <Pressable accessibilityRole="button" disabled={busy} onPress={onClose}>
-                <Text style={styles.link}>‹  Back to cart</Text>
-              </Pressable>
+              <BackButton onPress={onClose} label="Back to cart" disabled={busy} />
               <ScrollView pointerEvents={busy ? 'none' : 'auto'} style={styles.screen}
                 contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled"
                 keyboardDismissMode="on-drag">
@@ -121,7 +120,6 @@ const styles = StyleSheet.create({
   screen: { flex: 1 },
   content: { paddingHorizontal: 18, paddingBottom: 20, gap: 16 },
   heading: { fontSize: 34, fontFamily: displayFont, color: colors.text },
-  link: { padding: 16, fontSize: 17, fontWeight: '700', color: colors.text },
   reset: { paddingVertical: 12, fontWeight: '700', color: colors.text },
   title: { fontSize: 20, fontFamily: displayFont, color: colors.text },
   body: { fontSize: 15, lineHeight: 21, color: colors.text },

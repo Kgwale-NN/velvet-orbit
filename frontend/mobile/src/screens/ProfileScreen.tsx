@@ -1,7 +1,8 @@
+import BackButton from '../components/BackButton';
 import { displayFont } from '../theme/fonts';
 import type { Profile, User, Session } from '../types/models';
 import { useState } from 'react';
-import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { KeyboardAvoidingView, Modal, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import AppButton from '../components/AppButton';
@@ -53,10 +54,8 @@ export default function ProfileScreen({ session, onClose, onSaved, onExpired }: 
       <LinearGradient colors={colors.background} style={styles.screen}>
         <SafeAreaView style={styles.screen}>
           <KeyboardAvoidingView style={styles.screen} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
+            <BackButton label="Cancel changes and return to menu" onPress={onClose} disabled={busy} />
             <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-              <Pressable accessibilityRole="button" onPress={onClose} disabled={busy}>
-                <Text style={styles.link}>‹  Cancel</Text>
-              </Pressable>
               <Text style={styles.heading}>My profile</Text>
               <GlassCard>
                 <Text style={styles.note}>Use made-up details for this demo.</Text>
@@ -83,6 +82,5 @@ const styles = StyleSheet.create({
   fields: { gap: 14 },
   heading: { color: colors.text, fontSize: 34, fontFamily: displayFont },
   note: { color: colors.text, fontSize: 15, lineHeight: 20 },
-  link: { color: colors.text, fontWeight: '700', paddingVertical: 14, fontSize: 16 },
   error: { color: colors.danger, fontWeight: '600' },
 });

@@ -1,6 +1,7 @@
+import BackButton from '../components/BackButton';
 import type { MenuItem, Meal, CartEntry } from '../types/models';
 import { useState } from 'react';
-import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Modal, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import AppButton from '../components/AppButton';
@@ -37,9 +38,7 @@ export default function ItemScreen({ item, meal, onClose, onSave }: Props) {
     <Modal animationType="slide" onRequestClose={onClose}>
       <LinearGradient colors={colors.background} style={styles.screen}>
         <SafeAreaView style={styles.screen}>
-          <Pressable accessibilityRole="button" onPress={onClose}>
-            <Text style={styles.back}>{meal ? '‹  Back to cart' : '‹  Back to menu'}</Text>
-          </Pressable>
+          <BackButton onPress={onClose} label={meal ? 'Back to cart' : 'Back to menu'} />
           <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
             <FoodCard item={item} />
             <GlassCard>
@@ -96,7 +95,6 @@ export default function ItemScreen({ item, meal, onClose, onSave }: Props) {
 const styles = StyleSheet.create({
   screen: { flex: 1 },
   content: { padding: 20, gap: 18 },
-  back: { color: colors.text, fontSize: 17, fontWeight: '700', padding: 16 },
   footer: {
     backgroundColor: colors.glass,
     borderTopWidth: 1,

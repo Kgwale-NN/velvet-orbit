@@ -126,7 +126,7 @@ Run `node backend/tests/accounts.test.ts` from the project root to test registra
 
 ## Try the first screen
 
-Tap **Sides** to see Parmesan chips and rainbow salad. Open either dish and tap **Back to menu**. Sides stays selected. Tap **All** to see all six dishes again.
+Tap **Sides** to see Parmesan chips and rainbow salad. Open either dish and tap the top-left back arrow. Sides stays selected. Tap **All** to see all six dishes again.
 
 1. [App.tsx](frontend/mobile/App.tsx) chooses the first screen.
 2. [HomeScreen.tsx](frontend/mobile/src/screens/HomeScreen.tsx) remembers the selected category and which dish or guide is open.
@@ -162,7 +162,7 @@ Photos are included under the [Unsplash License](https://unsplash.com/license). 
 ## Try the cart
 
 1. Add two burgers with extra cheddar and one plain burger. Tap **Cart**. The two entries should total R309.
-2. Tap **Edit meal** on the plain burger. Add bacon, then tap **Back to cart**. The total should still be R309. Repeat and choose **Save changes** to see R327.
+2. Tap **Edit meal** on the plain burger. Add bacon, then tap the top-left back arrow to return to the cart. The total should still be R309. Repeat and choose **Save changes** to see R327.
 3. Change the quantity, remove a meal or tap **Clear cart**. You can cancel before clearing everything.
 
 [CartScreen.tsx](frontend/mobile/src/screens/CartScreen.tsx) shows one [CartItem](frontend/mobile/src/components/CartItem.tsx) for each entry. Each entry has a unique ID so two burgers can have different toppings. [cart.ts](frontend/mobile/src/utils/cart.ts) uses that ID to update or remove only the entry you chose.
@@ -175,7 +175,7 @@ Run `node --test frontend/mobile/tests/cart.test.ts frontend/mobile/tests/regist
 2. If you are a guest, tap **Sign in to check out** and sign in or register. Tap **Checkout** in the cart.
 3. Check the saved address and test card. Erase the address and tap **Place order** to see the address reminder. Tap **Use saved address** to restore it.
 4. Try another drop-off address and select the other test card. Check the meal choices and R249 total. Tap **Place order** once.
-5. The confirmation screen shows an order number, delivery address and total. Tap **Back to menu** and check the cart is empty. Your saved profile defaults stay the same.
+5. The confirmation screen shows an order number, delivery address and total. Tap the top-left back arrow to return to the menu and check the cart is empty. Your saved profile defaults stay the same.
 
 ## How an order gets saved
 

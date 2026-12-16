@@ -3,7 +3,7 @@ import Wordmark from '../components/Wordmark';
 import { Modal, ScrollView, StyleSheet, Text } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import AppButton from '../components/AppButton';
+import BackButton from '../components/BackButton';
 import GlassCard from '../components/GlassCard';
 import { colors } from '../theme/colors';
 
@@ -16,6 +16,7 @@ export default function WelcomeScreen({ onClose }: Props) {
     <Modal animationType="fade" onRequestClose={onClose}>
       <LinearGradient colors={colors.background} style={styles.screen}>
         <SafeAreaView style={styles.screen}>
+          <BackButton onPress={onClose} />
           <ScrollView contentContainerStyle={styles.content}>
             <Wordmark size={26} />
             <GlassCard>
@@ -28,7 +29,6 @@ export default function WelcomeScreen({ onClose }: Props) {
                 2. Choose your sides and extras.{'\n'}
                 3. Check your cart and delivery address before ordering.
               </Text>
-              <AppButton title="Close guide" onPress={onClose} />
             </GlassCard>
           </ScrollView>
         </SafeAreaView>

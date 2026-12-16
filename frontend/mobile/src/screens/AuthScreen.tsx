@@ -8,7 +8,7 @@ import SignUpForm from '../components/SignUpForm';
 import AccountFields from '../components/AccountFields';
 import Wordmark from '../components/Wordmark';
 import { styles } from '../components/authStyles';
-import LoginIcon from '../components/LoginIcon';
+import BackButton from '../components/BackButton';
 import { register, signIn } from '../services/auth';
 import { validateAccount } from '../utils/validateAccount';
 
@@ -123,10 +123,9 @@ export default function AuthScreen({ onClose, onSuccess }: Props) {
                 </Pressable>
               )}
             </View>
-            <Pressable accessibilityRole="button" accessibilityLabel="Back" style={layout.back}
-              onPress={back} disabled={busy}>
-              <LoginIcon name="back" />
-            </Pressable>
+            <View style={layout.back}>
+              <BackButton label={registering ? 'Back to sign in' : 'Back'} onPress={back} disabled={busy} />
+            </View>
           </View>
         </KeyboardAvoidingView>
       </SafeAreaView>
@@ -138,8 +137,8 @@ const layout = StyleSheet.create({
   page: { flex: 1, backgroundColor: colors.white },
   fill: { flex: 1 },
   center: { flex: 1, justifyContent: 'center', paddingHorizontal: 16, paddingTop: 32 },
-  wide: { paddingHorizontal: 48, paddingTop: 0 },
+  wide: { paddingHorizontal: 60, paddingTop: 0 },
   columns: { maxWidth: 760 },
   logo: { alignItems: 'center', marginBottom: 6 },
-  back: { position: 'absolute', top: 0, left: 0, width: 44, height: 44, justifyContent: 'center', alignItems: 'center' },
+  back: { position: 'absolute', top: 0, left: 0 },
 });

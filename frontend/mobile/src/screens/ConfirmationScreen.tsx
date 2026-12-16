@@ -1,7 +1,7 @@
 import { displayFont } from '../theme/fonts';
 import type { Receipt } from '../types/models';
 import { ScrollView, StyleSheet, Text } from 'react-native';
-import AppButton from '../components/AppButton';
+import BackButton from '../components/BackButton';
 import GlassCard from '../components/GlassCard';
 import { colors } from '../theme/colors';
 
@@ -12,18 +12,20 @@ type Props = {
 
 export default function ConfirmationScreen({ order, onDone }: Props) {
   return (
-    <ScrollView contentContainerStyle={styles.page}>
-      <GlassCard>
-        <Text style={styles.check}>✓</Text>
-        <Text accessibilityRole="header" style={styles.heading}>Order received</Text>
-        <Text style={styles.number}>{order.number}</Text>
-        <Text style={styles.label}>Deliver to</Text>
-        <Text style={styles.address}>{order.address}</Text>
-        <Text style={styles.number}>Total R{order.total}</Text>
-        <Text style={styles.label}>Test payment only. No money was charged.</Text>
-        <AppButton title="Back to menu" onPress={onDone} />
-      </GlassCard>
-    </ScrollView>
+    <>
+      <BackButton onPress={onDone} />
+      <ScrollView contentContainerStyle={styles.page}>
+        <GlassCard>
+          <Text style={styles.check}>✓</Text>
+          <Text accessibilityRole="header" style={styles.heading}>Order received</Text>
+          <Text style={styles.number}>{order.number}</Text>
+          <Text style={styles.label}>Deliver to</Text>
+          <Text style={styles.address}>{order.address}</Text>
+          <Text style={styles.number}>Total R{order.total}</Text>
+          <Text style={styles.label}>Test payment only. No money was charged.</Text>
+        </GlassCard>
+      </ScrollView>
+    </>
   );
 }
 

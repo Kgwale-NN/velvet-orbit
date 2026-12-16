@@ -1,3 +1,4 @@
+import BackButton from '../components/BackButton';
 import { displayFont } from '../theme/fonts';
 import type { Meal, CartEntry, Session, PendingOrder } from '../types/models';
 import { useState } from 'react';
@@ -63,10 +64,8 @@ export default function CartScreen({ cart, setCart, onClose, session, onSignIn, 
     <Modal animationType="slide" onRequestClose={() => { if (!checking) onClose(); }}>
       <LinearGradient colors={colors.background} style={styles.screen}>
         <SafeAreaView style={styles.screen}>
-          <View style={styles.row} pointerEvents={checking ? 'none' : 'auto'}>
-            <Pressable accessibilityRole="button" onPress={onClose}>
-              <Text style={styles.back}>‹  Menu</Text>
-            </Pressable>
+          <View style={[styles.row, styles.header]} pointerEvents={checking ? 'none' : 'auto'}>
+            <BackButton onPress={onClose} disabled={checking} />
             {cart.length > 0 && (
               <Pressable accessibilityRole="button" onPress={confirmClear}>
                 <Text style={styles.clear}>Clear cart</Text>
@@ -148,7 +147,7 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     paddingHorizontal: 18,
   },
-  back: { paddingVertical: 16, fontWeight: '700', fontSize: 17, color: colors.text },
+  header: { paddingLeft: 0 },
   clear: { paddingVertical: 16, fontWeight: '700', color: colors.danger },
   list: { gap: 16, paddingHorizontal: 18, paddingBottom: 20 },
   heading: { color: colors.text, fontSize: 36, fontFamily: displayFont },
