@@ -7,7 +7,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import AppButton from '../components/AppButton';
 import CartItem from '../components/CartItem';
-import GlassCard from '../components/GlassCard';
+import EmptyCart from '../components/EmptyCart';
 import { colors } from '../theme/colors';
 import { getCartTotal, removeMeal, updateMeal } from '../utils/cart';
 import ItemScreen from './ItemScreen';
@@ -59,14 +59,17 @@ export default function CartScreen({ cart, setCart, onClose, session, onSignIn, 
   }
 
   const checkoutTitle = session ? 'Checkout' : 'Sign in to check out';
+  const empty = cart.length === 0;
 
   return (
     <Modal animationType="slide" onRequestClose={() => { if (!checking) onClose(); }}>
       <LinearGradient colors={colors.background} style={styles.screen}>
-        <SafeAreaView style={styles.screen}>
+        <SafeAreaView style={[styles.screen, empty && styles.emptyScreen]}>
           <View style={[styles.row, styles.header]} pointerEvents={checking ? 'none' : 'auto'}>
             <BackButton onPress={onClose} disabled={checking} />
-            {cart.length > 0 && (
+            {empty ? (
+              <Text style={styles.emptyTitle}>Your cart</Text>
+            ) : (
               <Pressable accessibilityRole="button" onPress={confirmClear}>
                 <Text style={styles.clear}>Clear cart</Text>
               </Pressable>
@@ -77,14 +80,9 @@ export default function CartScreen({ cart, setCart, onClose, session, onSignIn, 
             style={styles.screen}
             data={cart}
             keyExtractor={meal => String(meal.id)}
-            contentContainerStyle={styles.list}
-            ListHeaderComponent={<Text style={styles.heading}>Your cart</Text>}
-            ListEmptyComponent={
-              <GlassCard>
-                <Text style={styles.total}>Your cart is empty</Text>
-                <AppButton title="Browse menu" onPress={onClose} />
-              </GlassCard>
-            }
+            contentContainerStyle={empty ? styles.emptyList : styles.list}
+            ListHeaderComponent={empty ? undefined : <Text style={styles.heading}>Your cart</Text>}
+            ListEmptyComponent={<EmptyCart onBrowse={onClose} />}
             renderItem={({ item: meal }) => (
               <CartItem
                 meal={meal}
@@ -96,7 +94,7 @@ export default function CartScreen({ cart, setCart, onClose, session, onSignIn, 
               />
             )}
           />
-          {cart.length > 0 && (
+          {!empty && (
             <View style={styles.footer}>
               <View style={styles.row}>
                 <Text style={styles.total}>Total</Text>
@@ -140,6 +138,9 @@ export default function CartScreen({ cart, setCart, onClose, session, onSignIn, 
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
+  emptyScreen: { backgroundColor: colors.white },
+  emptyList: { flexGrow: 1, justifyContent: 'center' },
+  emptyTitle: { flex: 1, marginRight: 34, textAlign: 'center', color: colors.text, fontFamily: displayFont, fontSize: 18 },
   row: {
     flexDirection: 'row',
     justifyContent: 'space-between',
