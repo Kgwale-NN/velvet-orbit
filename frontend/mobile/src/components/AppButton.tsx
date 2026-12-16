@@ -27,14 +27,14 @@ export default function AppButton({ title, onPress, disabled = false, secondary 
 
 const styles = StyleSheet.create({
   button: {
-    backgroundColor: colors.accent,
+    backgroundColor: colors.pink,
     padding: 17,
     borderRadius: 30,
   },
-  secondary: { backgroundColor: colors.text },
+  secondary: { backgroundColor: colors.white },
   pressed: { opacity: 0.8 },
   label: {
-    color: colors.green,
+    color: colors.text,
     fontWeight: '700',
     fontSize: 17,
     textAlign: 'center',

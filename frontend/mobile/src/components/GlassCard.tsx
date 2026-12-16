@@ -9,7 +9,7 @@ type Props = {
 
 export default function GlassCard({ children }: Props) {
   return (
-    <BlurView intensity={35} tint="dark" style={styles.card}>
+    <BlurView intensity={35} tint="light" style={styles.card}>
       {children}
     </BlurView>
   );

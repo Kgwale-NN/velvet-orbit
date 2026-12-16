@@ -1,3 +1,4 @@
+import { displayFont } from '../theme/fonts';
 import type { Choice } from '../types/models';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { colors } from '../theme/colors';
@@ -52,7 +53,7 @@ export default function OptionGroup<T extends Choice>(props: Props<T>) {
 
 const styles = StyleSheet.create({
   group: { gap: 8 },
-  heading: { color: colors.text, fontWeight: '700', fontSize: 18, marginTop: 4 },
+  heading: { color: colors.text, fontFamily: displayFont, fontSize: 18, marginTop: 4 },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -61,9 +62,9 @@ const styles = StyleSheet.create({
     padding: 13,
     gap: 8,
   },
-  active: { backgroundColor: colors.accent },
+  active: { backgroundColor: colors.pink },
   name: { flex: 1, fontSize: 16, color: colors.text },
-  price: { fontWeight: '600', color: colors.accent },
-  mark: { fontSize: 19, color: colors.accent },
-  selectedText: { color: colors.green },
+  price: { fontWeight: '600', color: colors.text },
+  mark: { fontSize: 19, color: colors.text },
+  selectedText: { color: colors.text },
 });

@@ -1,3 +1,4 @@
+import { displayFont } from '../theme/fonts';
 import type { Profile, User, Session } from '../types/models';
 import { useState } from 'react';
 import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -80,8 +81,8 @@ const styles = StyleSheet.create({
   screen: { flex: 1 },
   content: { padding: 20, gap: 16 },
   fields: { gap: 14 },
-  heading: { color: colors.text, fontSize: 34, fontWeight: '800' },
+  heading: { color: colors.text, fontSize: 34, fontFamily: displayFont },
   note: { color: colors.text, fontSize: 15, lineHeight: 20 },
-  link: { color: colors.accent, fontWeight: '700', paddingVertical: 14, fontSize: 16 },
+  link: { color: colors.text, fontWeight: '700', paddingVertical: 14, fontSize: 16 },
   error: { color: colors.danger, fontWeight: '600' },
 });

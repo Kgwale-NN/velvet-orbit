@@ -1,11 +1,12 @@
-const green = '#00463C';
+const pink = '#E5A7B7';
+const white = '#FFFFFF';
 
 export const colors = {
-  green,
-  background: [green, '#07594C', '#00362F'],
-  accent: '#E3FF53',
-  text: '#F3FFF5',
-  danger: '#FFB9B0',
-  glass: 'rgba(111, 214, 177, 0.10)',
-  border: 'rgba(217, 255, 231, 0.24)',
+  pink,
+  white,
+  background: [pink, white],
+  text: '#0B090A',
+  danger: '#8A1636',
+  glass: 'rgba(255, 255, 255, 0.78)',
+  border: 'rgba(11, 9, 10, 0.18)',
 } as const;

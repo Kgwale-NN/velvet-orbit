@@ -69,7 +69,7 @@ export default function SignUpForm({ wide, editing, limitedSpace, ...props }: Pr
                     onPress={() => onChange('cardId', card.id)}
                     style={[styles.field, styles.column, styles.card, selected && styles.selected]}
                   >
-                    <Text style={[styles.cardText, selected && styles.white]}>
+                    <Text style={styles.cardText}>
                       {card.name.replace('Test ', '')}
                     </Text>
                   </Pressable>

@@ -1,3 +1,4 @@
+import { displayFont } from '../theme/fonts';
 import type { Receipt } from '../types/models';
 import { ScrollView, StyleSheet, Text } from 'react-native';
 import AppButton from '../components/AppButton';
@@ -28,9 +29,9 @@ export default function ConfirmationScreen({ order, onDone }: Props) {
 
 const styles = StyleSheet.create({
   page: { flexGrow: 1, justifyContent: 'center', padding: 22 },
-  check: { color: colors.accent, fontSize: 42, textAlign: 'center' },
-  heading: { fontSize: 30, fontWeight: '800', color: colors.text, textAlign: 'center' },
-  number: { fontSize: 22, fontWeight: '700', color: colors.accent, textAlign: 'center' },
+  check: { color: colors.text, fontSize: 42, textAlign: 'center' },
+  heading: { fontSize: 30, fontFamily: displayFont, color: colors.text, textAlign: 'center' },
+  number: { fontSize: 22, fontWeight: '700', color: colors.text, textAlign: 'center' },
   label: { color: colors.text, fontSize: 15, lineHeight: 22, textAlign: 'center' },
   address: { color: colors.text, fontSize: 18, textAlign: 'center' },
 });

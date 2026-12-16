@@ -1,3 +1,4 @@
+import { displayFont } from '../theme/fonts';
 import type { CartEntry } from '../types/models';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import GlassCard from './GlassCard';
@@ -53,7 +54,7 @@ const styles = StyleSheet.create({
   },
   photo: { width: 78, height: 78, borderRadius: 20 },
   info: { flex: 1, minWidth: 100, gap: 4 },
-  name: { fontWeight: '800', fontSize: 18, color: colors.text },
+  name: { fontFamily: displayFont, fontSize: 18, color: colors.text },
   text: { color: colors.text, fontSize: 15, lineHeight: 21 },
   actions: {
     flexDirection: 'row',
@@ -62,6 +63,6 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
     borderColor: colors.border,
   },
-  edit: { color: colors.accent, fontWeight: '700', paddingVertical: 14 },
+  edit: { color: colors.text, fontWeight: '700', paddingVertical: 14 },
   remove: { color: colors.danger, fontWeight: '700', paddingVertical: 14 },
 });

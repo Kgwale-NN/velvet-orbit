@@ -13,8 +13,8 @@ export default function FormField({ label, ...inputProps }: Props) {
       <TextInput
         accessibilityLabel={label}
         style={styles.input}
-        keyboardAppearance="dark"
-        selectionColor={colors.accent}
+        keyboardAppearance="light"
+        selectionColor={colors.text}
         autoCorrect={false}
         {...inputProps}
       />

@@ -1,3 +1,5 @@
+import { displayFont } from '../theme/fonts';
+import { colors } from '../theme/colors';
 import FeaturedMenu from '../components/FeaturedMenu';
 import MenuBar, { type MenuTab } from '../components/MenuBar';
 import type { Dish, MenuItem, Restaurant, Meal, CartEntry, User, Session, PendingOrder } from '../types/models';
@@ -222,11 +224,11 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: '#FFF' },
   section: { paddingHorizontal: 18, paddingTop: 28 },
-  tag: { backgroundColor: '#F8C8D6', color: '#111', fontSize: 13, fontWeight: '500',
+  tag: { backgroundColor: colors.pink, color: '#111', fontSize: 13, fontWeight: '500',
     paddingVertical: 5, paddingHorizontal: 12, borderRadius: 6, alignSelf: 'flex-start' },
-  heading: { fontSize: 38, letterSpacing: -1.5, fontWeight: '900', color: '#090909', marginTop: 5 },
+  heading: { fontSize: 38, letterSpacing: -1.5, fontFamily: displayFont, color: '#090909', marginTop: 5 },
   info: { fontSize: 15, color: '#505050', lineHeight: 22, marginTop: 4 },
-  brand: { fontSize: 22, fontWeight: '800', color: '#111' },
+  brand: { fontSize: 22, fontFamily: displayFont, color: '#111' },
   links: { flexDirection: 'row', justifyContent: 'space-between' },
   link: { paddingVertical: 16, color: '#111', textDecorationLine: 'underline', fontWeight: '600' },
 });

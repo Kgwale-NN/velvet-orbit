@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { StatusBar, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { Image } from 'expo-image';
 import { useFonts } from 'expo-font';
-import { DMSans_500Medium } from '@expo-google-fonts/dm-sans/500Medium';
+import { Fredoka_600SemiBold } from '@expo-google-fonts/fredoka/600SemiBold';
 import * as SplashScreen from 'expo-splash-screen';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -21,7 +21,7 @@ const backgroundPhoto = require('../../assets/food/welcome.jpg');
 
 export default function LandingScreen({ onBrowse, onLogin }: Props) {
   const [showLogin, setShowLogin] = useState(false);
-  const [fontLoaded, fontError] = useFonts({ DMSans_500Medium });
+  const [fontLoaded, fontError] = useFonts({ Fredoka_600SemiBold });
   const [photoReady, setPhotoReady] = useState(false);
   const [loadTimedOut, setLoadTimedOut] = useState(false);
   const ready = loadTimedOut || (photoReady && (fontLoaded || !!fontError));
@@ -74,7 +74,7 @@ export default function LandingScreen({ onBrowse, onLogin }: Props) {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.green },
+  screen: { flex: 1, backgroundColor: colors.pink },
   backdrop: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center' },
   content: {
     flex: 1,

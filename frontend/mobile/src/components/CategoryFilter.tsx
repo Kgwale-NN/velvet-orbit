@@ -1,3 +1,4 @@
+import { colors } from '../theme/colors';
 import { Pressable, ScrollView, StyleSheet, Text } from 'react-native';
 
 type Props = {
@@ -42,6 +43,6 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFF',
   },
   label: { color: '#111', fontWeight: '600', fontSize: 14 },
-  selected: { backgroundColor: '#111', borderColor: '#111' },
-  selectedLabel: { color: '#FFF' },
+  selected: { backgroundColor: colors.pink, borderColor: colors.pink },
+  selectedLabel: { fontWeight: '700' },
 });

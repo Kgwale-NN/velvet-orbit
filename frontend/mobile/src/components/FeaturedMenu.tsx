@@ -1,3 +1,5 @@
+import { displayFont } from '../theme/fonts';
+import { colors } from '../theme/colors';
 import { useState } from 'react';
 import { ImageBackground, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -60,8 +62,8 @@ export default function FeaturedMenu({ items, onView }: Props) {
 }
 
 const styles = StyleSheet.create({
-  slide: { backgroundColor: '#F6F3EF', justifyContent: 'flex-end', padding: 18, paddingTop: 195 },
-  title: { fontSize: 36, fontWeight: '900', letterSpacing: -1.5, color: '#090909' },
+  slide: { backgroundColor: colors.pink, justifyContent: 'flex-end', padding: 18, paddingTop: 195 },
+  title: { fontSize: 36, fontFamily: displayFont, letterSpacing: -1.5, color: '#090909' },
   description: { fontSize: 14, lineHeight: 19, color: '#252525', marginTop: 6 },
   button: { backgroundColor: '#080808', borderRadius: 28, alignSelf: 'flex-start', marginTop: 19, paddingHorizontal: 40, paddingVertical: 14 },
   action: { fontSize: 15, fontWeight: '600', color: 'white' },

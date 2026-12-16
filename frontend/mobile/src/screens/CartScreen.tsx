@@ -1,3 +1,4 @@
+import { displayFont } from '../theme/fonts';
 import type { Meal, CartEntry, Session, PendingOrder } from '../types/models';
 import { useState } from 'react';
 import { Alert, FlatList, Modal, Pressable, StyleSheet, Text, View } from 'react-native';
@@ -147,10 +148,10 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     paddingHorizontal: 18,
   },
-  back: { paddingVertical: 16, fontWeight: '700', fontSize: 17, color: colors.accent },
+  back: { paddingVertical: 16, fontWeight: '700', fontSize: 17, color: colors.text },
   clear: { paddingVertical: 16, fontWeight: '700', color: colors.danger },
   list: { gap: 16, paddingHorizontal: 18, paddingBottom: 20 },
-  heading: { color: colors.text, fontSize: 36, fontWeight: '800' },
+  heading: { color: colors.text, fontSize: 36, fontFamily: displayFont },
   total: { color: colors.text, fontSize: 21, fontWeight: '700' },
   footer: { backgroundColor: colors.glass, padding: 16, gap: 12 },
 });

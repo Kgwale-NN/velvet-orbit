@@ -37,7 +37,7 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: 16 },
   number: { color: colors.text, fontSize: 20, fontWeight: '700' },
   button: {
-    backgroundColor: colors.green,
+    backgroundColor: colors.pink,
     borderRadius: 24,
     width: 46,
     height: 46,
@@ -45,5 +45,5 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   disabled: { opacity: 0.45 },
-  symbol: { fontSize: 24, color: colors.accent },
+  symbol: { fontSize: 24, color: colors.text },
 });

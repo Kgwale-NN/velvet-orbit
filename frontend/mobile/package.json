@@ -11,7 +11,7 @@
     "typecheck:admin": "tsc -p ../admin"
   },
   "dependencies": {
-    "@expo-google-fonts/dm-sans": "^0.4.2",
+    "@expo-google-fonts/fredoka": "^0.4.1",
     "expo": "~58.1.3",
     "expo-blur": "~58.0.0",
     "expo-font": "~58.0.12",

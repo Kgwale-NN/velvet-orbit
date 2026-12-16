@@ -1,3 +1,4 @@
+import { displayFont } from '../theme/fonts';
 import type { CartEntry, User, PendingOrder, Receipt } from '../types/models';
 import { useState } from 'react';
 import { Alert, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -119,14 +120,14 @@ export default function CheckoutScreen({ cart, user, token, pendingOrder, onClos
 const styles = StyleSheet.create({
   screen: { flex: 1 },
   content: { paddingHorizontal: 18, paddingBottom: 20, gap: 16 },
-  heading: { fontSize: 34, fontWeight: '800', color: colors.text },
-  link: { padding: 16, fontSize: 17, fontWeight: '700', color: colors.accent },
-  reset: { paddingVertical: 12, fontWeight: '700', color: colors.accent },
-  title: { fontSize: 20, fontWeight: '800', color: colors.text },
+  heading: { fontSize: 34, fontFamily: displayFont, color: colors.text },
+  link: { padding: 16, fontSize: 17, fontWeight: '700', color: colors.text },
+  reset: { paddingVertical: 12, fontWeight: '700', color: colors.text },
+  title: { fontSize: 20, fontFamily: displayFont, color: colors.text },
   body: { fontSize: 15, lineHeight: 21, color: colors.text },
   row: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: 8 },
   meal: { borderTopWidth: 1, borderColor: colors.border, paddingTop: 14, gap: 6 },
   name: { flexShrink: 1, fontWeight: '700', fontSize: 16, color: colors.text },
-  price: { fontWeight: '700', fontSize: 16, color: colors.accent },
+  price: { fontWeight: '700', fontSize: 16, color: colors.text },
   footer: { backgroundColor: colors.glass, padding: 16, gap: 10 },
 });

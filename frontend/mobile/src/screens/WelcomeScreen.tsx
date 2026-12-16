@@ -1,3 +1,4 @@
+import { displayFont } from '../theme/fonts';
 import Wordmark from '../components/Wordmark';
 import { Modal, ScrollView, StyleSheet, Text } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -39,6 +40,6 @@ export default function WelcomeScreen({ onClose }: Props) {
 const styles = StyleSheet.create({
   screen: { flex: 1 },
   content: { flexGrow: 1, justifyContent: 'center', padding: 22, gap: 22 },
-  title: { color: colors.text, fontSize: 38, fontWeight: '800' },
+  title: { color: colors.text, fontSize: 38, fontFamily: displayFont },
   body: { color: colors.text, fontSize: 17, lineHeight: 26 },
 });

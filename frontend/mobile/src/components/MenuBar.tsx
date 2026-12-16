@@ -1,3 +1,4 @@
+import { colors } from '../theme/colors';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { BlurView } from 'expo-blur';
 import { SymbolView } from 'expo-symbols';
@@ -50,7 +51,7 @@ const styles = StyleSheet.create({
     shadowColor: '#111', shadowRadius: 16, shadowOpacity: 0.16, shadowOffset: { width: 0, height: 4 }, elevation: 8 },
   bar: { flexDirection: 'row', padding: 5, overflow: 'hidden', borderRadius: 36 },
   tab: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 3, minHeight: 54, borderRadius: 29 },
-  active: { backgroundColor: '#FAD4E0' },
+  active: { backgroundColor: colors.pink },
   label: { fontSize: 11, fontWeight: '600', color: '#111' },
   badge: { position: 'absolute', top: 0, right: '12%', minWidth: 18, lineHeight: 18, textAlign: 'center',
     borderRadius: 9, overflow: 'hidden', color: 'white', backgroundColor: '#111', fontSize: 11 },

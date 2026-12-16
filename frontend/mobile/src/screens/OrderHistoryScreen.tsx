@@ -1,3 +1,4 @@
+import { displayFont } from '../theme/fonts';
 import type { PastOrder } from '../types/models';
 import { useEffect, useState } from 'react';
 import { FlatList, Modal, Pressable, StyleSheet, Text, View } from 'react-native';
@@ -83,11 +84,11 @@ export default function OrderHistoryScreen({ token, onClose, onExpired }: Props)
 const styles = StyleSheet.create({
   screen: { flex: 1 },
   content: { paddingHorizontal: 18, paddingBottom: 24, gap: 16 },
-  link: { color: colors.accent, padding: 16, fontSize: 17, fontWeight: '700' },
-  title: { fontSize: 34, color: colors.text, fontWeight: '800' },
+  link: { color: colors.text, padding: 16, fontSize: 17, fontWeight: '700' },
+  title: { fontSize: 34, color: colors.text, fontFamily: displayFont },
   body: { fontSize: 15, lineHeight: 21, color: colors.text },
   bold: { fontSize: 17, color: colors.text, fontWeight: '700' },
-  badge: { color: colors.green, backgroundColor: colors.accent, padding: 9, borderRadius: 16 },
+  badge: { color: colors.text, backgroundColor: colors.pink, padding: 9, borderRadius: 16 },
   row: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 8 },
   stack: { gap: 6 },
   error: { color: colors.danger },
