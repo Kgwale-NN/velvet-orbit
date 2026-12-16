@@ -24,13 +24,12 @@ Start with the [setup instructions](../README.md). Use a fresh database or the o
 
 ## Account inputs
 
-The assignment requires at least one working sign-in method. Velvet Orbit uses email and password. The Google and Apple buttons explain that those providers are unavailable in this demo.
+The assignment requires at least one working sign-in method. Velvet Orbit uses email and password.
 
 | Screen | What to enter |
 | --- | --- |
-| [Sign in](../frontend/mobile/src/components/LoginForm.tsx) | Registered email and password |
-| [Sign up, step 1](../frontend/mobile/src/components/SignUpForm.tsx) | Email and password. Tick the demo reminder and tap Continue. |
-| Sign up, step 2 | Name, surname, contact number, delivery address and a test card. Tap Sign up. |
+| [Sign in](../frontend/mobile/src/components/AccountFields.tsx) | Registered email and password |
+| [Sign up](../frontend/mobile/src/components/SignUpForm.tsx) | Name, surname, contact number, delivery address, email, password and a test card on one page |
 
 The app requires at least eight characters for a new password and 9 to 15 digits for the phone number. These are app validation choices. The assignment allows fake cards, so the app saves the selected test card ID. Use fictional details only.
 

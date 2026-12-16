@@ -80,9 +80,9 @@ The server calculates the report in [history.mjs](backend/history.mjs). The brow
 
 ## Try registration and login
 
-Add a burger, tap **View cart**, then **Sign in to check out** and **Sign up**. Enter a test email and password, tick the demo reminder and tap **Continue**. Enter your name, surname, phone and delivery address, choose a test card and tap **Sign up**. The same burger should be there when you return. Go back to the menu, sign out and sign in again with the same email and password.
+Add a burger, tap **View cart**, then **Sign in to check out** and **Sign up**. Enter your name, surname, contact number, delivery address, email and a password of at least eight characters. Choose a test card and tap **Sign up**. The same burger should be there when you return. Go back to the menu, sign out and sign in again with the same email and password.
 
-- [AuthScreen.tsx](frontend/mobile/src/screens/AuthScreen.tsx) switches between login and [two-step sign-up](frontend/mobile/src/components/SignUpForm.tsx). [auth.ts](frontend/mobile/src/services/auth.ts) sends the form to the local server.
+- [AuthScreen.tsx](frontend/mobile/src/screens/AuthScreen.tsx) switches between login and [single-page sign-up](frontend/mobile/src/components/SignUpForm.tsx). [auth.ts](frontend/mobile/src/services/auth.ts) sends the form to the local server.
 - [accounts.mjs](backend/accounts.mjs) assigns a unique user ID and stores a salted password hash. The test card is saved as a label ID. Never enter real payment information.
 - [api.mjs](backend/api.mjs) issues a temporary session token. Signing out invalidates it on the server. Restarting the server or waiting an hour ends the session. Reloading the app forgets the token.
 - Accounts stay in `backend/velvet.sqlite`, which Git ignores. A different computer will have its own database.

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { validateAccount, validateCredentials } from '../src/utils/validateAccount.ts';
+import { validateAccount } from '../src/utils/validateAccount.ts';
 
 const credentials = { email: 'guest@example.com', password: 'test-only-123' };
 const form = {
@@ -8,14 +8,14 @@ const form = {
   address: '1 Test Street', cardId: 'test-visa',
 };
 
-test('the first step accepts email and password before collecting delivery details', () => {
-  assert.equal(validateCredentials(credentials, true), '');
-  assert.match(validateCredentials({ ...credentials, email: 'guest' }, true), /email/);
-  assert.match(validateCredentials({ ...credentials, password: 'short' }, true), /8 characters/);
+test('sign-in requires only email and password', () => {
+  assert.match(validateAccount({ ...credentials, email: 'guest' }, false), /email/);
+  assert.match(validateAccount({ ...credentials, password: '' }, false), /password/);
   assert.equal(validateAccount(credentials, false), '');
 });
 
 test('registration requires every profile field and accepts only demo cards', () => {
+  assert.match(validateAccount({ ...form, password: 'short' }, true), /8 characters/);
   for (const field of Object.keys(form)) {
     assert.ok(validateAccount({ ...form, [field]: '' }, true), field);
   }
