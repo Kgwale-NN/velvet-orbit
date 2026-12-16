@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1050" viewBox="0 0 1600 1050">
+<rect x="0" y="0" width="1600" height="1050" rx="0" fill="#F8F7FC" stroke="none" stroke-width="2"/>
+<text x="64" y="65" font-family="Arial" font-size="19" font-weight="700" fill="#502D85" text-anchor="start">VELVET ORBIT     /     RESTAURANT APP</text>
+<text x="1536" y="65" font-family="Arial" font-size="19" font-weight="700" fill="#502D85" text-anchor="end">03    /    UX DESIGN</text>
+<text x="64" y="143" font-family="Arial" font-size="60" font-weight="700" fill="#251B40" text-anchor="start">User personas</text>
+<text x="64" y="188" font-family="Arial" font-size="24" font-weight="400" fill="#635D74" text-anchor="start">Two fictional examples based on the tasks people can do in Velvet Orbit.</text>
+<g transform="translate(64 236)">
+<rect x="0" y="0" width="720" height="760" rx="32" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<rect x="24" y="24" width="672" height="164" rx="22" fill="#E8DEFC" stroke="none" stroke-width="2"/>
+<circle cx="108" cy="106" r="55" fill="#251B40"/>
+<text x="108" y="118" font-family="Arial" font-size="34" font-weight="700" fill="#FFFFFF" text-anchor="middle">TM</text>
+<text x="188" y="72" font-family="Arial" font-size="17" font-weight="700" fill="#502D85" text-anchor="start">CUSTOMER   /   MOBILE</text>
+<text x="188" y="119" font-family="Arial" font-size="36" font-weight="700" fill="#251B40" text-anchor="start">Thato Mokoena</text>
+<text x="188" y="154" font-family="Arial" font-size="21" font-weight="400" fill="#251B40" text-anchor="start">21   •   Student in Pretoria</text>
+<text x="39" y="246" font-family="Arial" font-size="27" font-weight="700" fill="#502D85" text-anchor="start">“I have R120 and a short lunch break.”</text>
+<text x="40" y="313" font-family="Arial" font-size="17" font-weight="700" fill="#502D85" text-anchor="start">CONTEXT</text>
+<text x="40" y="433" font-family="Arial" font-size="17" font-weight="700" fill="#502D85" text-anchor="start">GOAL</text>
+<text x="40" y="525" font-family="Arial" font-size="17" font-weight="700" fill="#502D85" text-anchor="start">FRUSTRATION</text>
+<text x="40" y="648" font-family="Arial" font-size="17" font-weight="700" fill="#502D85" text-anchor="start">HOW THE APP HELPS</text>
+<text x="40" y="350" font-family="Arial" font-size="23" font-weight="400" fill="#635D74" text-anchor="start">Between classes, Thato checks the menu on her phone.</text>
+<text x="40" y="380" font-family="Arial" font-size="23" font-weight="400" fill="#635D74" text-anchor="start">She wants a burger without tomato and a cold drink.</text>
+<text x="40" y="470" font-family="Arial" font-size="23" font-weight="400" fill="#635D74" text-anchor="start">Keep lunch under R120 and get back to class on time.</text>
+<text x="40" y="562" font-family="Arial" font-size="23" font-weight="400" fill="#635D74" text-anchor="start">Extras can push a meal over budget. Starting again</text>
+<text x="40" y="592" font-family="Arial" font-size="23" font-weight="400" fill="#635D74" text-anchor="start">after signing in would waste her break.</text>
+<text x="40" y="685" font-family="Arial" font-size="23" font-weight="400" fill="#635D74" text-anchor="start">Show the running total and keep the cart at sign-in.</text>
+<text x="40" y="715" font-family="Arial" font-size="23" font-weight="400" fill="#635D74" text-anchor="start">A R95 burger and R22 lemonade come to R117.</text>
+</g>
+<g transform="translate(816 236)">
+<rect x="0" y="0" width="720" height="760" rx="32" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<rect x="24" y="24" width="672" height="164" rx="22" fill="#CDF0E4" stroke="none" stroke-width="2"/>
+<circle cx="108" cy="106" r="55" fill="#251B40"/>
+<text x="108" y="118" font-family="Arial" font-size="34" font-weight="700" fill="#FFFFFF" text-anchor="middle">SD</text>
+<text x="188" y="72" font-family="Arial" font-size="17" font-weight="700" fill="#502D85" text-anchor="start">STAFF   /   WEB DASHBOARD</text>
+<text x="188" y="119" font-family="Arial" font-size="36" font-weight="700" fill="#251B40" text-anchor="start">Sipho Dlamini</text>
+<text x="188" y="154" font-family="Arial" font-size="21" font-weight="400" fill="#251B40" text-anchor="start">34   •   Restaurant shift supervisor</text>
+<text x="39" y="246" font-family="Arial" font-size="27" font-weight="700" fill="#502D85" text-anchor="start">“Which orders still need to go out?”</text>
+<text x="40" y="313" font-family="Arial" font-size="17" font-weight="700" fill="#502D85" text-anchor="start">CONTEXT</text>
+<text x="40" y="433" font-family="Arial" font-size="17" font-weight="700" fill="#502D85" text-anchor="start">GOAL</text>
+<text x="40" y="525" font-family="Arial" font-size="17" font-weight="700" fill="#502D85" text-anchor="start">FRUSTRATION</text>
+<text x="40" y="648" font-family="Arial" font-size="17" font-weight="700" fill="#502D85" text-anchor="start">HOW THE APP HELPS</text>
+<text x="40" y="350" font-family="Arial" font-size="23" font-weight="400" fill="#635D74" text-anchor="start">At lunchtime, Sipho checks new orders between calls</text>
+<text x="40" y="380" font-family="Arial" font-size="23" font-weight="400" fill="#635D74" text-anchor="start">from the kitchen and updates from delivery drivers.</text>
+<text x="40" y="470" font-family="Arial" font-size="23" font-weight="400" fill="#635D74" text-anchor="start">Send out the right meals and keep customers updated.</text>
+<text x="40" y="562" font-family="Arial" font-size="23" font-weight="400" fill="#635D74" text-anchor="start">Similar orders are easy to mix up. A sold-out dish</text>
+<text x="40" y="592" font-family="Arial" font-size="23" font-weight="400" fill="#635D74" text-anchor="start">can still attract orders until the menu changes.</text>
+<text x="40" y="685" font-family="Arial" font-size="23" font-weight="400" fill="#635D74" text-anchor="start">Filter by status, check the receipt and update the order.</text>
+<text x="40" y="715" font-family="Arial" font-size="23" font-weight="400" fill="#635D74" text-anchor="start">Mark a sold-out dish unavailable until it returns.</text>
+</g>
+</svg>
