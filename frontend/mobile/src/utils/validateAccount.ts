@@ -8,13 +8,19 @@ function validateEmail(form: Profile) {
   return '';
 }
 
-export function validateAccount(form: AccountForm, registering: boolean) {
+export function validateCredentials(form: AccountForm, registering: boolean) {
   const error = validateEmail(form);
   if (error) return error;
   if (!form.password.trim()) return 'Enter your password.';
   if (!registering) return '';
 
   if (form.password.length < 8) return 'Use at least 8 characters for your password.';
+  return '';
+}
+
+export function validateAccount(form: AccountForm, registering: boolean) {
+  const error = validateCredentials(form, registering);
+  if (error || !registering) return error;
   return validateProfile(form);
 }
 

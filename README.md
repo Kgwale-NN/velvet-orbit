@@ -57,7 +57,7 @@ Use only made-up information and a unique demo password. This local development 
 
 ## Open the admin dashboard
 
-1. Start or restart the server with `node backend/start.mjs`. Register a demo account in the mobile app using **Sign in** and **New here? Create account**.
+1. Start or restart the server with `node backend/start.mjs`. Register a demo account in the mobile app using **Sign in** and **Sign up**.
 2. In a second terminal at the project root, run `node backend/admin.mjs grant staff@example.com`. Replace the example email with the email of the account you registered. Only grant access to a trusted account you control.
 3. Open [the local dashboard](http://127.0.0.1:4000/admin) and sign in with that account. If the server is bound to your Wi-Fi address, use that address instead of 127.0.0.1.
 4. Choose **Restaurant details** to enter the name, address, phone and opening hours. Choose **Add dish** or **Edit dish** to set a name, description, category and whole rand price. Pick one of six built-in photos and a meal option set. Uncheck **Available to order** to hide a sold-out dish. Delete removes a dish while keeping past receipts.
@@ -80,9 +80,9 @@ The server calculates the report in [history.mjs](backend/history.mjs). The brow
 
 ## Try registration and login
 
-Add a burger, tap **View cart**, then **Sign in to check out** and **New here? Create account**. Fill in the form with made-up details and select a test card. The same burger should be there when you return. Go back to the menu, sign out and sign in again with the same email and password.
+Add a burger, tap **View cart**, then **Sign in to check out** and **Sign up**. Enter a test email and password, tick the demo reminder and tap **Continue**. Enter your name, surname, phone and delivery address, choose a test card and tap **Sign up**. The same burger should be there when you return. Go back to the menu, sign out and sign in again with the same email and password.
 
-- [AuthScreen.tsx](frontend/mobile/src/screens/AuthScreen.tsx) uses one form for registration and sign-in. [auth.ts](frontend/mobile/src/services/auth.ts) sends the form to the local server.
+- [AuthScreen.tsx](frontend/mobile/src/screens/AuthScreen.tsx) switches between login and [two-step sign-up](frontend/mobile/src/components/SignUpForm.tsx). [auth.ts](frontend/mobile/src/services/auth.ts) sends the form to the local server.
 - [accounts.mjs](backend/accounts.mjs) assigns a unique user ID and stores a salted password hash. The test card is saved as a label ID. Never enter real payment information.
 - [api.mjs](backend/api.mjs) issues a temporary session token. Signing out invalidates it on the server. Restarting the server or waiting an hour ends the session. Reloading the app forgets the token.
 - Accounts stay in `backend/velvet.sqlite`, which Git ignores. A different computer will have its own database.
@@ -141,7 +141,7 @@ Photos are included under the [Unsplash License](https://unsplash.com/license). 
 
 [CartScreen.tsx](frontend/mobile/src/screens/CartScreen.tsx) shows one [CartItem](frontend/mobile/src/components/CartItem.tsx) for each entry. Each entry has a unique ID so two burgers can have different toppings. [cart.ts](frontend/mobile/src/utils/cart.ts) uses that ID to update or remove only the entry you chose.
 
-Run `node frontend/mobile/tests/cart.test.mjs` from the project folder with Node.js 24 to check the cart calculations and edits.
+Run `node --test frontend/mobile/tests/cart.test.mjs frontend/mobile/tests/registration.test.mjs` from the project folder with Node.js 24 to check cart edits, totals and registration fields.
 
 ## Try checkout
 

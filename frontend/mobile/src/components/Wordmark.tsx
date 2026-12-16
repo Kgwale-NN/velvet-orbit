@@ -2,7 +2,7 @@ import { Text } from 'react-native';
 import { isLoaded } from 'expo-font';
 import { colors } from '../theme/colors';
 
-export default function Wordmark({ size }: { size: number }) {
+export default function Wordmark({ size, color = colors.accent }: { size: number; color?: string }) {
   return (
     <Text
       accessibilityLabel="Velvet Orbit"
@@ -13,7 +13,7 @@ export default function Wordmark({ size }: { size: number }) {
         fontFamily: isLoaded('DMSans_500Medium') ? 'DMSans_500Medium' : undefined,
         transform: [{ scaleX: 1.1 }],
         letterSpacing: -size * 0.045,
-        color: colors.accent,
+        color,
         includeFontPadding: false,
       }}
     >
