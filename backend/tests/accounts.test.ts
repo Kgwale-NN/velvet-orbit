@@ -4,28 +4,44 @@ import { once } from 'node:events';
 import { mkdtempSync, rmSync, rmdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { createApi } from '../api.mjs';
-import { openDatabase } from '../database.mjs';
-import { summarise } from '../history.mjs';
+import { createApi } from '../src/routes/api.ts';
+import { openDatabase } from '../src/database/database.ts';
+import type { Dish, User, Receipt, Restaurant } from '../../frontend/mobile/src/types/models.ts';
+import { summarise, getOrders } from '../src/services/history.ts';
+
+// Fields read by the API tests across the different endpoints.
+type TestResponse = {
+  token: string;
+  user: User & { passwordHash?: string; password?: string; salt?: string };
+  order: Receipt;
+  orders: ReturnType<typeof getOrders>;
+  summary: ReturnType<typeof summarise>;
+  items: Dish[];
+  restaurant: Restaurant;
+};
 
 const customer = {
   name: 'Sam', surname: 'Sample', email: 'sam@example.com', password: 'example-only',
   phone: '0123456789', address: '12 Demo Road', cardId: 'test-visa',
 };
 
-async function start(file) {
+async function start(file: string) {
   const db = openDatabase(file);
   const server = createApi(db);
   server.listen(0, '127.0.0.1');
   await once(server, 'listening');
 
-  async function request(path, body, token) {
-    const response = await fetch(`http://127.0.0.1:${server.address().port}/${path}`, {
+  const address = server.address();
+  assert.ok(address && typeof address !== 'string');
+  const port = address.port;
+
+  async function request(path: string, body?: object | null, token?: string) {
+    const response = await fetch(`http://127.0.0.1:${port}/${path}`, {
       method: body ? 'POST' : 'GET',
       headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
       body: JSON.stringify(body),
     });
-    return { status: response.status, ...await response.json() };
+    return { status: response.status, ...await response.json() as TestResponse };
   }
 
   return { db, request, close() { server.close(); db.close(); } };
@@ -42,7 +58,7 @@ test('registration checks contact details and only accepts demo card IDs', async
     const result = await api.request('register', { ...customer, ...bad });
     assert.equal(result.status, 400);
   }
-  assert.equal(api.db.prepare('SELECT count(*) AS n FROM users').get().n, 0);
+  assert.equal(api.db.prepare('SELECT count(*) AS n FROM users').get()!.n, 0);
 });
 
 test('signing back in with only email and password restores all registration details', async t => {
@@ -77,7 +93,7 @@ test('registration, duplicate email, login, private account and logout', async t
   assert.equal(result.user.passwordHash, undefined);
   assert.equal(result.user.password, undefined);
   assert.equal(result.user.salt, undefined);
-  const row = api.db.prepare('SELECT * FROM users').get();
+  const row = api.db.prepare('SELECT * FROM users').get()!;
   assert.notEqual(row.passwordHash, customer.password);
   assert.equal(row.cardId, customer.cardId);
   const duplicate = await api.request('register', { ...customer, email: ' SAM@EXAMPLE.COM ' });
@@ -154,16 +170,16 @@ test('orders use the session owner and save the selected meals and simulated pay
   const result = await api.request('orders', { ...order, uid: 'someone-else' }, account.token);
   assert.equal(result.status, 200);
   assert.equal(result.order.number, 'VO-00001');
-  const saved = api.db.prepare('SELECT * FROM orders').get();
+  const saved = api.db.prepare('SELECT * FROM orders').get()!;
   assert.equal(saved.uid, account.user.uid);
-  assert.equal(JSON.parse(saved.customer).phone, customer.phone);
+  assert.equal(JSON.parse(String(saved.customer)).phone, customer.phone);
   assert.equal(saved.address, order.address);
   assert.equal(saved.cardId, order.cardId);
   assert.equal(saved.total, 293);
   assert.equal(saved.status, 'Received');
   assert.equal(saved.paymentStatus, 'Simulated');
-  assert.match(saved.paymentReference, /^TEST-/);
-  const [burger, coffee] = JSON.parse(saved.meals);
+  assert.match(String(saved.paymentReference), /^TEST-/);
+  const [burger, coffee] = JSON.parse(String(saved.meals));
   assert.equal(burger.unitPrice, 129);
   assert.equal(burger.quantity, 2);
   assert.equal(burger.side.name, 'Chips');
@@ -188,7 +204,7 @@ test('guests, invalid meal choices and incorrect totals cannot create orders', a
     const meals = [{ ...order.meals[0], ...invalid }, order.meals[1]];
     assert.equal((await api.request('orders', { ...order, meals }, token)).status, 400);
   }
-  assert.equal(api.db.prepare('SELECT count(*) AS n FROM orders').get().n, 0);
+  assert.equal(api.db.prepare('SELECT count(*) AS n FROM orders').get()!.n, 0);
 });
 
 test('retries return the original receipt and separate orders get new numbers', async t => {
@@ -202,7 +218,7 @@ test('retries return the original receipt and separate orders get new numbers', 
   assert.equal(changed.status, 400);
   const second = await api.request('orders', { ...order, requestId: 'checkout-456' }, token);
   assert.notEqual(second.order.number, first.order.number);
-  assert.equal(api.db.prepare('SELECT count(*) AS n FROM orders').get().n, 2);
+  assert.equal(api.db.prepare('SELECT count(*) AS n FROM orders').get()!.n, 2);
 });
 
 test('admin changes reach the public menu and order pricing, without changing old receipts', async t => {
@@ -220,11 +236,11 @@ test('admin changes reach the public menu and order pricing, without changing ol
     description: 'A slice', available: true, preset: 'cake', photo: 'cake' };
   assert.equal((await api.request('admin/dish', { ...dish, price: -1 }, token)).status, 400);
   const added = await api.request('admin/dish', dish, token);
-  const id = added.items.at(-1).id;
+  const id = added.items.at(-1)!.id;
   assert.equal(added.items.length, 7);
   const menu = await api.request('menu');
   assert.deepEqual(menu.restaurant, restaurant);
-  assert.equal(menu.items.at(-1).id, id);
+  assert.equal(menu.items.at(-1)!.id, id);
   const meal = { itemId: id, quantity: 1, extras: [], removed: [] };
   const purchase = { ...order, meals: [meal], total: 45 };
   await api.request('admin/dish', { ...dish, id, price: 52 }, token);
@@ -237,7 +253,7 @@ test('admin changes reach the public menu and order pricing, without changing ol
   assert.equal(soldOut.status, 400);
   const removed = await api.request('admin/delete', { id }, token);
   assert.equal(removed.items.length, 6);
-  assert.equal(api.db.prepare('SELECT total FROM orders').get().total, 52);
+  assert.equal(api.db.prepare('SELECT total FROM orders').get()!.total, 52);
   api.db.prepare('DELETE FROM admins WHERE uid = ?').run(user.uid);
   assert.equal((await api.request('admin/restaurant', restaurant, token)).status, 403);
 });
@@ -280,7 +296,7 @@ test('customers see their own receipts and only admins can change order status',
   assert.equal(report.summary.sales, 293);
   assert.equal(report.summary.popular[0].quantity, 2);
   assert.equal(report.orders[0].number, 'VO-00001');
-  const update = data => api.request('admin/status', data, other.token);
+  const update = (data: object) => api.request('admin/status', data, other.token);
   assert.equal((await update({ ...change, status: 'Delivered' })).status, 400);
   assert.equal((await update(change)).status, 'Preparing');
   assert.equal((await update(change)).status, 400);
@@ -347,5 +363,5 @@ test('accounts and orders survive a server restart', async t => {
   assert.deepEqual(login.user, first.user);
   const retry = await api.request('orders', order, login.token);
   assert.deepEqual(retry.order, placed.order);
-  assert.equal(api.db.prepare('SELECT count(*) AS n FROM orders').get().n, 1);
+  assert.equal(api.db.prepare('SELECT count(*) AS n FROM orders').get()!.n, 1);
 });

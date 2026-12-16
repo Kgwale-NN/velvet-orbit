@@ -39,20 +39,20 @@ Sign out and sign back in with just the email and password. Open My profile to c
 
 | Requirement | Implementation |
 | --- | --- |
-| Registration, login and profile access | [Account screens](../frontend/mobile/src/screens/AuthScreen.tsx), [profile](../frontend/mobile/src/screens/ProfileScreen.tsx), [server sessions](../backend/api.mjs) |
+| Registration, login and profile access | [Account screens](../frontend/mobile/src/screens/AuthScreen.tsx), [profile](../frontend/mobile/src/screens/ProfileScreen.tsx), [server sessions](../backend/src/routes/api.ts) |
 | Food categories, images, prices and details | [Menu](../frontend/mobile/src/screens/HomeScreen.tsx), [food cards](../frontend/mobile/src/components/FoodCard.tsx) |
 | Customisation, extras and quantity | [Item editor](../frontend/mobile/src/screens/ItemScreen.tsx), [pricing](../frontend/mobile/src/utils/pricing.ts) |
 | View, edit, remove and clear meals | [Cart](../frontend/mobile/src/screens/CartScreen.tsx) |
-| Checkout and orders linked to a customer ID | [Checkout](../frontend/mobile/src/screens/CheckoutScreen.tsx), [order records](../backend/orders.mjs) |
-| Restaurant and food management | [Dashboard](../frontend/admin/index.html), [catalogue](../backend/catalog.mjs) |
-| Order history, status changes and charts | [Sales report](../frontend/admin/orders.ts), [calculations](../backend/history.mjs), [customer receipts](../frontend/mobile/src/screens/OrderHistoryScreen.tsx) |
+| Checkout and orders linked to a customer ID | [Checkout](../frontend/mobile/src/screens/CheckoutScreen.tsx), [order records](../backend/src/services/orders.ts) |
+| Restaurant and food management | [Dashboard](../frontend/admin/index.html), [catalogue](../backend/src/services/catalog.ts) |
+| Order history, status changes and charts | [Sales report](../frontend/admin/orders.ts), [calculations](../backend/src/services/history.ts), [customer receipts](../frontend/mobile/src/screens/OrderHistoryScreen.tsx) |
 
 ## Verification
 
 From the repository root, run the following with Node.js 24. The tests create isolated data.
 
 ```sh
-node --test backend/tests/accounts.test.mjs backend/tests/dashboard.test.mjs frontend/mobile/tests/cart.test.mjs frontend/mobile/tests/registration.test.mjs
+node --test backend/tests/accounts.test.ts backend/tests/dashboard.test.ts frontend/mobile/tests/cart.test.mjs frontend/mobile/tests/registration.test.mjs
 ```
 
 The tests cover order totals, account access, profile changes, duplicate submissions, persistence, menu edits, admin permissions, cancellation, chart calculations and delivery. The browser dashboard has also been exercised with temporary demo orders.

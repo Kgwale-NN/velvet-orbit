@@ -13,7 +13,27 @@ Browse a menu, customise a meal, place a demo order and follow its delivery. Res
 - [frontend/mobile](frontend/mobile/) contains the React Native app. Start with [App.tsx](frontend/mobile/App.tsx). Files ending in `.tsx` draw the screen. Files ending in `.ts` handle data and calculations.
 - [frontend/mobile/src/types](frontend/mobile/src/types/) describes the information each screen expects, such as a meal or a receipt.
 - [frontend/admin](frontend/admin/) contains the staff dashboard. Node.js removes the TypeScript annotations before sending the scripts to the browser.
-- [backend](backend/) contains the Node.js API, SQLite database code and server tests. The server imports the same menu data, validation and pricing helpers as the mobile app.
+- [backend](backend/) contains the Node.js API written in TypeScript, SQLite database code and server tests. The server imports the same menu data, validation and pricing helpers as the mobile app.
+
+### Backend folders
+
+Start with [server.ts](backend/src/server.ts). Node.js runs the TypeScript files directly.
+
+| Folder | Purpose |
+| --- | --- |
+| [src/routes](backend/src/routes/) | Receives app requests and serves the admin dashboard |
+| [src/services](backend/src/services/) | Handles accounts, menu items, orders and reports |
+| [src/database](backend/src/database/) | Opens SQLite and creates tables |
+| [scripts](backend/scripts/) | Grants and revokes staff access |
+| [tests](backend/tests/) | Checks the API with temporary databases |
+
+To check the backend from the project root, run these commands once you have Node.js 24.
+
+```powershell
+npm.cmd --prefix backend ci
+npm.cmd --prefix backend run typecheck
+npm.cmd --prefix backend test
+```
 
 ## Before you start
 
@@ -31,7 +51,7 @@ cd velvet-orbit
 In a terminal at the project root, start the local server and leave it running.
 
 ```sh
-node backend/start.mjs
+node backend/src/server.ts
 ```
 
 In a second terminal at the project root, start Expo.
@@ -51,21 +71,21 @@ Use an Android emulator or iOS simulator on the same computer. For a physical ph
 Use only made-up information and a unique demo password. This local development server uses HTTP without encryption. Keep it on a trusted private network and never expose it to the internet.
 
 1. Connect the phone and computer to the same private Wi-Fi. Run `ipconfig` in PowerShell and find the Wi-Fi IPv4 address.
-2. Stop the server with Ctrl+C. Replace the example address in `$env:HOST = "192.168.1.20"` with your computer's address and run that command in PowerShell. Run `node backend/start.mjs` again in that terminal.
+2. Stop the server with Ctrl+C. Replace the example address in `$env:HOST = "192.168.1.20"` with your computer's address and run that command in PowerShell. Run `node backend/src/server.ts` again in that terminal.
 3. Create `frontend/mobile/.env.local` with the line `EXPO_PUBLIC_API_URL=http://192.168.1.20:4000` using the same address. Restart Expo and scan the QR code with a compatible Expo Go app.
 4. Stop the development server after testing. Remove the local URL override when switching back to the emulator.
 
 ## Open the admin dashboard
 
-1. Start or restart the server with `node backend/start.mjs`. Register a demo account in the mobile app using **Sign in** and **Sign up**.
-2. In a second terminal at the project root, run `node backend/admin.mjs grant staff@example.com`. Replace the example email with the email of the account you registered. Only grant access to a trusted account you control.
+1. Start or restart the server with `node backend/src/server.ts`. Register a demo account in the mobile app using **Sign in** and **Sign up**.
+2. In a second terminal at the project root, run `node backend/scripts/admin.ts grant staff@example.com`. Replace the example email with the email of the account you registered. Only grant access to a trusted account you control.
 3. Open [the local dashboard](http://127.0.0.1:4000/admin) and sign in with that account. If the server is bound to your Wi-Fi address, use that address instead of 127.0.0.1.
 4. Choose **Restaurant details** to enter the name, address, phone and opening hours. Choose **Add dish** or **Edit dish** to set a name, description, category and whole rand price. Pick one of six built-in photos and a meal option set. Uncheck **Available to order** to hide a sold-out dish. Delete removes a dish while keeping past receipts.
 5. Pull down on the phone menu to refresh. When offline, the phone can display a previous or starter menu. Checkout checks the current database prices and availability before saving an order.
 
-To remove access, run `node backend/admin.mjs revoke staff@example.com` with the registered email. The server checks the admin role on every dashboard data request. There is no default admin account. Refreshing the dashboard signs you out of the page.
+To remove access, run `node backend/scripts/admin.ts revoke staff@example.com` with the registered email. The server checks the admin role on every dashboard data request. There is no default admin account. Refreshing the dashboard signs you out of the page.
 
-The [admin folder](frontend/admin/) holds the page, styling and button actions. [catalog.mjs](backend/catalog.mjs) creates the first menu and handles edits. The app loads public dishes from `GET /menu`. The dashboard uses `GET /admin/catalog` to see sold-out dishes as well.
+The [admin folder](frontend/admin/) holds the page, styling and button actions. [catalog.ts](backend/src/services/catalog.ts) creates the first menu and handles edits. The app loads public dishes from `GET /menu`. The dashboard uses `GET /admin/catalog` to see sold-out dishes as well.
 
 ## Track an order and check the charts
 
@@ -76,18 +96,18 @@ The [admin folder](frontend/admin/) holds the page, styling and button actions. 
 
 The daily sales chart covers today and the previous six days in South African time. Total sales and the top five dishes cover all dates. Two burgers on one receipt count as two portions. Cancelled orders stay in history and the order count but contribute nothing to sales or dish rankings. Search and status filters affect only the history list.
 
-The server calculates the report in [history.mjs](backend/history.mjs). The browser draws the charts in [orders.ts](frontend/admin/orders.ts). The mobile app displays receipts in [OrderHistoryScreen.tsx](frontend/mobile/src/screens/OrderHistoryScreen.tsx).
+The server calculates the report in [history.ts](backend/src/services/history.ts). The browser draws the charts in [orders.ts](frontend/admin/orders.ts). The mobile app displays receipts in [OrderHistoryScreen.tsx](frontend/mobile/src/screens/OrderHistoryScreen.tsx).
 
 ## Try registration and login
 
 Add a burger, tap **Cart**, then **Sign in to check out** and **Sign up**. Enter your name, surname, contact number, delivery address, email and a password of at least eight characters. Choose a test card and tap **Sign up**. The same burger should be there when you return. Go back to the menu, sign out and sign in again with the same email and password.
 
 - [AuthScreen.tsx](frontend/mobile/src/screens/AuthScreen.tsx) switches between login and [single-page sign-up](frontend/mobile/src/components/SignUpForm.tsx). [auth.ts](frontend/mobile/src/services/auth.ts) sends the form to the local server.
-- [accounts.mjs](backend/accounts.mjs) assigns a unique user ID and stores a salted password hash. The test card is saved as a label ID. Never enter real payment information.
-- [api.mjs](backend/api.mjs) issues a temporary session token. Signing out invalidates it on the server. Restarting the server or waiting an hour ends the session. Reloading the app forgets the token.
+- [accounts.ts](backend/src/services/accounts.ts) assigns a unique user ID and stores a salted password hash. The test card is saved as a label ID. Never enter real payment information.
+- [api.ts](backend/src/routes/api.ts) issues a temporary session token. Signing out invalidates it on the server. Restarting the server or waiting an hour ends the session. Reloading the app forgets the token.
 - Accounts stay in `backend/velvet.sqlite`, which Git ignores. A different computer will have its own database.
 
-Run `node backend/tests/accounts.test.mjs` from the project root to test registration, login, session access and account persistence using temporary data.
+Run `node backend/tests/accounts.test.ts` from the project root to test registration, login, session access and account persistence using temporary data.
 
 ## Try editing your profile
 
@@ -154,12 +174,12 @@ Run `node --test frontend/mobile/tests/cart.test.mjs frontend/mobile/tests/regis
 ## How an order gets saved
 
 1. [The mobile order service](frontend/mobile/src/services/orders.ts) sends the meal IDs, quantities, choices, address, test card ID and displayed total.
-2. [The server](backend/orders.mjs) gets the customer ID from the session. It checks the choices against [the current menu](backend/catalog.mjs) and recalculates the price.
+2. [The server](backend/src/services/orders.ts) gets the customer ID from the session. It checks the choices against [the current menu](backend/src/services/catalog.ts) and recalculates the price.
 3. SQLite saves the order with its customer details, time, status and simulated payment reference. The app displays the receipt number returned by the server.
 
 If the connection drops, retry with the same details before reloading the app. The app remembers the pending request in memory so the server can return the original receipt. Restarting the app clears the cart and pending request. Saved orders stay in the local database.
 
-Run `node --test backend/tests/accounts.test.mjs backend/tests/dashboard.test.mjs frontend/mobile/tests/cart.test.mjs` from the project root to check accounts, cart calculations, orders, admin access and reports using test data.
+Run `node --test backend/tests/accounts.test.ts backend/tests/dashboard.test.ts frontend/mobile/tests/cart.test.mjs` from the project root to check accounts, cart calculations, orders, admin access and reports using test data.
 
 [CheckoutScreen.tsx](frontend/mobile/src/screens/CheckoutScreen.tsx) keeps the address and card in its own local state. It uses the same [MealChoices](frontend/mobile/src/components/MealChoices.tsx) and [total calculation](frontend/mobile/src/utils/cart.ts) as the cart.
 

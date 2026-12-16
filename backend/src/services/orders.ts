@@ -1,19 +1,25 @@
+import type { DatabaseSync } from 'node:sqlite';
+import type { Choice, Dish, Receipt } from '../../../frontend/mobile/src/types/models.ts';
 import { createHash, randomUUID } from 'node:crypto';
-import { getCatalog } from './catalog.mjs';
-import { testCards } from '../frontend/mobile/src/data/testCards.ts';
-import { getUnitPrice } from '../frontend/mobile/src/utils/pricing.ts';
-import { getCartTotal } from '../frontend/mobile/src/utils/cart.ts';
+import { getCatalog } from './catalog.ts';
+import { testCards } from '../../../frontend/mobile/src/data/testCards.ts';
+import { getUnitPrice } from '../../../frontend/mobile/src/utils/pricing.ts';
+import { getCartTotal } from '../../../frontend/mobile/src/utils/cart.ts';
 
-function matchChoices(names, options = []) {
+type OrderRow = Omit<Receipt, 'number'> & {
+  id: number; requestHash: string; paymentReference: string; paymentStatus: string;
+};
+
+function matchChoices<T extends Choice>(names: unknown, options: T[] = []) {
   if (!Array.isArray(names) || new Set(names).size !== names.length) return null;
   const choices = names.map(name => options.find(option => option.name === name));
-  return choices.every(Boolean) ? choices : null;
+  return choices.every((choice): choice is T => choice !== undefined) ? choices : null;
 }
 
 // Look up each price on the server and keep a copy of what the customer bought.
-function prepareMeal(line, menuItems) {
+function prepareMeal(line: Record<string, unknown>, menuItems: Dish[]) {
   const item = menuItems.find(food => food.id === line?.itemId);
-  if (!item || !Number.isSafeInteger(line.quantity) || line.quantity < 1) return null;
+  if (!item || typeof line.quantity !== 'number' || !Number.isSafeInteger(line.quantity) || line.quantity < 1) return null;
 
   const side = item.sides?.find(option => option.name === line.side);
   const drink = item.drinks?.find(option => option.name === line.drink);
@@ -34,7 +40,7 @@ function prepareMeal(line, menuItems) {
   };
 }
 
-function receipt(row) {
+function receipt(row: OrderRow) {
   return {
     number: 'VO-' + String(row.id).padStart(5, '0'),
     status: row.status,
@@ -46,7 +52,7 @@ function receipt(row) {
   };
 }
 
-export function placeOrder(db, uid, order) {
+export function placeOrder(db: DatabaseSync, uid: string, order: Record<string, unknown>) {
   if (typeof order?.requestId !== 'string' || !/^[a-zA-Z0-9-]{8,100}$/.test(order.requestId)) {
     return { error: 'Missing order reference. Reopen checkout.' };
   }
@@ -54,7 +60,7 @@ export function placeOrder(db, uid, order) {
   // If a response was lost, a retry should return the original receipt.
   const requestHash = createHash('sha256').update(JSON.stringify(order)).digest('hex');
   const findOrder = db.prepare('SELECT * FROM orders WHERE uid = ? AND requestId = ?');
-  const previous = findOrder.get(uid, order.requestId);
+  const previous = findOrder.get(uid, order.requestId) as OrderRow | undefined;
   if (previous) {
     if (previous.requestHash !== requestHash) {
       return { error: 'This order was already saved with different details.' };
@@ -65,7 +71,7 @@ export function placeOrder(db, uid, order) {
   if (typeof order.address !== 'string' || !order.address.trim()) {
     return { error: 'Enter a delivery address.' };
   }
-  if (!testCards.some(card => card.id === order.cardId)) {
+  if (typeof order.cardId !== 'string' || !testCards.some(card => card.id === order.cardId)) {
     return { error: 'Select a test card.' };
   }
   if (!Array.isArray(order.meals) || !order.meals.length) {
@@ -73,7 +79,7 @@ export function placeOrder(db, uid, order) {
   }
   const { items } = getCatalog(db);
   const meals = order.meals.map(line => prepareMeal(line, items));
-  if (meals.includes(null)) return { error: 'A meal or option is unavailable. Remove it and refresh the menu.' };
+  if (!meals.every(meal => meal !== null)) return { error: 'A meal or option is unavailable. Remove it and refresh the menu.' };
   const total = getCartTotal(meals);
   if (!Number.isSafeInteger(total) || total !== order.total) {
     return { error: 'Prices changed. Refresh the menu and add the updated meals again.' };
@@ -88,5 +94,5 @@ export function placeOrder(db, uid, order) {
   `).run(uid, order.requestId, requestHash, JSON.stringify(customer), order.address.trim(),
     JSON.stringify(meals), total, order.cardId, paymentReference, new Date().toISOString());
 
-  return { order: receipt(findOrder.get(uid, order.requestId)) };
+  return { order: receipt(findOrder.get(uid, order.requestId) as OrderRow) };
 }

@@ -1,15 +1,15 @@
 import { fileURLToPath } from 'node:url';
-import { openDatabase } from './database.mjs';
+import { openDatabase } from '../src/database/database.ts';
 
 const [action, email] = process.argv.slice(2);
 if (!['grant', 'revoke'].includes(action) || !email) {
-  console.error('Usage: node backend/admin.mjs grant or revoke followed by a registered email');
+  console.error('Usage: node backend/scripts/admin.ts grant or revoke followed by a registered email');
   process.exit(1);
 }
 
-const db = openDatabase(fileURLToPath(new URL('./velvet.sqlite', import.meta.url)));
+const db = openDatabase(fileURLToPath(new URL('../velvet.sqlite', import.meta.url)));
 const user = db.prepare('SELECT uid FROM users WHERE email = ?').get(email.trim().toLowerCase());
-if (!user) {
+if (typeof user?.uid !== 'string') {
   console.error('Register that account in the app first.');
   process.exitCode = 1;
 } else if (action === 'grant') {

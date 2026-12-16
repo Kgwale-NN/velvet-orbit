@@ -1,7 +1,9 @@
+import type { DatabaseSync } from 'node:sqlite';
+import type { Dish } from '../../../frontend/mobile/src/types/models.ts';
 import { randomUUID } from 'node:crypto';
-import { menuItems } from '../frontend/mobile/src/data/menuItems.ts';
+import { menuItems } from '../../../frontend/mobile/src/data/menuItems.ts';
 
-export function setupCatalog(db) {
+export function setupCatalog(db: DatabaseSync) {
   db.exec(`
     CREATE TABLE IF NOT EXISTS admins (uid TEXT PRIMARY KEY REFERENCES users(uid));
     CREATE TABLE IF NOT EXISTS restaurant (
@@ -29,22 +31,24 @@ export function setupCatalog(db) {
   }
 }
 
-export function getCatalog(db, admin = false) {
+export function getCatalog(db: DatabaseSync, admin = false) {
   const restaurant = db.prepare('SELECT name, address, phone, hours FROM restaurant').get();
-  const rows = db.prepare('SELECT * FROM dishes ORDER BY rowid').all();
+  type DishRow = Pick<Dish, 'id' | 'name' | 'description' | 'price' | 'category'> & { photo: string } & { preset: string; available: number };
+  const rows = db.prepare('SELECT * FROM dishes ORDER BY rowid').all() as DishRow[];
   const items = rows.filter(row => admin || row.available).map(row => {
     // A preset supplies the sides, drinks, extras and removable ingredients.
     const preset = menuItems.find(item => item.id === row.preset);
+    if (!preset) throw new Error('Unknown dish preset');
     return { ...preset, ...row, available: Boolean(row.available) };
   });
   return { restaurant, items };
 }
 
-function validText(value, limit) {
-  return typeof value === 'string' && value.trim() && value.length <= limit;
+function validText(value: unknown, limit: number): value is string {
+  return typeof value === 'string' && value.trim().length > 0 && value.length <= limit;
 }
 
-export function changeCatalog(db, route, form) {
+export function changeCatalog(db: DatabaseSync, route: string, form: Record<string, unknown>) {
   if (!form || typeof form !== 'object') return { error: 'Complete the form.' };
   const { id, name, address, phone, hours, category, description, price, photo, preset, available } = form;
 
@@ -61,7 +65,8 @@ export function changeCatalog(db, route, form) {
     }
   } else if (route === 'POST /admin/dish') {
     if (!validText(name, 64) || !validText(category, 32) || category.trim().toLowerCase() === 'all' ||
-        !validText(description, 300) || !Number.isSafeInteger(price) || price < 1 || price > 99999 ||
+        !validText(description, 300) || typeof price !== 'number' || !Number.isSafeInteger(price) || price < 1 || price > 99999 ||
+        typeof photo !== 'string' || typeof preset !== 'string' ||
         typeof available !== 'boolean' || !menuItems.some(item => item.id === photo) ||
         !menuItems.some(item => item.id === preset)) {
       return { error: 'Check all dish fields. Use a whole rand price and a category other than All.' };

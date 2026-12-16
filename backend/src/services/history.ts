@@ -1,4 +1,16 @@
-const nextSteps = {
+import type { DatabaseSync } from 'node:sqlite';
+
+type SalesOrder = {
+  createdAt: string;
+  status: string;
+  total: number;
+  meals: { itemId: string; name: string; quantity: number }[];
+};
+type HistoryRow = Omit<SalesOrder, 'meals'> & {
+  id: number; address: string; paymentStatus: string; meals: string; customer: string;
+};
+
+const nextSteps: Record<string, string[]> = {
   Received: ['Preparing', 'Cancelled'],
   Preparing: ['Out for delivery', 'Cancelled'],
   'Out for delivery': ['Delivered', 'Cancelled'],
@@ -6,13 +18,13 @@ const nextSteps = {
   Cancelled: [],
 };
 
-export function getOrders(db, uid) {
+export function getOrders(db: DatabaseSync, uid?: string) {
   const fields = 'id, createdAt, customer, address, meals, total, paymentStatus, status';
   const rows = uid
     ? db.prepare(`SELECT ${fields} FROM orders WHERE uid = ? ORDER BY id DESC`).all(uid)
     : db.prepare(`SELECT ${fields} FROM orders ORDER BY id DESC`).all();
 
-  return rows.map(row => ({
+  return (rows as HistoryRow[]).map(row => ({
     ...row,
     number: 'VO-' + String(row.id).padStart(5, '0'),
     meals: JSON.parse(row.meals),
@@ -21,11 +33,12 @@ export function getOrders(db, uid) {
   }));
 }
 
-export function changeStatus(db, form) {
-  if (!Number.isSafeInteger(form?.id)) return { error: 'Select an order.' };
+export function changeStatus(db: DatabaseSync, form: Record<string, unknown>) {
+  if (typeof form?.id !== 'number' || !Number.isSafeInteger(form.id)) return { error: 'Select an order.' };
   const order = db.prepare('SELECT status FROM orders WHERE id = ?').get(form.id);
   if (!order) return { error: 'Order not found.' };
-  if (order.status !== form.previous || !nextSteps[order.status].includes(form.status)) {
+  if (typeof order.status !== 'string' || typeof form.status !== 'string' ||
+      order.status !== form.previous || !nextSteps[order.status].includes(form.status)) {
     return { error: 'Cannot make that change. Refresh the orders and check the current status.' };
   }
   db.prepare('UPDATE orders SET status = ? WHERE id = ?').run(form.status, form.id);
@@ -37,21 +50,21 @@ const localDate = new Intl.DateTimeFormat('en-CA', {
   timeZone: 'Africa/Johannesburg', year: 'numeric', month: '2-digit', day: '2-digit',
 });
 
-export function summarise(orders, now = Date.now()) {
-  const daily = new Map();
+export function summarise(orders: SalesOrder[], now = Date.now()) {
+  const daily = new Map<string, number>();
   for (let daysAgo = 6; daysAgo >= 0; daysAgo--) {
     daily.set(localDate.format(now - daysAgo * 86400000), 0);
   }
 
   let sales = 0;
   let pending = 0;
-  const dishes = new Map();
+  const dishes = new Map<string, { name: string; quantity: number }>();
   for (const order of orders) {
     if (order.status === 'Cancelled') continue;
     if (order.status !== 'Delivered') pending++;
     sales += order.total;
     const day = localDate.format(new Date(order.createdAt));
-    if (daily.has(day)) daily.set(day, daily.get(day) + order.total);
+    if (daily.has(day)) daily.set(day, (daily.get(day) ?? 0) + order.total);
 
     for (const meal of order.meals) {
       const dish = dishes.get(meal.itemId) || { name: meal.name, quantity: 0 };

@@ -1,19 +1,26 @@
+import type { DatabaseSync } from 'node:sqlite';
+import type { AccountForm, User, Profile } from '../../../frontend/mobile/src/types/models.ts';
 import { randomBytes, randomUUID, scrypt, timingSafeEqual } from 'node:crypto';
-import { promisify } from 'node:util';
-import { validateAccount, validateProfile } from '../frontend/mobile/src/utils/validateAccount.ts';
+import { validateAccount, validateProfile } from '../../../frontend/mobile/src/utils/validateAccount.ts';
 
-const hashPassword = promisify(scrypt);
+type AccountRow = User & { salt: string; passwordHash: string };
 
-async function makeHash(password, salt) {
-  return hashPassword(password, salt, 64, { N: 32768, r: 8, p: 3, maxmem: 64 * 1024 * 1024 });
+function makeHash(password: string, salt: string) {
+  const options = { N: 32768, r: 8, p: 3, maxmem: 64 * 1024 * 1024 };
+  return new Promise<Buffer>((resolve, reject) => {
+    scrypt(password, salt, 64, options, (error, hash) => {
+      if (error) reject(error);
+      else resolve(hash);
+    });
+  });
 }
 
-export function publicProfile(user) {
+export function publicProfile(user: User) {
   const { uid, email, name, surname, phone, address, cardId } = user;
   return { uid, email, name, surname, phone, address, cardId };
 }
 
-export async function register(db, form) {
+export async function register(db: DatabaseSync, form: AccountForm) {
   const error = validateAccount(form, true);
   if (error) return { error };
 
@@ -28,13 +35,13 @@ export async function register(db, form) {
     form.surname.trim(), form.phone.trim(), form.address.trim(), form.cardId);
 
   if (!result.changes) return { error: 'This email is registered. Please sign in.' };
-  return { user: publicProfile(db.prepare('SELECT * FROM users WHERE uid = ?').get(uid)) };
+  return { user: publicProfile(db.prepare('SELECT * FROM users WHERE uid = ?').get(uid) as User) };
 }
 
-export async function login(db, form) {
+export async function login(db: DatabaseSync, form: AccountForm) {
   const error = validateAccount(form, false);
   if (error) return { error };
-  const user = db.prepare('SELECT * FROM users WHERE email = ?').get(form.email);
+  const user = db.prepare('SELECT * FROM users WHERE email = ?').get(form.email) as AccountRow | undefined;
   const hash = await makeHash(form.password, user?.salt ?? 'unknown-account-salt');
   if (!user || !timingSafeEqual(hash, Buffer.from(user.passwordHash, 'hex'))) {
     return { error: 'Incorrect email or password.' };
@@ -42,7 +49,7 @@ export async function login(db, form) {
   return { user: publicProfile(user) };
 }
 
-export function updateProfile(db, uid, form) {
+export function updateProfile(db: DatabaseSync, uid: string, form: Profile) {
   const error = validateProfile(form);
   if (error) return { error };
 
@@ -55,6 +62,6 @@ export function updateProfile(db, uid, form) {
     WHERE uid = ?
   `).run(form.email, form.name.trim(), form.surname.trim(), form.phone.trim(),
     form.address.trim(), form.cardId, uid);
-  const user = db.prepare('SELECT * FROM users WHERE uid = ?').get(uid);
+  const user = db.prepare('SELECT * FROM users WHERE uid = ?').get(uid) as User;
   return { user: publicProfile(user) };
 }

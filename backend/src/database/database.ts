@@ -1,7 +1,7 @@
 import { DatabaseSync } from 'node:sqlite';
-import { setupCatalog } from './catalog.mjs';
+import { setupCatalog } from '../services/catalog.ts';
 
-export function openDatabase(filename) {
+export function openDatabase(filename: string) {
   const db = new DatabaseSync(filename);
   db.exec(`
     CREATE TABLE IF NOT EXISTS users (
