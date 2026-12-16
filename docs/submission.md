@@ -52,7 +52,7 @@ Sign out and sign back in with just the email and password. Open My profile to c
 From the repository root, run the following with Node.js 24. The tests create isolated data.
 
 ```sh
-node --test backend/tests/accounts.test.ts backend/tests/dashboard.test.ts frontend/mobile/tests/cart.test.ts frontend/mobile/tests/registration.test.ts
+node --test backend/tests/*.test.ts frontend/mobile/tests/cart.test.ts frontend/mobile/tests/registration.test.ts
 ```
 
 The tests cover order totals, account access, profile changes, duplicate submissions, persistence, menu edits, admin permissions, cancellation, chart calculations and delivery. The browser dashboard has also been exercised with temporary demo orders.

@@ -46,6 +46,12 @@ git clone https://github.com/Kgwale-NN/velvet-orbit.git
 cd velvet-orbit
 ```
 
+## How the frontend connects
+
+The mobile app chooses the server address in [api.ts](frontend/mobile/src/services/api.ts). Its [HTTP client](frontend/mobile/src/services/http.ts) sends requests to [the API routes](backend/src/routes/api.ts). The admin dashboard uses the same server at /admin.
+
+Run `node --test backend/tests/connection.test.ts` to check the mobile client against a temporary server. The test uses an in-memory database.
+
 ## Run the mobile app
 
 In a terminal at the project root, start the local server and leave it running.
@@ -179,7 +185,7 @@ Run `node --test frontend/mobile/tests/cart.test.ts frontend/mobile/tests/regist
 
 If the connection drops, retry with the same details before reloading the app. The app remembers the pending request in memory so the server can return the original receipt. Restarting the app clears the cart and pending request. Saved orders stay in the local database.
 
-Run `node --test backend/tests/accounts.test.ts backend/tests/dashboard.test.ts frontend/mobile/tests/cart.test.ts` from the project root to check accounts, cart calculations, orders, admin access and reports using test data.
+Run `node --test backend/tests/*.test.ts frontend/mobile/tests/cart.test.ts` from the project root to check accounts, cart calculations, orders, admin access and reports using test data.
 
 [CheckoutScreen.tsx](frontend/mobile/src/screens/CheckoutScreen.tsx) keeps the address and card in its own local state. It uses the same [MealChoices](frontend/mobile/src/components/MealChoices.tsx) and [total calculation](frontend/mobile/src/utils/cart.ts) as the cart.
 
