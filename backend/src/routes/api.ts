@@ -32,6 +32,14 @@ export function createApi(db: DatabaseSync) {
       if (!request.url) return send(400, { error: 'Missing path.' });
       const route = request.method + ' ' + request.url;
       if (request.method === 'GET' && serveDashboard(request.url, response)) return;
+      if (request.method === 'GET' && ['/paypal/return', '/paypal/cancel'].includes(request.url.split('?')[0])) {
+        const cancelled = request.url.startsWith('/paypal/cancel');
+        response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
+        response.end(`<meta name="viewport" content="width=device-width,initial-scale=1">
+          <title>Velvet Orbit</title><body style="font:18px system-ui;background:#e5a7b7;padding:10%">
+          <h1>velvetorbit</h1><p>${cancelled ? 'Payment cancelled. Return to your cart.' : 'Return to Velvet Orbit and tap Confirm payment to finish your order.'}</p></body>`);
+        return;
+      }
       if (route === 'GET /menu') return send(200, getCatalog(db));
       const adminRoute = request.url.startsWith('/admin/');
       let body = '';
@@ -81,7 +89,7 @@ export function createApi(db: DatabaseSync) {
       }
       if (route === 'GET /orders') return send(200, { orders: getOrders(db, session.uid) });
       if (route === 'POST /orders') {
-        const result = placeOrder(db, session.uid, JSON.parse(body));
+        const result = await placeOrder(db, session.uid, JSON.parse(body));
         return send('error' in result ? 400 : 200, result);
       }
       if (route === 'POST /logout') {

@@ -22,7 +22,7 @@ export default function ConfirmationScreen({ order, onDone }: Props) {
           <Text style={styles.label}>Deliver to</Text>
           <Text style={styles.address}>{order.address}</Text>
           <Text style={styles.number}>Total R{order.total}</Text>
-          <Text style={styles.label}>Test payment only. No money was charged.</Text>
+          <Text style={styles.label}>{order.paymentStatus === 'PayPal Sandbox' ? 'PayPal Sandbox payment confirmed.' : 'Test card payment confirmed.'} No money was charged.</Text>
         </GlassCard>
       </ScrollView>
     </>

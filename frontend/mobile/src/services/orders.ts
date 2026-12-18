@@ -19,6 +19,6 @@ export function buildOrder(cart: CartEntry[], address: string, cardId: string) {
   };
 }
 
-export function submitOrder(token: string, order: ReturnType<typeof buildOrder>, requestId: string) {
-  return request<{ order: Receipt }>('/orders', { ...order, requestId }, token);
+export function submitOrder(token: string, order: ReturnType<typeof buildOrder>, requestId: string, paypalId?: string) {
+  return request<{ order?: Receipt; approvalUrl?: string; paypalId?: string }>('/orders', { ...order, requestId, paypalId }, token);
 }

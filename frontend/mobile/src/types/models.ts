@@ -55,6 +55,7 @@ export type Session = { token: string; user: User };
 export type PendingOrder = { details: string; requestId: string };
 
 export type Receipt = {
+  paymentStatus?: string;
   number: string;
   status: string;
   address: string;

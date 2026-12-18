@@ -1,3 +1,4 @@
+import { paypalCheckout } from './paypal.ts';
 import type { DatabaseSync } from 'node:sqlite';
 import type { Choice, Dish, Receipt } from '../../../frontend/mobile/src/types/models.ts';
 import { createHash, randomUUID } from 'node:crypto';
@@ -52,13 +53,14 @@ function receipt(row: OrderRow) {
   };
 }
 
-export function placeOrder(db: DatabaseSync, uid: string, order: Record<string, unknown>) {
+export async function placeOrder(db: DatabaseSync, uid: string, order: Record<string, unknown>) {
   if (typeof order?.requestId !== 'string' || !/^[a-zA-Z0-9-]{8,100}$/.test(order.requestId)) {
     return { error: 'Missing order reference. Reopen checkout.' };
   }
 
   // If a response was lost, a retry should return the original receipt.
-  const requestHash = createHash('sha256').update(JSON.stringify(order)).digest('hex');
+  const { paypalId, ...details } = order;
+  const requestHash = createHash('sha256').update(JSON.stringify(details)).digest('hex');
   const findOrder = db.prepare('SELECT * FROM orders WHERE uid = ? AND requestId = ?');
   const previous = findOrder.get(uid, order.requestId) as OrderRow | undefined;
   if (previous) {
@@ -71,7 +73,7 @@ export function placeOrder(db: DatabaseSync, uid: string, order: Record<string, 
   if (typeof order.address !== 'string' || !order.address.trim()) {
     return { error: 'Enter a delivery address.' };
   }
-  if (typeof order.cardId !== 'string' || !testCards.some(card => card.id === order.cardId)) {
+  if (typeof order.cardId !== 'string' || (order.cardId !== 'paypal' && !testCards.some(card => card.id === order.cardId))) {
     return { error: 'Select a test card.' };
   }
   if (!Array.isArray(order.meals) || !order.meals.length) {
@@ -86,13 +88,26 @@ export function placeOrder(db: DatabaseSync, uid: string, order: Record<string, 
   }
 
   const customer = db.prepare('SELECT name, surname, email, phone FROM users WHERE uid = ?').get(uid);
-  const paymentReference = 'TEST-' + randomUUID();
+  let paymentReference = 'TEST-' + randomUUID();
+  let paymentStatus = 'Simulated';
+  if (order.cardId === 'paypal') {
+    try {
+      const result = await paypalCheckout(uid, requestHash, total, typeof paypalId === 'string' ? paypalId : undefined);
+      if (!result.reference) return result;
+      paymentReference = result.reference;
+      paymentStatus = 'PayPal Sandbox';
+      const saved = findOrder.get(uid, order.requestId) as OrderRow | undefined;
+      if (saved) return saved.requestHash === requestHash ? { order: receipt(saved) } : { error: 'Order reference already used.' };
+    } catch {
+      return { error: 'Cannot verify PayPal. Retry this same order.' };
+    }
+  }
   db.prepare(`
     INSERT INTO orders (uid, requestId, requestHash, customer, address, meals, total,
       cardId, paymentReference, paymentStatus, status, createdAt)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'Simulated', 'Received', ?)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'Received', ?)
   `).run(uid, order.requestId, requestHash, JSON.stringify(customer), order.address.trim(),
-    JSON.stringify(meals), total, order.cardId, paymentReference, new Date().toISOString());
+    JSON.stringify(meals), total, order.cardId, paymentReference, paymentStatus, new Date().toISOString());
 
   return { order: receipt(findOrder.get(uid, order.requestId) as OrderRow) };
 }

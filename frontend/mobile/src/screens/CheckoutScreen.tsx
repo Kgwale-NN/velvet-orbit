@@ -2,7 +2,7 @@ import BackButton from '../components/BackButton';
 import { displayFont } from '../theme/fonts';
 import type { CartEntry, User, PendingOrder, Receipt } from '../types/models';
 import { useState } from 'react';
-import { Alert, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, Linking, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import AppButton from '../components/AppButton';
@@ -15,6 +15,8 @@ import { colors } from '../theme/colors';
 import { getCartTotal } from '../utils/cart';
 import { buildOrder, submitOrder } from '../services/orders';
 import ConfirmationScreen from './ConfirmationScreen';
+
+const paymentOptions = [{ id: 'paypal', name: 'PayPal Sandbox' }, ...testCards];
 
 type Props = {
   cart: CartEntry[];
@@ -30,28 +32,41 @@ type Props = {
 export default function CheckoutScreen({ cart, user, token, pendingOrder, onClose, onExpired, onPlaced, onDone }: Props) {
   // Keep delivery choices for this order separate from the saved profile.
   const [address, setAddress] = useState(user.address);
-  const [card, setCard] = useState(testCards.find(option => option.id === user.cardId));
+  const [card, setCard] = useState(paymentOptions[0]);
+  const [approval, setApproval] = useState<{ id: string; url: string; details: string } | null>(null);
+  const isPayPal = card.id === 'paypal';
   const [busy, setBusy] = useState(false);
   const [receipt, setReceipt] = useState<Receipt | null>(null);
   const total = getCartTotal(cart);
 
+  const order = buildOrder(cart, address, card.id);
+  const details = JSON.stringify([user.uid, order]);
+  const pending = approval?.details === details ? approval : null;
+
+  async function openPayPal(url: string) {
+    try {
+      await Linking.openURL(url);
+    } catch {
+      Alert.alert('Cannot open PayPal', 'Check your browser and try again.');
+    }
+  }
+
   async function placeOrder() {
     if (busy || !cart.length) return;
     if (!address.trim()) return Alert.alert('Enter a delivery address.');
-    if (!card) return Alert.alert('Choose a test card.');
-
-    const order = buildOrder(cart, address, card.id);
-    // Keep the same reference when retrying an unchanged order after a timeout.
-    const details = JSON.stringify([user.uid, order]);
     if (pendingOrder.current?.details !== details) {
       const requestId = Date.now() + '-' + Math.random().toString(36).slice(2);
       pendingOrder.current = { details, requestId };
     }
 
     setBusy(true);
-    const result = await submitOrder(token, order, pendingOrder.current.requestId);
+    const result = await submitOrder(token, order, pendingOrder.current.requestId, pending?.id);
     setBusy(false);
     if (result.expired) return onExpired();
+    if ('approvalUrl' in result && result.approvalUrl && result.paypalId) {
+      setApproval({ id: result.paypalId, url: result.approvalUrl, details });
+      return openPayPal(result.approvalUrl);
+    }
     if (!('order' in result) || !result.order?.number) {
       return Alert.alert('Order not confirmed', result.error || 'Please retry with the same details.');
     }
@@ -84,7 +99,11 @@ export default function CheckoutScreen({ cart, user, token, pendingOrder, onClos
                 </GlassCard>
 
                 <GlassCard>
-                  <OptionGroup title="Payment method" options={testCards} selected={card} onChange={setCard} />
+                  <OptionGroup title="Payment method" options={paymentOptions} selected={card} onChange={setCard} />
+                  {isPayPal && <Text style={styles.body}>
+                    PayPal Sandbox · USD {(total / 20).toFixed(2)} at a test rate of R20 per USD. No real charge.
+                  </Text>}
+                  {pending && <AppButton title="Reopen PayPal" secondary onPress={() => openPayPal(pending.url)} />}
                 </GlassCard>
 
                 <GlassCard>
@@ -105,8 +124,9 @@ export default function CheckoutScreen({ cart, user, token, pendingOrder, onClos
                   <Text style={styles.title}>Total</Text>
                   <Text style={styles.title}>R{total}</Text>
                 </View>
-                <Text style={styles.body}>Demo order. No money will be charged.</Text>
-                <AppButton title={busy ? 'Placing order…' : 'Place order'} onPress={placeOrder} disabled={busy} />
+                <Text style={styles.body}>{pending ? 'After approval in PayPal, confirm here to place your order.' :
+                  isPayPal ? 'Approve in your browser, then return here.' : 'Test card only. No money will be charged.'}</Text>
+                <AppButton title={busy ? 'Please wait…' : pending ? 'Confirm payment' : isPayPal ? 'Continue to PayPal' : 'Place order'} onPress={placeOrder} disabled={busy} />
               </View>
             </KeyboardAvoidingView>
           )}
