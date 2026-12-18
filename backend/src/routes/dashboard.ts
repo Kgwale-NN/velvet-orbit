@@ -4,6 +4,7 @@ import { menuItems } from '../../../frontend/mobile/src/data/menuItems.ts';
 
 // Only the dashboard files and six public photos can be served.
 const files = new Map<string, [string, string]>([
+  ['/admin/fredoka.ttf', ['../../../frontend/admin/fredoka.ttf', 'font/ttf']],
   ['/admin', ['../../../frontend/admin/index.html', 'text/html']],
   ['/admin/', ['../../../frontend/admin/index.html', 'text/html']],
   ['/admin/style.css', ['../../../frontend/admin/style.css', 'text/css']],

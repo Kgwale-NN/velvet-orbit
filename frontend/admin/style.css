@@ -1,13 +1,14 @@
+@font-face { font-family: Fredoka; src: url('/admin/fredoka.ttf') format('truetype'); font-weight: 600; font-display: swap }
 :root {
-  color-scheme: dark;
-  --green: #00463c;
-  --lime: #e3ff53;
-  --text: #f3fff5;
-  --muted: #c1e7da;
-  --edge: #d9ffe73d;
-  --glass: #6fd6b119;
+  color-scheme: light;
+  --pink: #e5a7b7;
+  --text: #0b090a;
+  --muted: #594951;
+  --edge: #0b090a24;
+  --glass: #ffffffdf;
 }
-option { background: var(--green); color: var(--text) }
+h1,h2,h3,.brand,.stats strong { font-family: Fredoka, system-ui, sans-serif; font-weight: 600 }
+option { background: white; color: var(--text) }
 ::placeholder { color: var(--muted) }
 * { box-sizing: border-box }
 [hidden] { display: none !important }
@@ -15,31 +16,29 @@ output:empty, #message:empty { display: none }
 body {
   margin: 0; min-height: 100vh; color: var(--text);
   font: 16px/1.5 "Segoe UI", system-ui, sans-serif;
-  background: radial-gradient(ellipse at 0 0,#106353,transparent 60%),
-    radial-gradient(ellipse at 95% 10%,#07594c,transparent 55%),
-    linear-gradient(140deg,var(--green),#00362f) fixed;
+  background: linear-gradient(155deg, #e5a7b7, #fff3f6 32%, white 75%) fixed;
   background-attachment: fixed;
 }
 header, main { max-width: 1170px; margin: auto; padding: 24px 5% }
 header, .top, .actions, .brand, .toggle { display: flex; align-items: center; gap: 12px; flex-wrap: wrap }
 header, .top { justify-content: space-between }
 header { border-bottom: 1px solid var(--edge) }
-.brand { font-weight: 800; font-size: 21px; letter-spacing: -.6px }
-.orbit { display: inline-block; position: relative; width: 29px; height: 29px; border-radius: 50%; background: linear-gradient(125deg,#6ce4ba,var(--lime)) }
+.brand { font-weight: 600; font-size: 24px; letter-spacing: -.6px }
+.orbit { display: inline-block; position: relative; width: 29px; height: 29px; border-radius: 50%; background: linear-gradient(125deg,#fff,var(--pink)) }
 .orbit::after { content: ""; position: absolute; inset: 8px -6px; border: 2px solid var(--text); border-radius: 50%; transform: rotate(-30deg) }
 h1,h2,h3,p { margin: 0; overflow-wrap: anywhere }
 h1 { font-size: clamp(32px,4vw,46px); letter-spacing: -.045em; line-height: 1.15; margin: 6px 0 }
 h2 { font-size: 28px; letter-spacing: -1px }
 h3 { font-size: 21px; letter-spacing: -.5px }
-small { font-size: 12px; font-weight: 800; color: var(--lime); letter-spacing: 1.5px; text-transform: uppercase; overflow-wrap: anywhere }
+small { font-size: 12px; font-weight: 800; color: var(--text); letter-spacing: 1.5px; text-transform: uppercase; overflow-wrap: anywhere }
 p { color: var(--muted) }
 .glass, dialog { background: var(--glass); border: 1px solid var(--edge); border-radius: 26px; box-shadow: 0 12px 35px #001b172b; backdrop-filter: blur(20px) }
-button,input,textarea,select { font: inherit; color: inherit; border: 1px solid var(--edge); background: #003a32b0; padding: 11px 16px; border-radius: 15px; min-width: 0 }
-button { font-weight: 650; border-radius: 40px; cursor: pointer; font-size: 15px; transition: .15s }
+button,input,textarea,select { font: inherit; color: inherit; border: 1px solid var(--edge); background: white; padding: 11px 16px; border-radius: 12px; min-width: 0 }
+button { font-weight: 650; border-radius: 12px; cursor: pointer; font-size: 15px; transition: .15s }
 button:hover { box-shadow: 0 5px 14px #001e1960; transform: translateY(-1px) }
 button:disabled { opacity: .6; cursor: progress }
-.primary { background: var(--lime); color: var(--green); border-color: transparent; padding-inline: 23px }
-:focus-visible { outline: 3px solid var(--lime); outline-offset: 2px }
+.primary { background: var(--pink); color: var(--text); border-color: transparent; padding-inline: 23px }
+:focus-visible { outline: 3px solid #8a1636; outline-offset: 2px }
 #login { max-width: 870px; margin: 6vh auto; padding: 12px; display: grid; grid-template-columns: 1fr 1.1fr }
 .cover { background: url('/admin/photos/pizza') center/cover; border-radius: 19px; min-height: 150px }
 form { padding: 30px; display: grid; gap: 15px }
@@ -48,25 +47,25 @@ form { padding: 30px; display: grid; gap: 15px }
 label { display: grid; gap: 6px; font-weight: 600; font-size: 14px; min-width: 0 }
 label input,textarea,select { width: 100%; font-weight: 400; font-size: 16px; border-color: var(--edge) }
 .toggle { display: flex }
-.toggle input { width: 19px; height: 19px; accent-color: var(--lime) }
+.toggle input { width: 19px; height: 19px; accent-color: var(--text) }
 .stats,#items { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; margin: 24px 0 34px }
 .stats article { padding: 18px 24px; color: var(--muted); font-weight: 600 }
-.stats strong { display: block; font-size: 34px; color: var(--lime) }
+.stats strong { display: block; font-size: 34px; color: var(--text) }
 .dish { overflow: hidden; display: flex; flex-direction: column; padding: 10px }
 .dish img { width: 100%; aspect-ratio: 1.85; object-fit: cover; border-radius: 18px }
 .data { padding: 12px; display: flex; flex-direction: column; gap: 10px; flex: 1 }
 .data p { flex: 1; font-size: 15px }
-.data span { color: #215744; background: #d9f4e8; padding: 4px 12px; font-size: 12px; font-weight: 700; border-radius: 30px }
+.data span { color: #361523; background: #fbe1ea; padding: 4px 12px; font-size: 12px; font-weight: 700; border-radius: 30px }
 .data span.off { background: #ffdfdf; color: #88213e }
 .data strong { font-size: 22px }
-dialog { padding: 0; color: inherit; width: min(530px,94%); background: var(--green) }
-dialog::backdrop { background: #001d19aa; backdrop-filter: blur(5px) }
+dialog { padding: 0; color: inherit; width: min(530px,94%); background: white }
+dialog::backdrop { background: #25111a77; backdrop-filter: blur(5px) }
 dialog p { font-size: 14px }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px }
 form .actions { justify-content: flex-end }
-#remove, output { color: #ffb9b0 }
+#remove, output { color: #8a1636 }
 #remove { margin-right: auto }
-#message { margin-top: 15px; color: var(--lime) }
+#message { margin-top: 15px; color: var(--text) }
 @media(max-width:850px) { #items { grid-template-columns: repeat(2,minmax(0,1fr)) } }
 @media(max-width:650px) {
   #login,#items,.pair { grid-template-columns: 1fr }

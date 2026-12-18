@@ -57,6 +57,13 @@ export default function ProfileScreen({ session, onClose, onSaved, onExpired }: 
             <BackButton label="Cancel changes and return to menu" onPress={onClose} disabled={busy} />
             <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
               <Text style={styles.heading}>My profile</Text>
+              <View style={styles.identity}>
+                <Text style={styles.initials}>{session.user.name[0]}{session.user.surname[0]}</Text>
+                <View style={styles.details}>
+                  <Text style={styles.name}>{session.user.name} {session.user.surname}</Text>
+                  <Text style={styles.note}>{session.user.email}</Text>
+                </View>
+              </View>
               <GlassCard>
                 <Text style={styles.note}>Use made-up details for this demo.</Text>
                 <View style={styles.fields} pointerEvents={busy ? 'none' : 'auto'}>
@@ -79,6 +86,10 @@ export default function ProfileScreen({ session, onClose, onSaved, onExpired }: 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
   content: { padding: 20, gap: 16 },
+  identity: { flexDirection: 'row', alignItems: 'center', gap: 14 },
+  initials: { backgroundColor: colors.white, color: colors.text, width: 58, lineHeight: 58, borderRadius: 29, overflow: 'hidden', textAlign: 'center', textTransform: 'uppercase', fontSize: 20, fontFamily: displayFont },
+  details: { flex: 1 },
+  name: { fontSize: 22, fontFamily: displayFont, color: colors.text },
   fields: { gap: 14 },
   heading: { color: colors.text, fontSize: 34, fontFamily: displayFont },
   note: { color: colors.text, fontSize: 15, lineHeight: 20 },
