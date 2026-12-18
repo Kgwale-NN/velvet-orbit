@@ -1,5 +1,5 @@
-const guestTabs = ['Menu', 'Cart', 'Profile'] as const;
-const customerTabs = ['Menu', 'Cart', 'Orders', 'Profile'] as const;
+const guestTabs = ['Menu', 'Cart', 'Settings'] as const;
+const customerTabs = ['Menu', 'Cart', 'Orders', 'Settings'] as const;
 
 export type MenuTab = typeof guestTabs[number] | typeof customerTabs[number];
 

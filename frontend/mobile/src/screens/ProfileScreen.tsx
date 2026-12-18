@@ -3,7 +3,7 @@ import { displayFont } from '../theme/fonts';
 import type { Profile, User, Session } from '../types/models';
 import { useState } from 'react';
 import { KeyboardAvoidingView, Modal, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
+import { ThemedBackground } from '../theme/Theme';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import AppButton from '../components/AppButton';
 import FormField from '../components/FormField';
@@ -51,10 +51,10 @@ export default function ProfileScreen({ session, onClose, onSaved, onExpired }: 
 
   return (
     <Modal animationType="slide" onRequestClose={() => { if (!busy) onClose(); }}>
-      <LinearGradient colors={colors.background} style={styles.screen}>
+      <ThemedBackground>
         <SafeAreaView style={styles.screen}>
           <KeyboardAvoidingView style={styles.screen} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
-            <BackButton label="Cancel changes and return to menu" onPress={onClose} disabled={busy} />
+            <BackButton label="Cancel changes and return to settings" onPress={onClose} disabled={busy} />
             <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
               <Text style={styles.heading}>My profile</Text>
               <View style={styles.identity}>
@@ -65,7 +65,7 @@ export default function ProfileScreen({ session, onClose, onSaved, onExpired }: 
                 </View>
               </View>
               <GlassCard>
-                <Text style={styles.note}>Use made-up details for this demo.</Text>
+                <Text style={styles.section}>Contact details</Text>
                 <View style={styles.fields} pointerEvents={busy ? 'none' : 'auto'}>
                   <FormField label="Email" value={form.email} keyboardType="email-address"
                     autoCapitalize="none" onChangeText={text => change('email', text)} />
@@ -78,20 +78,21 @@ export default function ProfileScreen({ session, onClose, onSaved, onExpired }: 
             </ScrollView>
           </KeyboardAvoidingView>
         </SafeAreaView>
-      </LinearGradient>
+      </ThemedBackground>
     </Modal>
   );
 }
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  content: { padding: 20, gap: 16 },
+  content: { padding: 20, gap: 20, width: '100%', maxWidth: 560, alignSelf: 'center' },
   identity: { flexDirection: 'row', alignItems: 'center', gap: 14 },
   initials: { backgroundColor: colors.white, color: colors.text, width: 58, lineHeight: 58, borderRadius: 29, overflow: 'hidden', textAlign: 'center', textTransform: 'uppercase', fontSize: 20, fontFamily: displayFont },
   details: { flex: 1 },
   name: { fontSize: 22, fontFamily: displayFont, color: colors.text },
+  section: { fontFamily: displayFont, fontSize: 21, color: colors.text },
   fields: { gap: 14 },
   heading: { color: colors.text, fontSize: 34, fontFamily: displayFont },
-  note: { color: colors.text, fontSize: 15, lineHeight: 20 },
+  note: { color: colors.text, fontSize: 13, lineHeight: 18 },
   error: { color: colors.danger, fontWeight: '600' },
 });

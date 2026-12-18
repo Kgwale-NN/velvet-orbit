@@ -1,3 +1,7 @@
+import SettingsScreen from './SettingsScreen';
+import { ThemeContext } from '../theme/Theme';
+import { readPreferences, savePreferences, type Preferences } from '../services/preferences';
+import { useOrderNotifications } from '../hooks/useOrderNotifications';
 import { displayFont } from '../theme/fonts';
 import { colors } from '../theme/colors';
 import FeaturedMenu from '../components/FeaturedMenu';
@@ -34,6 +38,25 @@ export default function HomeScreen() {
   const [profileToken, setProfileToken] = useState<string | null>(null);
   const [loadingProfile, setLoadingProfile] = useState(false);
   const token = session?.token;
+  const [showSettings, setShowSettings] = useState(false);
+  const [preferences, setPreferences] = useState<Preferences>({ theme: 'Blush', notifications: false });
+  const uid = session?.user.uid;
+  useOrderNotifications(token, preferences.notifications);
+
+  useEffect(() => {
+    if (uid) setPreferences(readPreferences(uid));
+  }, [uid]);
+
+  function updatePreferences(value: Preferences) {
+    if (!uid) return;
+    setPreferences(value);
+    try {
+      savePreferences(uid, value);
+    } catch {
+      Alert.alert('Settings changed', 'These choices will only last for this session.');
+    }
+  }
+
   const [menu, setMenu] = useState(starterMenu);
   const [restaurant, setRestaurant] = useState<Restaurant>({ name: 'Velvet Orbit' });
   const [refreshing, setRefreshing] = useState(false);
@@ -63,6 +86,8 @@ export default function HomeScreen() {
   }, [token]);
 
   function endSession() {
+    setShowSettings(false);
+    setPreferences({ theme: 'Blush', notifications: false });
     setShowOrders(false);
     setProfileToken(null);
     setSession(null);
@@ -121,7 +146,7 @@ export default function HomeScreen() {
     } else if (tab === 'Orders') {
       setShowOrders(true);
     } else {
-      openProfile();
+      setShowSettings(true);
     }
   }
 
@@ -148,7 +173,8 @@ export default function HomeScreen() {
     : menu.filter(item => item.category === category);
 
   return (
-    <SafeAreaView style={styles.screen} edges={['left', 'right']}>
+    <ThemeContext.Provider value={preferences.theme}>
+    <SafeAreaView style={[styles.screen, preferences.theme === 'Pearl' && { backgroundColor: '#F2EFF1' }]} edges={['left', 'right']}>
       <StatusBar barStyle="dark-content" />
       <FlatList
         ref={list}
@@ -183,8 +209,8 @@ export default function HomeScreen() {
               <Pressable accessibilityRole="button" disabled={loadingProfile} onPress={() => setShowGuide(true)}>
                 <Text style={styles.link}>How to order</Text>
               </Pressable>
-              <Pressable accessibilityRole="button" disabled={loadingProfile} onPress={handleAccount}>
-                <Text style={styles.link}>{session ? 'Sign out' : 'Sign in'}</Text>
+              <Pressable accessibilityRole="button" disabled={loadingProfile} onPress={() => session ? setShowSettings(true) : setShowAuth(true)}>
+                <Text style={styles.link}>{session ? 'Settings' : 'Sign in'}</Text>
               </Pressable>
             </View>
           </View>
@@ -209,11 +235,17 @@ export default function HomeScreen() {
       {session && showOrders && (
         <OrderHistoryScreen token={session.token} onClose={() => setShowOrders(false)} onExpired={sessionExpired} />
       )}
-      {session && profileToken === token && (
-        <ProfileScreen session={session} onClose={() => setProfileToken(null)}
-          onSaved={profileSaved} onExpired={sessionExpired} />
+      {session && showSettings && (
+        <SettingsScreen user={session.user} preferences={preferences} onChange={updatePreferences}
+          busy={loadingProfile} onClose={() => setShowSettings(false)} onProfile={openProfile} onLogout={handleAccount}>
+          {profileToken === token && (
+            <ProfileScreen session={session} onClose={() => setProfileToken(null)}
+              onSaved={profileSaved} onExpired={sessionExpired} />
+          )}
+        </SettingsScreen>
       )}
     </SafeAreaView>
+    </ThemeContext.Provider>
   );
 }
 

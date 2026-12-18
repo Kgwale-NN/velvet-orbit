@@ -1,7 +1,7 @@
 import { displayFont } from '../theme/fonts';
 import Wordmark from '../components/Wordmark';
 import { Modal, ScrollView, StyleSheet, Text } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
+import { ThemedBackground } from '../theme/Theme';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import BackButton from '../components/BackButton';
 import GlassCard from '../components/GlassCard';
@@ -14,7 +14,7 @@ type Props = {
 export default function WelcomeScreen({ onClose }: Props) {
   return (
     <Modal animationType="fade" onRequestClose={onClose}>
-      <LinearGradient colors={colors.background} style={styles.screen}>
+      <ThemedBackground>
         <SafeAreaView style={styles.screen}>
           <BackButton onPress={onClose} />
           <ScrollView contentContainerStyle={styles.content}>
@@ -32,7 +32,7 @@ export default function WelcomeScreen({ onClose }: Props) {
             </GlassCard>
           </ScrollView>
         </SafeAreaView>
-      </LinearGradient>
+      </ThemedBackground>
     </Modal>
   );
 }

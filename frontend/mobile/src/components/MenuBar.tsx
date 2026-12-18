@@ -9,7 +9,7 @@ const icons = {
   Menu: { ios: 'fork.knife', android: 'restaurant' },
   Cart: { ios: 'bag', android: 'shopping_bag' },
   Orders: { ios: 'clock', android: 'history' },
-  Profile: { ios: 'person', android: 'person' },
+  Settings: { ios: 'gearshape', android: 'settings' },
 } as const;
 
 type Props = {
@@ -25,13 +25,13 @@ export default function MenuBar({ count, signedIn, busy, onSelect }: Props) {
     <View style={[styles.shadow, { bottom: Math.max(12, bottom) }]}>
       <BlurView tint="light" intensity={80} style={styles.bar}>
         {getMenuTabs(signedIn).map(label => {
-          const guestProfile = label === 'Profile' && !signedIn;
-          const icon = guestProfile ? { ios: 'person.badge.plus', android: 'person_add' } as const : icons[label];
+          const guestSettings = label === 'Settings' && !signedIn;
+          const icon = icons[label];
           const selected = label === 'Menu';
           return (
             <Pressable key={label} accessibilityRole="tab" accessibilityState={{ selected }}
               accessibilityLabel={label === 'Cart' ? `Cart, ${count} items` : label}
-              accessibilityHint={guestProfile ? 'Opens sign in to access your profile' : undefined}
+              accessibilityHint={guestSettings ? 'Opens sign in to access settings' : undefined}
               disabled={busy} onPress={() => onSelect(label)}
               style={[styles.tab, selected && styles.active]}>
               <SymbolView name={{ ...icon, web: icon.android }} size={23} tintColor="#111" />

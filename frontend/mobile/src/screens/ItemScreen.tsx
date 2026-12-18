@@ -2,7 +2,7 @@ import BackButton from '../components/BackButton';
 import type { MenuItem, Meal, CartEntry } from '../types/models';
 import { useState } from 'react';
 import { Modal, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
+import { ThemedBackground } from '../theme/Theme';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import AppButton from '../components/AppButton';
 import FoodCard from '../components/FoodCard';
@@ -36,7 +36,7 @@ export default function ItemScreen({ item, meal, onClose, onSave }: Props) {
 
   return (
     <Modal animationType="slide" onRequestClose={onClose}>
-      <LinearGradient colors={colors.background} style={styles.screen}>
+      <ThemedBackground>
         <SafeAreaView style={styles.screen}>
           <BackButton onPress={onClose} label={meal ? 'Back to cart' : 'Back to menu'} />
           <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
@@ -87,7 +87,7 @@ export default function ItemScreen({ item, meal, onClose, onSave }: Props) {
             />
           </View>
         </SafeAreaView>
-      </LinearGradient>
+      </ThemedBackground>
     </Modal>
   );
 }

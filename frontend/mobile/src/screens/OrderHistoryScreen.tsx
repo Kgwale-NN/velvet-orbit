@@ -3,7 +3,7 @@ import { displayFont } from '../theme/fonts';
 import type { PastOrder } from '../types/models';
 import { useEffect, useState } from 'react';
 import { FlatList, Modal, StyleSheet, Text, View } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
+import { ThemedBackground } from '../theme/Theme';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import GlassCard from '../components/GlassCard';
 import MealChoices from '../components/MealChoices';
@@ -39,7 +39,7 @@ export default function OrderHistoryScreen({ token, onClose, onExpired }: Props)
 
   return (
     <Modal animationType="slide" onRequestClose={onClose}>
-      <LinearGradient colors={colors.background} style={styles.screen}>
+      <ThemedBackground>
         <SafeAreaView style={styles.screen}>
           <BackButton onPress={onClose} />
           <FlatList
@@ -75,7 +75,7 @@ export default function OrderHistoryScreen({ token, onClose, onExpired }: Props)
             )}
           />
         </SafeAreaView>
-      </LinearGradient>
+      </ThemedBackground>
     </Modal>
   );
 }

@@ -3,7 +3,7 @@ import { displayFont } from '../theme/fonts';
 import type { Meal, CartEntry, Session, PendingOrder } from '../types/models';
 import { useState } from 'react';
 import { Alert, FlatList, Modal, Pressable, StyleSheet, Text, View } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
+import { ThemedBackground } from '../theme/Theme';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import AppButton from '../components/AppButton';
 import CartItem from '../components/CartItem';
@@ -63,7 +63,7 @@ export default function CartScreen({ cart, setCart, onClose, session, onSignIn, 
 
   return (
     <Modal animationType="slide" onRequestClose={() => { if (!checking) onClose(); }}>
-      <LinearGradient colors={colors.background} style={styles.screen}>
+      <ThemedBackground>
         <SafeAreaView style={[styles.screen, empty && styles.emptyScreen]}>
           <View style={[styles.row, styles.header]} pointerEvents={checking ? 'none' : 'auto'}>
             <BackButton onPress={onClose} disabled={checking} />
@@ -131,7 +131,7 @@ export default function CartScreen({ cart, setCart, onClose, session, onSignIn, 
             />
           )}
         </SafeAreaView>
-      </LinearGradient>
+      </ThemedBackground>
     </Modal>
   );
 }

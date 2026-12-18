@@ -1,4 +1,4 @@
-name: Velvet Orbit Android demo
+name: Velvet Orbit Android assessment APK
 on:
   workflow_dispatch:
   push:

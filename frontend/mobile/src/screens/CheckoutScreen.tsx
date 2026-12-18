@@ -3,7 +3,7 @@ import { displayFont } from '../theme/fonts';
 import type { CartEntry, User, PendingOrder, Receipt } from '../types/models';
 import { useState } from 'react';
 import { Alert, Linking, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
+import { ThemedBackground } from '../theme/Theme';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import AppButton from '../components/AppButton';
 import FormField from '../components/FormField';
@@ -77,7 +77,7 @@ export default function CheckoutScreen({ cart, user, token, pendingOrder, onClos
 
   return (
     <Modal animationType="slide" onRequestClose={receipt ? onDone : () => { if (!busy) onClose(); }}>
-      <LinearGradient colors={colors.background} style={styles.screen}>
+      <ThemedBackground>
         <SafeAreaView style={styles.screen}>
           {receipt ? <ConfirmationScreen order={receipt} onDone={onDone} /> : (
             <KeyboardAvoidingView style={styles.screen} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
@@ -131,7 +131,7 @@ export default function CheckoutScreen({ cart, user, token, pendingOrder, onClos
             </KeyboardAvoidingView>
           )}
         </SafeAreaView>
-      </LinearGradient>
+      </ThemedBackground>
     </Modal>
   );
 }
