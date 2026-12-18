@@ -83,9 +83,11 @@ export default function CartScreen({ cart, setCart, onClose, session, onSignIn, 
           <View style={styles.edge}>
             <BackButton onPress={onClose} disabled={checking} />
           </View>
-          <Text accessibilityRole="header" style={styles.title}>
-            {empty ? 'Your cart' : `Cart (${count})`}
-          </Text>
+          <View accessible accessibilityRole="header" style={styles.titleRow}
+            accessibilityLabel={empty ? 'Your cart' : `Cart, ${count} ${count === 1 ? 'item' : 'items'}`}>
+            <Text style={styles.title}>{empty ? 'Your cart' : 'Cart'}</Text>
+            {!empty && <Text style={styles.count}>{count}</Text>}
+          </View>
           <View style={styles.edge}>
             {!empty && (
               <Pressable accessibilityRole="button" accessibilityLabel="Clear cart"
@@ -140,7 +142,7 @@ export default function CartScreen({ cart, setCart, onClose, session, onSignIn, 
                 <SymbolView name={{ ios: 'bag.badge.plus', android: 'add_shopping_cart', web: 'add_shopping_cart' }}
                   size={22} tintColor={colors.text} />
               </Pressable>
-              <AppButton dark title={checking ? 'Loading…' : checkoutTitle} style={styles.checkout}
+              <AppButton title={checking ? 'Loading…' : checkoutTitle} style={styles.checkout}
                 disabled={checking} onPress={requestCheckout} />
             </View>
           </View>
@@ -181,7 +183,10 @@ const styles = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'center', minHeight: 60,
     borderBottomWidth: StyleSheet.hairlineWidth, borderColor: '#E0DEE0' },
   edge: { width: 80 },
-  title: { flex: 1, textAlign: 'center', color: colors.text, fontFamily: displayFont, fontSize: 21 },
+  titleRow: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },
+  title: { textAlign: 'center', color: colors.text, fontFamily: displayFont, fontSize: 21 },
+  count: { minWidth: 24, paddingHorizontal: 7, lineHeight: 24, textAlign: 'center', fontWeight: '700',
+    fontSize: 13, color: colors.text, backgroundColor: colors.pink, borderRadius: 12, overflow: 'hidden' },
   clear: { alignSelf: 'flex-end', paddingHorizontal: 18, paddingVertical: 14 },
   link: { color: colors.text, fontSize: 14, textDecorationLine: 'underline' },
   list: { flex: 1 },
@@ -198,8 +203,8 @@ const styles = StyleSheet.create({
     width: '100%', maxWidth: 584, alignSelf: 'center' },
   total: { fontSize: 17, fontWeight: '600', color: colors.text },
   amount: { fontSize: 20, fontWeight: '700', color: colors.text, fontVariant: ['tabular-nums'] },
-  bag: { width: 52, height: 52, borderRadius: 26, borderColor: '#DAD8DA', borderWidth: 1,
+  bag: { width: 46, height: 46, borderRadius: 23, borderColor: colors.pink, borderWidth: 1,
     alignItems: 'center', justifyContent: 'center' },
   pressed: { backgroundColor: '#FCEEF2' },
-  checkout: { flex: 1, minHeight: 52, borderRadius: 28 },
+  checkout: { flex: 1 },
 });

@@ -50,6 +50,7 @@ jobs:
           done
           cp app/build/outputs/apk/release/app-release.apk ../VelvetOrbit.apk
           unzip -tq ../VelvetOrbit.apk
+          unzip -tq ../VelvetOrbit.apk AndroidManifest.xml assets/index.android.bundle
       - uses: actions/upload-artifact@v4
         with:
           name: android-demo
