@@ -1,15 +1,15 @@
 import BackButton from '../components/BackButton';
 import { displayFont } from '../theme/fonts';
 import type { Meal, CartEntry, Session, PendingOrder } from '../types/models';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Alert, FlatList, Modal, Pressable, StyleSheet, Text, View } from 'react-native';
-import { ThemedBackground } from '../theme/Theme';
+import { SymbolView } from 'expo-symbols';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import AppButton from '../components/AppButton';
 import CartItem from '../components/CartItem';
 import EmptyCart from '../components/EmptyCart';
 import { colors } from '../theme/colors';
-import { getCartTotal, removeMeal, updateMeal } from '../utils/cart';
+import { getCartTotal, removeMeal, restoreMeal, updateMeal } from '../utils/cart';
 import ItemScreen from './ItemScreen';
 import AuthScreen from './AuthScreen';
 import CheckoutScreen from './CheckoutScreen';
@@ -31,6 +31,20 @@ export default function CartScreen({ cart, setCart, onClose, session, onSignIn, 
   const [checking, setChecking] = useState(false);
   const [checkout, setCheckout] = useState<Session | null>(null);
   const total = getCartTotal(cart);
+  const count = cart.reduce((sum, meal) => sum + meal.quantity, 0);
+  const [removed, setRemoved] = useState<{ meal: CartEntry; index: number } | null>(null);
+
+  useEffect(() => {
+    if (!removed) return;
+    const timer = setTimeout(() => setRemoved(null), 7000);
+    return () => clearTimeout(timer);
+  }, [removed]);
+
+  function undoRemoval() {
+    if (!removed) return;
+    setCart(current => restoreMeal(current, removed.meal, removed.index));
+    setRemoved(null);
+  }
 
   function saveChanges(changes: Meal) {
     if (!editing) return;
@@ -41,11 +55,12 @@ export default function CartScreen({ cart, setCart, onClose, session, onSignIn, 
   function confirmClear() {
     Alert.alert('Clear your cart?', 'This removes all meals and their extras.', [
       { text: 'Keep meals', style: 'cancel' },
-      { text: 'Clear cart', style: 'destructive', onPress: () => setCart([]) },
+      { text: 'Clear cart', style: 'destructive', onPress: () => { setRemoved(null); setCart([]); } },
     ]);
   }
 
   async function requestCheckout() {
+    setRemoved(null);
     if (!session) {
       setShowAuth(true);
       return;
@@ -63,95 +78,128 @@ export default function CartScreen({ cart, setCart, onClose, session, onSignIn, 
 
   return (
     <Modal animationType="slide" onRequestClose={() => { if (!checking) onClose(); }}>
-      <ThemedBackground>
-        <SafeAreaView style={[styles.screen, empty && styles.emptyScreen]}>
-          <View style={[styles.row, styles.header]} pointerEvents={checking ? 'none' : 'auto'}>
+      <SafeAreaView style={styles.screen}>
+        <View style={styles.header}>
+          <View style={styles.edge}>
             <BackButton onPress={onClose} disabled={checking} />
-            {empty ? (
-              <Text style={styles.emptyTitle}>Your cart</Text>
-            ) : (
-              <Pressable accessibilityRole="button" onPress={confirmClear}>
-                <Text style={styles.clear}>Clear cart</Text>
+          </View>
+          <Text accessibilityRole="header" style={styles.title}>
+            {empty ? 'Your cart' : `Cart (${count})`}
+          </Text>
+          <View style={styles.edge}>
+            {!empty && (
+              <Pressable accessibilityRole="button" accessibilityLabel="Clear cart"
+                disabled={checking} onPress={confirmClear} style={styles.clear}>
+                <Text style={styles.link}>Clear</Text>
               </Pressable>
             )}
           </View>
-          <FlatList
-            pointerEvents={checking ? 'none' : 'auto'}
-            style={styles.screen}
-            data={cart}
-            keyExtractor={meal => String(meal.id)}
-            contentContainerStyle={empty ? styles.emptyList : styles.list}
-            ListHeaderComponent={empty ? undefined : <Text style={styles.heading}>Your cart</Text>}
-            ListEmptyComponent={<EmptyCart onBrowse={onClose} />}
-            renderItem={({ item: meal }) => (
-              <CartItem
-                meal={meal}
-                onEdit={() => setEditing(meal)}
-                onRemove={() => setCart(current => removeMeal(current, meal.id))}
-                onQuantityChange={quantity =>
-                  setCart(current => updateMeal(current, meal.id, { quantity }))
-                }
-              />
-            )}
-          />
-          {!empty && (
-            <View style={styles.footer}>
-              <View style={styles.row}>
-                <Text style={styles.total}>Total</Text>
-                <Text accessibilityLiveRegion="polite" style={styles.total}>R{total}</Text>
-              </View>
-              <AppButton title={checking ? 'Loading…' : checkoutTitle}
+        </View>
+        <FlatList
+          pointerEvents={checking ? 'none' : 'auto'}
+          style={styles.list}
+          data={cart}
+          keyExtractor={meal => String(meal.id)}
+          contentContainerStyle={empty ? styles.emptyList : styles.content}
+          ListEmptyComponent={<EmptyCart onBrowse={onClose} />}
+          ItemSeparatorComponent={() => <View style={styles.divider} />}
+          renderItem={({ item: meal, index }) => (
+            <CartItem
+              meal={meal}
+              onEdit={() => setEditing(meal)}
+              onRemove={() => {
+                setRemoved({ meal, index });
+                setCart(current => removeMeal(current, meal.id));
+              }}
+              onQuantityChange={quantity =>
+                setCart(current => updateMeal(current, meal.id, { quantity }))
+              }
+            />
+          )}
+        />
+        {removed && (
+          <View style={styles.notice}>
+            <SymbolView name={{ ios: 'checkmark', android: 'check', web: 'check' }}
+              size={16} tintColor={colors.text} />
+            <Text accessibilityLiveRegion="polite" style={styles.message}>Item removed</Text>
+            <Pressable accessibilityRole="button" accessibilityLabel={`Undo removal of ${removed.meal.item.name}`}
+              style={styles.undo} onPress={undoRemoval}>
+              <Text style={styles.link}>Undo</Text>
+            </Pressable>
+          </View>
+        )}
+        {!empty && (
+          <View style={styles.footer}>
+            <View style={styles.row}>
+              <Text style={styles.total}>Total</Text>
+              <Text accessibilityLiveRegion="polite" style={styles.amount}>R{total}</Text>
+            </View>
+            <View style={styles.row}>
+              <Pressable accessibilityRole="button" accessibilityLabel="Add more meals"
+                disabled={checking} onPress={onClose} style={({ pressed }) => [styles.bag, pressed && styles.pressed]}>
+                <SymbolView name={{ ios: 'bag.badge.plus', android: 'add_shopping_cart', web: 'add_shopping_cart' }}
+                  size={22} tintColor={colors.text} />
+              </Pressable>
+              <AppButton dark title={checking ? 'Loading…' : checkoutTitle} style={styles.checkout}
                 disabled={checking} onPress={requestCheckout} />
             </View>
-          )}
-          {editing && (
-            <ItemScreen
-              item={editing.item}
-              meal={editing}
-              onSave={saveChanges}
-              onClose={() => setEditing(null)}
-            />
-          )}
-          {showAuth && (
-            <AuthScreen onClose={() => setShowAuth(false)} onSuccess={result => {
-              onSignIn(result);
-              setShowAuth(false);
-            }} />
-          )}
-          {session && checkout?.token === session.token && (
-            <CheckoutScreen
-              cart={cart}
-              user={checkout.user}
-              token={session.token}
-              pendingOrder={pendingOrder}
-              onClose={() => setCheckout(null)}
-              onExpired={onExpired}
-              onPlaced={() => setCart([])}
-              onDone={onClose}
-            />
-          )}
-        </SafeAreaView>
-      </ThemedBackground>
+          </View>
+        )}
+        {editing && (
+          <ItemScreen
+            item={editing.item}
+            meal={editing}
+            onSave={saveChanges}
+            onClose={() => setEditing(null)}
+          />
+        )}
+        {showAuth && (
+          <AuthScreen onClose={() => setShowAuth(false)} onSuccess={result => {
+            onSignIn(result);
+            setShowAuth(false);
+          }} />
+        )}
+        {session && checkout?.token === session.token && (
+          <CheckoutScreen
+            cart={cart}
+            user={checkout.user}
+            token={session.token}
+            pendingOrder={pendingOrder}
+            onClose={() => setCheckout(null)}
+            onExpired={onExpired}
+            onPlaced={() => setCart([])}
+            onDone={onClose}
+          />
+        )}
+      </SafeAreaView>
     </Modal>
   );
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1 },
-  emptyScreen: { backgroundColor: colors.white },
+  screen: { flex: 1, backgroundColor: colors.white, width: '100%' },
+  header: { flexDirection: 'row', alignItems: 'center', minHeight: 60,
+    borderBottomWidth: StyleSheet.hairlineWidth, borderColor: '#E0DEE0' },
+  edge: { width: 80 },
+  title: { flex: 1, textAlign: 'center', color: colors.text, fontFamily: displayFont, fontSize: 21 },
+  clear: { alignSelf: 'flex-end', paddingHorizontal: 18, paddingVertical: 14 },
+  link: { color: colors.text, fontSize: 14, textDecorationLine: 'underline' },
+  list: { flex: 1 },
   emptyList: { flexGrow: 1, justifyContent: 'center' },
-  emptyTitle: { flex: 1, marginRight: 34, textAlign: 'center', color: colors.text, fontFamily: displayFont, fontSize: 18 },
-  row: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    flexWrap: 'wrap',
-    paddingHorizontal: 18,
-  },
-  header: { paddingLeft: 0 },
-  clear: { paddingVertical: 16, fontWeight: '700', color: colors.danger },
-  list: { gap: 16, paddingHorizontal: 18, paddingBottom: 20 },
-  heading: { color: colors.text, fontSize: 36, fontFamily: displayFont },
-  total: { color: colors.text, fontSize: 21, fontWeight: '700' },
-  footer: { backgroundColor: colors.glass, padding: 16, gap: 12 },
+  content: { paddingHorizontal: 18, alignSelf: 'center', width: '100%', maxWidth: 620 },
+  divider: { height: 1, backgroundColor: '#EFEDEF' },
+  notice: { marginHorizontal: 18, marginVertical: 10, paddingLeft: 14, borderRadius: 12,
+    flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: '#FCEEF2' },
+  message: { flex: 1, fontSize: 14, fontWeight: '600', color: colors.text },
+  undo: { padding: 16 },
+  footer: { borderTopWidth: StyleSheet.hairlineWidth, borderColor: '#DBD9DB',
+    paddingHorizontal: 20, paddingTop: 18, paddingBottom: 12, gap: 18 },
+  row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 12,
+    width: '100%', maxWidth: 584, alignSelf: 'center' },
+  total: { fontSize: 17, fontWeight: '600', color: colors.text },
+  amount: { fontSize: 20, fontWeight: '700', color: colors.text, fontVariant: ['tabular-nums'] },
+  bag: { width: 52, height: 52, borderRadius: 26, borderColor: '#DAD8DA', borderWidth: 1,
+    alignItems: 'center', justifyContent: 'center' },
+  pressed: { backgroundColor: '#FCEEF2' },
+  checkout: { flex: 1, minHeight: 52, borderRadius: 28 },
 });

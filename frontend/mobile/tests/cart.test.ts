@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { addMeal, getCartTotal, removeMeal, updateMeal } from '../src/utils/cart.ts';
+import { addMeal, getCartTotal, removeMeal, restoreMeal, updateMeal } from '../src/utils/cart.ts';
 import { getUnitPrice } from '../src/utils/pricing.ts';
 
 const burger = { id: 'burger', name: 'Burger', category: 'Mains', description: 'Beef', image: 1, price: 95, extras: [] };
@@ -44,4 +44,14 @@ test('remove only the selected entry and return zero for an empty cart', () => {
   assert.equal(remaining.length, 1);
   assert.equal(getCartTotal(remaining), 214);
   assert.equal(getCartTotal(removeMeal(remaining, remaining[0].id)), 0);
+});
+
+test('undo keeps the original options, position and later edits without duplicates', () => {
+  const cart = addMeal(addMeal([], withCheese), plain);
+  const remaining = updateMeal(removeMeal(cart, cart[0].id), cart[1].id, { quantity: 3 });
+  const restored = restoreMeal(remaining, cart[0], 0);
+  assert.deepEqual(restored[0], cart[0]);
+  assert.equal(getCartTotal(restored), 499);
+  assert.equal(restoreMeal(restored, cart[0], 0).length, 2);
+  assert.deepEqual(restoreMeal([], cart[0], 0), [cart[0]]);
 });

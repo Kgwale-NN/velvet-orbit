@@ -19,6 +19,12 @@ export function removeMeal(cart: CartEntry[], id: number) {
   return cart.filter(meal => meal.id !== id);
 }
 
+// Restore only this meal so quantity changes to other meals are kept.
+export function restoreMeal(cart: CartEntry[], meal: CartEntry, index: number) {
+  if (cart.some(entry => entry.id === meal.id)) return cart;
+  return [...cart.slice(0, index), meal, ...cart.slice(index)];
+}
+
 export function getCartTotal(cart: Pick<Meal, "unitPrice" | "quantity">[]) {
   let total = 0;
   for (const meal of cart) {
