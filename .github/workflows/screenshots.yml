@@ -1,0 +1,100 @@
+name: Android screenshots
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/screenshots.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - name: Download the published Android demo
+        run: |
+          curl --retry 3 -fsSL https://github.com/Kgwale-NN/velvet-orbit/releases/download/demo-50341681636/VelvetOrbit.apk -o app.apk
+          echo '0cf0677becad4ffce2b47c438c7706dc8ee36364ff414d7a0281e79c146161e6  app.apk' | sha256sum -c -
+          curl --max-time 100 -fsS https://velvet-orbit-api.onrender.com/menu -o /dev/null || true
+      - name: Run the guest flow on a fresh emulator
+        timeout-minutes: 13
+        run: |
+          set -Eeuo pipefail
+          trap 'echo "::error::Failed at line $LINENO"; tail -6 /tmp/emulator.log || true' ERR
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+          sudo chmod 666 /dev/kvm
+          system='system-images;android-35;google_apis;x86_64'
+          sdkmanager --install 'emulator' "$system"
+          echo no | avdmanager create avd -n velvet -k "$system" --device pixel_5
+          emulator -avd velvet -no-window -no-audio -no-snapshot -gpu swiftshader_indirect -no-boot-anim -camera-back none > /tmp/emulator.log 2>&1 &
+          timeout 160 adb wait-for-device
+          for attempt in {1..90}; do
+            if adb shell getprop sys.boot_completed | grep -q 1; then break; fi
+            sleep 2
+          done
+          adb shell input keyevent 82
+          adb shell wm size 1080x2340
+          adb shell wm density 420
+          adb install app.apk
+          adb shell am start -W -n com.kgwalenn.velvetorbit/.MainActivity
+          mkdir photos
+          sleep 12
+          capture() {
+            sleep 3
+            adb shell dumpsys window | grep mCurrentFocus | grep com.kgwalenn.velvetorbit
+            adb exec-out screencap -p > "photos/$1.png"
+          }
+          tap() {
+            adb shell uiautomator dump /sdcard/view.xml
+            adb exec-out cat /sdcard/view.xml > view.xml
+            point=$(python3 - "$1" <<'PY'
+          import re, sys, xml.etree.ElementTree as ET
+          for node in ET.parse('view.xml').iter('node'):
+              label = node.get('content-desc') or node.get('text') or ''
+              if label.lower().startswith(sys.argv[1].lower()):
+                  x,y,r,b = map(int,re.findall(r'\d+',node.get('bounds')))
+                  if r > x and b > y:
+                      print((x+r)//2,(y+b)//2)
+                      break
+          PY
+            )
+            if [ -z "$point" ]; then echo "::error::Could not find $1"; return 1; fi
+            adb shell input tap $point
+          }
+          capture welcome
+          tap 'Browse the menu'
+          capture menu
+          tap 'View item'
+          capture meal
+          tap 'Add to cart'
+          sleep 2
+          tap 'Cart,'
+          capture cart
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: guest-screens
+          path: photos/*.png
+          if-no-files-found: error
+
+  save:
+    needs: capture
+    if: always() && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: guest-screens
+          path: docs/screenshots
+      - name: Save screenshots for review
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/screenshots/*.png
+          git commit -m "Capture Velvet Orbit Android guest screens"
+          git push origin HEAD:screenshots-$GITHUB_RUN_ID
