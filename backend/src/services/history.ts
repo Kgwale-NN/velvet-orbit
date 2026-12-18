@@ -7,6 +7,7 @@ type SalesOrder = {
   meals: { itemId: string; name: string; quantity: number }[];
 };
 type HistoryRow = Omit<SalesOrder, 'meals'> & {
+  paymentReference?: string;
   id: number; address: string; paymentStatus: string; meals: string; customer: string;
 };
 
@@ -22,7 +23,7 @@ export function getOrders(db: DatabaseSync, uid?: string) {
   const fields = 'id, createdAt, customer, address, meals, total, paymentStatus, status';
   const rows = uid
     ? db.prepare(`SELECT ${fields} FROM orders WHERE uid = ? ORDER BY id DESC`).all(uid)
-    : db.prepare(`SELECT ${fields} FROM orders ORDER BY id DESC`).all();
+    : db.prepare(`SELECT ${fields}, paymentReference FROM orders ORDER BY id DESC`).all();
 
   return (rows as HistoryRow[]).map(row => ({
     ...row,

@@ -296,12 +296,14 @@ test('customers see their own receipts and only admins can change order status',
   assert.equal(report.summary.sales, 293);
   assert.equal(report.summary.popular[0].quantity, 2);
   assert.equal(report.orders[0].number, 'VO-00001');
+  assert.match(report.orders[0].paymentReference, /^TEST-/);
   const update = (data: object) => api.request('admin/status', data, other.token);
   assert.equal((await update({ ...change, status: 'Delivered' })).status, 400);
   assert.equal((await update(change)).status, 'Preparing');
   assert.equal((await update(change)).status, 400);
   const history = await api.request('orders', undefined, first.token);
   assert.equal(history.orders[0].status, 'Preparing');
+  assert.equal(history.orders[0].paymentReference, undefined);
   assert.equal(history.orders[0].meals[0].extras[0].name, 'Extra cheddar');
   await update({ id: 1, previous: 'Preparing', status: 'Cancelled' });
   assert.equal((await update({ id: 1, previous: 'Cancelled', status: 'Preparing' })).status, 400);

@@ -40,6 +40,7 @@ type StaffOrder = {
   createdAt: string;
   status: string;
   paymentStatus: string;
+  paymentReference: string;
   nextSteps: string[];
   total: number;
   customer: { name: string; surname: string; email: string; phone: string };

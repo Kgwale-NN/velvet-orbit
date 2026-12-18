@@ -70,7 +70,7 @@ function renderHistory() {
     const { name, surname, email } = order.customer;
     const fullName = name + ' ' + surname;
     if (status && order.status !== status) continue;
-    if (![order.number, fullName, email].some(value => value.toLowerCase().includes(query))) continue;
+    if (![order.number, order.paymentReference, fullName, email].some(value => value.toLowerCase().includes(query))) continue;
 
     const row = element('article', '', 'glass order');
     const receipt = element('div', '');
@@ -126,6 +126,9 @@ function openReceipt(order: StaffOrder) {
     if (choices.length) details.append(element('p', choices.join(' · ')));
   }
   details.append(element('h3', 'Total ' + money(order.total)), element('p', order.paymentStatus + ' payment'));
+    const reference = element('p', 'Payment reference · ' + order.paymentReference);
+    reference.style.overflowWrap = 'anywhere';
+    details.append(reference);
   byId<HTMLSelectElement>('nextStatus').replaceChildren(...order.nextSteps.map(step => new Option(step, step)));
   byId('statusLabel').hidden = !order.nextSteps.length;
   byId<HTMLButtonElement>('saveStatus').hidden = !order.nextSteps.length;

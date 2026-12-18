@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { openDatabase } from '../src/database/database.ts';
 import { placeOrder } from '../src/services/orders.ts';
+import { getOrders } from '../src/services/history.ts';
 
 test('PayPal saves an order only after the matching USD capture, including retries', async t => {
   const db = openDatabase(':memory:');
@@ -46,6 +47,7 @@ test('PayPal saves an order only after the matching USD capture, including retri
   amount = '2.40';
   const paid = await placeOrder(db, 'buyer', confirm);
   assert.ok('order' in paid && paid.order?.paymentReference === 'CAPTURE123');
+  assert.equal(getOrders(db)[0].paymentReference, 'CAPTURE123');
   assert.deepEqual(await placeOrder(db, 'buyer', confirm), paid);
   assert.equal(captures, 2);
   assert.equal(db.prepare('SELECT COUNT(*) AS count FROM orders').get()?.count, 1);
