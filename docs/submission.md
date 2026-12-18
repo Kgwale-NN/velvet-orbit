@@ -1,6 +1,6 @@
 # Task 5 · React Native restaurant app
 
-**Velvet Orbit** is a restaurant ordering demo with a React Native customer app, a separate staff dashboard and a shared SQLite database.
+**Velvet Orbit** is a restaurant ordering demo with a React Native customer app, a separate staff dashboard and a shared database.
 
 ## Submission links
 
@@ -12,7 +12,7 @@
 
 [Staff dashboard](https://velvet-orbit-api.onrender.com/admin) · [Hosted menu](https://velvet-orbit-api.onrender.com/menu) · [Design and wireframes](figma/)
 
-The app uses the Render demo by default. Data can reset when the free service restarts. The repository contains the source and instructions. No account, database or shared password is bundled. Use fictional contact details and demo cards only.
+The app uses the Render demo by default. Hosted data uses PostgreSQL. The free database expires on 17 January 2027. The repository contains the source and instructions. No account, database or shared password is bundled. Use fictional contact details and demo cards only.
 
 ## Demonstration
 

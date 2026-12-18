@@ -18,7 +18,7 @@ Browse a menu, customise a meal, place a demo order and follow its delivery. Res
 
 Uninstall an older demo APK before installing this release. Each assessment build uses a separate signing key.
 
-The Android app connects to Render by default. The free demo can take a minute to wake up. Accounts and orders are stored in SQLite and can reset when the service restarts. Use fictional details. Staff credentials are supplied privately.
+The Android app connects to Render by default. The free demo can take a minute to wake up. The hosted backend requires PostgreSQL to retain accounts and orders across web service restarts. The free database expires on 17 January 2027. Export the data and migrate or upgrade before then. Use fictional details. Staff credentials are supplied privately.
 
 ### Payment options
 
@@ -31,7 +31,7 @@ Set `PAYPAL_CLIENT_ID` and `PAYPAL_CLIENT_SECRET` on the server for sandbox chec
 - [frontend/mobile](frontend/mobile/) contains the React Native app. Start with [App.tsx](frontend/mobile/App.tsx). Files ending in `.tsx` draw the screen. Files ending in `.ts` handle data and calculations.
 - [frontend/mobile/src/types](frontend/mobile/src/types/) describes the information each screen expects, such as a meal or a receipt.
 - [frontend/admin](frontend/admin/) contains the staff dashboard. Node.js removes the TypeScript annotations before sending the scripts to the browser.
-- [backend](backend/) contains the Node.js API written in TypeScript, SQLite database code and server tests. The server imports the same menu data, validation and pricing helpers as the mobile app.
+- [backend](backend/) contains the Node.js API written in TypeScript, PostgreSQL and SQLite code and server tests. The server imports the same menu data, validation and pricing helpers as the mobile app.
 
 ### Backend folders
 
@@ -41,7 +41,7 @@ Start with [server.ts](backend/src/server.ts). Node.js runs the TypeScript files
 | --- | --- |
 | [src/routes](backend/src/routes/) | Receives app requests and serves the admin dashboard |
 | [src/services](backend/src/services/) | Handles accounts, menu items, orders and reports |
-| [src/database](backend/src/database/) | Opens SQLite and creates tables |
+| [src/database](backend/src/database/) | Connects to PostgreSQL or local SQLite and creates tables |
 | [scripts](backend/scripts/) | Grants and revokes staff access |
 | [tests](backend/tests/) | Checks the API with temporary databases |
 
@@ -55,7 +55,7 @@ npm.cmd --prefix backend test
 
 ## Before you start
 
-- The mobile app uses Expo and TypeScript. Both apps share a Node.js server and SQLite database on Render or on your computer.
+- The mobile app uses Expo and TypeScript. Both apps share a Node.js server with PostgreSQL on Render or SQLite on your computer.
 - Use made-up details and a unique test password. Test cards and PayPal Sandbox use no real money. No food is dispatched.
 - Install Node.js 24 with npm. Download the repository or run the following commands in a terminal.
 
@@ -69,6 +69,12 @@ cd velvet-orbit
 The mobile app chooses the server address in [api.ts](frontend/mobile/src/services/api.ts). Its [HTTP client](frontend/mobile/src/services/http.ts) sends requests to [the API routes](backend/src/routes/api.ts). The admin dashboard uses the same server at /admin.
 
 Run `node --test backend/tests/connection.test.ts` to check the mobile client against a temporary server. The test uses an in-memory database.
+
+## Database setup
+
+Use Node 24. Run `npm ci --prefix backend` before running tests or the local server. Local development uses SQLite when `DATABASE_URL` is unset. On Render, set the build command to `npm ci --prefix backend --omit=dev`, the start command to `node backend/src/server.ts`, and save the internal PostgreSQL connection URL in `DATABASE_URL` on the web service. Never commit the URL.
+
+A web service restart ends active sessions. Sign back in with your registered email and password. Accounts from a discarded SQLite file must be registered again.
 
 ## Run the mobile app
 
@@ -202,7 +208,7 @@ Run `node --test frontend/mobile/tests/cart.test.ts frontend/mobile/tests/regist
 
 1. [The mobile order service](frontend/mobile/src/services/orders.ts) sends the meal IDs, quantities, choices, address, test card ID and displayed total.
 2. [The server](backend/src/services/orders.ts) gets the customer ID from the session. It checks the choices against [the current menu](backend/src/services/catalog.ts) and recalculates the price.
-3. SQLite saves the order with its customer details, time, status and either a simulated card reference or a verified PayPal Sandbox capture ID. The app displays the receipt number returned by the server.
+3. The database saves the order with its customer details, time, status and either a simulated card reference or a verified PayPal Sandbox capture ID. The app displays the receipt number returned by the server.
 
 If the connection drops, retry with the same details before reloading the app. The app remembers the pending request in memory so the server can return the original receipt. Restarting the app clears the cart and pending request. Saved orders stay in the local database.
 
@@ -224,7 +230,7 @@ Each folder has a specific job.
 | frontend/mobile/src/data/ | Sample menu items |
 | frontend/mobile/src/theme/ | Colours, spacing and text styles |
 | frontend/mobile/src/services/ | Requests to the hosted or local server |
-| backend/ | Accounts, menu, orders, reports and SQLite database |
+| backend/ | Accounts, menu, orders, reports and database |
 | frontend/mobile/src/utils/ | Small calculations such as order totals |
 | frontend/mobile/assets/ | Local pictures and icons |
 | admin/ | Separate staff dashboard |
