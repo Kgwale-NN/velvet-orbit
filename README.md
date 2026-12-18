@@ -2,7 +2,7 @@
 
 **Task 5 · React Native restaurant app**
 
-[Download the Android APK (74.8 MB)](https://github.com/Kgwale-NN/velvet-orbit/releases/download/demo-50231787123/VelvetOrbit.apk) · [Release and checksum](https://github.com/Kgwale-NN/velvet-orbit/releases/tag/demo-50231787123) · [Staff dashboard](https://velvet-orbit-api.onrender.com/admin)
+[Download the Android APK (74.8 MB)](https://github.com/Kgwale-NN/velvet-orbit/releases/download/demo-50293597293/VelvetOrbit.apk) · [Release and checksum](https://github.com/Kgwale-NN/velvet-orbit/releases/tag/demo-50293597293) · [Staff dashboard](https://velvet-orbit-api.onrender.com/admin)
 
 Browse a menu, customise a meal, place a demo order and follow its delivery. Restaurant staff can manage the menu and review sales in a separate browser dashboard.
 
@@ -181,8 +181,9 @@ Photos are included under the [Unsplash License](https://unsplash.com/license). 
 ## Try the cart
 
 1. Add two burgers with extra cheddar and one plain burger. Tap **Cart**. The two entries should total R309.
-2. Tap **Edit meal** on the plain burger. Add bacon, then tap the top-left back arrow to return to the cart. The total should still be R309. Repeat and choose **Save changes** to see R327.
-3. Change the quantity, remove a meal or tap **Clear cart**. You can cancel before clearing everything.
+2. Tap **Edit** on the plain burger. Add bacon, then tap the top-left back arrow to return to the cart. The total should still be R309. Repeat and choose **Save changes** to see R327.
+3. Tap the trash icon, then **Undo** within seven seconds. The meal should return with its original options. Tap **Clear** to try the confirmation prompt.
+4. Tap the shopping bag to add more meals, or use the black checkout button below the total.
 
 [CartScreen.tsx](frontend/mobile/src/screens/CartScreen.tsx) shows one [CartItem](frontend/mobile/src/components/CartItem.tsx) for each entry. Each entry has a unique ID so two burgers can have different toppings. [cart.ts](frontend/mobile/src/utils/cart.ts) uses that ID to update or remove only the entry you chose.
 

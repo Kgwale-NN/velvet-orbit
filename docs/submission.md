@@ -4,7 +4,7 @@
 
 ## Submission links
 
-- [Download Velvet Orbit for Android (APK, 74.8 MB)](https://github.com/Kgwale-NN/velvet-orbit/releases/download/demo-50231787123/VelvetOrbit.apk) · [Build and checksum](https://github.com/Kgwale-NN/velvet-orbit/releases/tag/demo-50231787123)
+- [Download Velvet Orbit for Android (APK, 74.8 MB)](https://github.com/Kgwale-NN/velvet-orbit/releases/download/demo-50293597293/VelvetOrbit.apk) · [Build and checksum](https://github.com/Kgwale-NN/velvet-orbit/releases/tag/demo-50293597293)
 - [Public repository and setup instructions](https://github.com/Kgwale-NN/velvet-orbit)
 - [Design and navigation](https://github.com/Kgwale-NN/velvet-orbit/blob/main/docs/design.md)
 - [Section-by-section plan](plan.md)
@@ -19,7 +19,7 @@ The app uses the Render demo by default. Data can reset when the free service re
 Use the Android demo with an internet connection, or follow the [Expo setup instructions](../README.md) on iPhone. Allow up to a minute for the hosted menu to wake up. The example uses the original menu prices.
 
 1. **Guest browsing.** Filter the menu by Mains, open the R95 burger and choose a side. Add R12 cheddar, remove lettuce, leave the drink at No drink and select two burgers. The button should show R214.
-2. **Cart.** Add a R35 iced latte. Check the R249 total. Edit the burger, cancel and check that the total stays R249. Try changing quantity, removing one item and cancelling the clear-cart prompt.
+2. **Cart.** Add a R35 iced latte. Check the R249 total. Edit the burger, cancel and check that the total stays R249. Change a quantity and check the total. Remove a meal with the trash icon and tap **Undo** within seven seconds. Check the toppings and total are restored. Tap **Clear** and cancel.
 3. **Accounts.** Start checkout as a guest. Register with a demo email and password, contact details and test card. Check the meals remain. Open **Settings**, tap your name and edit the saved address. Choose the Pearl theme, enable notifications, log out and sign back in to check the saved preferences.
 4. **Checkout.** Use another address and switch cards. Place the demo order. Note the receipt number and check the cart clears. Reopen the profile and check the original saved address.
 5. **Staff tools.** Use the privately supplied staff account on Render or grant a local account access using the README. Change the restaurant hours and the price of a dish. Pull down on the phone menu to see the changes. Add a dish, mark it sold out and delete the test dish.
