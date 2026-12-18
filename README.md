@@ -8,7 +8,14 @@ Browse a menu, customise a meal, place a demo order and follow its delivery. Res
 
 [Design and navigation](docs/design.md) · [Build plan](docs/plan.md) · [Assessment walkthrough](docs/submission.md)
 
-![Velvet Orbit menu, meal customisation and checkout sketches](docs/design.svg)
+## Android app preview
+
+<p align="center">
+  <a href="docs/screenshots/welcome.png"><img src="docs/screenshots/welcome.png" width="24%" alt="Velvet Orbit welcome screen with Browse the menu and Log in buttons"></a>
+  <a href="docs/screenshots/menu.png"><img src="docs/screenshots/menu.png" width="24%" alt="Menu with the featured smoky beef burger and category filters"></a>
+  <a href="docs/screenshots/meal.png"><img src="docs/screenshots/meal.png" width="24%" alt="Burger details with quantity controls and the Add to cart button"></a>
+  <a href="docs/screenshots/cart.png"><img src="docs/screenshots/cart.png" width="24%" alt="Guest cart with the R95 burger and a prompt to sign in for checkout"></a>
+</p>
 
 ## Assessment links
 
