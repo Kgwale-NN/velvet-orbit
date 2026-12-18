@@ -7,7 +7,7 @@ if (!['grant', 'revoke'].includes(action) || !email) {
   process.exit(1);
 }
 
-const db = openDatabase(fileURLToPath(new URL('../velvet.sqlite', import.meta.url)));
+const db = await openDatabase(fileURLToPath(new URL('../velvet.sqlite', import.meta.url)));
 const user = db.prepare('SELECT uid FROM users WHERE email = ?').get(email.trim().toLowerCase());
 if (typeof user?.uid !== 'string') {
   console.error('Register that account in the app first.');

@@ -4,7 +4,7 @@ import { openDatabase } from '../src/database/database.ts';
 import { setupAdmin } from '../src/services/setupAdmin.ts';
 
 test('staff setup verifies existing accounts and runs safely on restart', async t => {
-  const db = openDatabase(':memory:');
+  const db = await openDatabase(':memory:');
   t.after(() => db.close());
   const email = 'staff@example.com';
   await setupAdmin(db, email, 'test-password');

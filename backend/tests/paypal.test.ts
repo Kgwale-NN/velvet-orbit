@@ -5,7 +5,7 @@ import { placeOrder } from '../src/services/orders.ts';
 import { getOrders } from '../src/services/history.ts';
 
 test('PayPal saves an order only after the matching USD capture, including retries', async t => {
-  const db = openDatabase(':memory:');
+  const db = await openDatabase(':memory:');
   t.after(() => db.close());
   db.exec("INSERT INTO users VALUES ('buyer','test@example.com','a','b','A','B','0123456789','Here','test-visa')");
   process.env.PAYPAL_CLIENT_ID = 'mock';
@@ -47,7 +47,7 @@ test('PayPal saves an order only after the matching USD capture, including retri
   amount = '2.40';
   const paid = await placeOrder(db, 'buyer', confirm);
   assert.ok('order' in paid && paid.order?.paymentReference === 'CAPTURE123');
-  assert.equal(getOrders(db)[0].paymentReference, 'CAPTURE123');
+  assert.equal((await getOrders(db))[0].paymentReference, 'CAPTURE123');
   assert.deepEqual(await placeOrder(db, 'buyer', confirm), paid);
   assert.equal(captures, 2);
   assert.equal(db.prepare('SELECT COUNT(*) AS count FROM orders').get()?.count, 1);

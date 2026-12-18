@@ -7,7 +7,7 @@ import { sendRequest } from '../../frontend/mobile/src/services/http.ts';
 import type { Dish, Session, User } from '../../frontend/mobile/src/types/models.ts';
 
 test('the mobile HTTP client can browse, register, read a profile and sign out', async t => {
-  const db = openDatabase(':memory:');
+  const db = await openDatabase(':memory:');
   const server = createApi(db);
   t.after(() => {
     server.close();

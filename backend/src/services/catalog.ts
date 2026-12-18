@@ -1,10 +1,10 @@
-import type { DatabaseSync } from 'node:sqlite';
+import type { Database } from '../database/postgres.ts';
 import type { Dish } from '../../../frontend/mobile/src/types/models.ts';
 import { randomUUID } from 'node:crypto';
 import { menuItems } from '../../../frontend/mobile/src/data/menuItems.ts';
 
-export function setupCatalog(db: DatabaseSync) {
-  db.exec(`
+export async function setupCatalog(db: Database, postgres: boolean) {
+  await db.exec(`
     CREATE TABLE IF NOT EXISTS admins (uid TEXT PRIMARY KEY REFERENCES users(uid));
     CREATE TABLE IF NOT EXISTS restaurant (
       id INTEGER PRIMARY KEY, name TEXT, address TEXT, phone TEXT, hours TEXT
@@ -12,29 +12,30 @@ export function setupCatalog(db: DatabaseSync) {
     CREATE TABLE IF NOT EXISTS dishes (
       id TEXT PRIMARY KEY, name TEXT, category TEXT, description TEXT,
       price INTEGER, photo TEXT, preset TEXT, available INTEGER
+      ${postgres ? ", rowid SERIAL" : ""}
     );
   `);
 
   // Seed only on first use. An admin may deliberately empty the menu.
-  if (db.prepare('SELECT id FROM restaurant').get()) return;
-  db.exec('BEGIN');
+  if (await db.prepare('SELECT id FROM restaurant').get()) return;
+  await db.exec('BEGIN');
   try {
-    db.prepare('INSERT INTO restaurant VALUES (1, ?, ?, ?, ?)').run('Velvet Orbit', '', '', '');
-    const insert = db.prepare('INSERT INTO dishes VALUES (?, ?, ?, ?, ?, ?, ?, 1)');
+    await db.prepare('INSERT INTO restaurant VALUES (1, ?, ?, ?, ?)').run('Velvet Orbit', '', '', '');
+    const insert = db.prepare('INSERT INTO dishes (id, name, category, description, price, photo, preset, available) VALUES (?, ?, ?, ?, ?, ?, ?, 1)');
     for (const item of menuItems) {
-      insert.run(item.id, item.name, item.category, item.description, item.price, item.id, item.id);
+      await insert.run(item.id, item.name, item.category, item.description, item.price, item.id, item.id);
     }
-    db.exec('COMMIT');
+    await db.exec('COMMIT');
   } catch (error) {
-    db.exec('ROLLBACK');
+    await db.exec('ROLLBACK');
     throw error;
   }
 }
 
-export function getCatalog(db: DatabaseSync, admin = false) {
-  const restaurant = db.prepare('SELECT name, address, phone, hours FROM restaurant').get();
+export async function getCatalog(db: Database, admin = false) {
+  const restaurant = await db.prepare('SELECT name, address, phone, hours FROM restaurant').get();
   type DishRow = Pick<Dish, 'id' | 'name' | 'description' | 'price' | 'category'> & { photo: string } & { preset: string; available: number };
-  const rows = db.prepare('SELECT * FROM dishes ORDER BY rowid').all() as DishRow[];
+  const rows = await db.prepare('SELECT id, name, category, description, price, photo, preset, available FROM dishes ORDER BY rowid').all() as DishRow[];
   const items = rows.filter(row => admin || row.available).map(row => {
     // A preset supplies the sides, drinks, extras and removable ingredients.
     const preset = menuItems.find(item => item.id === row.preset);
@@ -48,7 +49,7 @@ function validText(value: unknown, limit: number): value is string {
   return typeof value === 'string' && value.trim().length > 0 && value.length <= limit;
 }
 
-export function changeCatalog(db: DatabaseSync, route: string, form: Record<string, unknown>) {
+export async function changeCatalog(db: Database, route: string, form: Record<string, unknown>) {
   if (!form || typeof form !== 'object') return { error: 'Complete the form.' };
   const { id, name, address, phone, hours, category, description, price, photo, preset, available } = form;
 
@@ -57,10 +58,10 @@ export function changeCatalog(db: DatabaseSync, route: string, form: Record<stri
         typeof phone !== 'string' || !/^\+?[0-9]{9,15}$/.test(phone.replace(/[ ()-]/g, ''))) {
       return { error: 'Enter the restaurant name, address, hours and a valid phone number.' };
     }
-    db.prepare('UPDATE restaurant SET name = ?, address = ?, phone = ?, hours = ? WHERE id = 1')
+    await db.prepare('UPDATE restaurant SET name = ?, address = ?, phone = ?, hours = ? WHERE id = 1')
       .run(name.trim(), address.trim(), phone.trim(), hours.trim());
   } else if (route === 'POST /admin/delete') {
-    if (!validText(id, 64) || !db.prepare('DELETE FROM dishes WHERE id = ?').run(id).changes) {
+    if (!validText(id, 64) || !(await db.prepare('DELETE FROM dishes WHERE id = ?').run(id)).changes) {
       return { error: 'Dish not found.' };
     }
   } else if (route === 'POST /admin/dish') {
@@ -73,11 +74,11 @@ export function changeCatalog(db: DatabaseSync, route: string, form: Record<stri
     }
     const values = [name.trim(), category.trim(), description.trim(), price, photo, preset, Number(available)];
     if (id === '') {
-      db.prepare('INSERT INTO dishes VALUES (?, ?, ?, ?, ?, ?, ?, ?)').run(randomUUID(), ...values);
+      await db.prepare('INSERT INTO dishes (id, name, category, description, price, photo, preset, available) VALUES (?, ?, ?, ?, ?, ?, ?, ?)').run(randomUUID(), ...values);
     } else {
       const update = db.prepare(`UPDATE dishes SET name = ?, category = ?, description = ?,
         price = ?, photo = ?, preset = ?, available = ? WHERE id = ?`);
-      if (!validText(id, 64) || !update.run(...values, id).changes) return { error: 'Dish not found.' };
+      if (!validText(id, 64) || !(await update.run(...values, id)).changes) return { error: 'Dish not found.' };
     }
   } else {
     return { error: 'Unknown admin action.' };

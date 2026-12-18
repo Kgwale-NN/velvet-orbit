@@ -14,7 +14,7 @@ type TestResponse = {
   token: string;
   user: User & { passwordHash?: string; password?: string; salt?: string };
   order: Receipt;
-  orders: ReturnType<typeof getOrders>;
+  orders: Awaited<ReturnType<typeof getOrders>>;
   summary: ReturnType<typeof summarise>;
   items: Dish[];
   restaurant: Restaurant;
@@ -26,7 +26,7 @@ const customer = {
 };
 
 async function start(file: string) {
-  const db = openDatabase(file);
+  const db = await openDatabase(file);
   const server = createApi(db);
   server.listen(0, '127.0.0.1');
   await once(server, 'listening');
@@ -296,7 +296,7 @@ test('customers see their own receipts and only admins can change order status',
   assert.equal(report.summary.sales, 293);
   assert.equal(report.summary.popular[0].quantity, 2);
   assert.equal(report.orders[0].number, 'VO-00001');
-  assert.match(report.orders[0].paymentReference, /^TEST-/);
+  assert.match(report.orders[0].paymentReference ?? '', /^TEST-/);
   const update = (data: object) => api.request('admin/status', data, other.token);
   assert.equal((await update({ ...change, status: 'Delivered' })).status, 400);
   assert.equal((await update(change)).status, 'Preparing');

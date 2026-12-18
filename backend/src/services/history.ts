@@ -1,4 +1,4 @@
-import type { DatabaseSync } from 'node:sqlite';
+import type { Database } from '../database/postgres.ts';
 
 type SalesOrder = {
   createdAt: string;
@@ -19,11 +19,11 @@ const nextSteps: Record<string, string[]> = {
   Cancelled: [],
 };
 
-export function getOrders(db: DatabaseSync, uid?: string) {
-  const fields = 'id, createdAt, customer, address, meals, total, paymentStatus, status';
+export async function getOrders(db: Database, uid?: string) {
+  const fields = 'id, "createdAt", customer, address, meals, total, "paymentStatus", status';
   const rows = uid
-    ? db.prepare(`SELECT ${fields} FROM orders WHERE uid = ? ORDER BY id DESC`).all(uid)
-    : db.prepare(`SELECT ${fields}, paymentReference FROM orders ORDER BY id DESC`).all();
+    ? await db.prepare(`SELECT ${fields} FROM orders WHERE uid = ? ORDER BY id DESC`).all(uid)
+    : await db.prepare(`SELECT ${fields}, "paymentReference" FROM orders ORDER BY id DESC`).all();
 
   return (rows as HistoryRow[]).map(row => ({
     ...row,
@@ -34,15 +34,17 @@ export function getOrders(db: DatabaseSync, uid?: string) {
   }));
 }
 
-export function changeStatus(db: DatabaseSync, form: Record<string, unknown>) {
+export async function changeStatus(db: Database, form: Record<string, unknown>) {
   if (typeof form?.id !== 'number' || !Number.isSafeInteger(form.id)) return { error: 'Select an order.' };
-  const order = db.prepare('SELECT status FROM orders WHERE id = ?').get(form.id);
+  const order = await db.prepare('SELECT status FROM orders WHERE id = ?').get(form.id);
   if (!order) return { error: 'Order not found.' };
   if (typeof order.status !== 'string' || typeof form.status !== 'string' ||
       order.status !== form.previous || !nextSteps[order.status].includes(form.status)) {
     return { error: 'Cannot make that change. Refresh the orders and check the current status.' };
   }
-  db.prepare('UPDATE orders SET status = ? WHERE id = ?').run(form.status, form.id);
+  const updated = await db.prepare('UPDATE orders SET status = ? WHERE id = ? AND status = ?')
+    .run(form.status, form.id, form.previous);
+  if (!updated.changes) return { error: 'Refresh the orders and check the current status.' };
   return { status: form.status };
 }
 

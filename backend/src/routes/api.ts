@@ -1,4 +1,4 @@
-import type { DatabaseSync } from 'node:sqlite';
+import type { Database } from '../database/postgres.ts';
 import type { AccountForm, User } from '../../../frontend/mobile/src/types/models.ts';
 import { createServer } from 'node:http';
 import { randomBytes } from 'node:crypto';
@@ -18,7 +18,7 @@ function readForm(body: string): AccountForm {
   return form;
 }
 
-export function createApi(db: DatabaseSync) {
+export function createApi(db: Database) {
   // Each signed-in app gets a temporary key. Restarting the server ends all sessions.
   const sessions = new Map<string, { uid: string; expires: number }>();
 
@@ -40,7 +40,7 @@ export function createApi(db: DatabaseSync) {
           <h1>velvetorbit</h1><p>${cancelled ? 'Payment cancelled. Return to your cart.' : 'Return to Velvet Orbit and tap Confirm payment to finish your order.'}</p></body>`);
         return;
       }
-      if (route === 'GET /menu') return send(200, getCatalog(db));
+      if (route === 'GET /menu') return send(200, await getCatalog(db));
       const adminRoute = request.url.startsWith('/admin/');
       let body = '';
       if (request.method === 'POST' && (adminRoute || ['/register', '/login', '/me', '/orders'].includes(request.url))) {
@@ -72,22 +72,22 @@ export function createApi(db: DatabaseSync) {
         return send(401, { error: 'Please sign in again.' });
       }
       if (adminRoute) {
-        const admin = db.prepare('SELECT uid FROM admins WHERE uid = ?').get(session.uid);
+        const admin = await db.prepare('SELECT uid FROM admins WHERE uid = ?').get(session.uid);
         if (!admin) return send(403, { error: 'This account does not have admin access.' });
-        if (route === 'GET /admin/catalog') return send(200, getCatalog(db, true));
+        if (route === 'GET /admin/catalog') return send(200, await getCatalog(db, true));
         if (route === 'GET /admin/orders') {
-          const orders = getOrders(db);
+          const orders = await getOrders(db);
           return send(200, { orders, summary: summarise(orders) });
         }
         const form = body ? JSON.parse(body) : {};
         if (route === 'POST /admin/status') {
-          const result = changeStatus(db, form);
+          const result = await changeStatus(db, form);
           return send('error' in result ? 400 : 200, result);
         }
-        const result = changeCatalog(db, route, form);
+        const result = await changeCatalog(db, route, form);
         return send('error' in result ? 400 : 200, result);
       }
-      if (route === 'GET /orders') return send(200, { orders: getOrders(db, session.uid) });
+      if (route === 'GET /orders') return send(200, { orders: await getOrders(db, session.uid) });
       if (route === 'POST /orders') {
         const result = await placeOrder(db, session.uid, JSON.parse(body));
         return send('error' in result ? 400 : 200, result);
@@ -97,12 +97,12 @@ export function createApi(db: DatabaseSync) {
         return send(200, { signedOut: true });
       }
       if (route === 'GET /me') {
-        const user = db.prepare('SELECT * FROM users WHERE uid = ?').get(session.uid);
+        const user = await db.prepare('SELECT * FROM users WHERE uid = ?').get(session.uid);
         return send(200, { user: publicProfile(user as User) });
       }
       if (route === 'POST /me') {
         // Only the signed-in session decides which account is updated.
-        const result = updateProfile(db, session.uid, readForm(body));
+        const result = await updateProfile(db, session.uid, readForm(body));
         return send('error' in result ? 400 : 200, result);
       }
       send(404, { error: 'Page not found.' });

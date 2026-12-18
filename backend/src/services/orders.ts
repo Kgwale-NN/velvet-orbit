@@ -1,5 +1,5 @@
 import { paypalCheckout } from './paypal.ts';
-import type { DatabaseSync } from 'node:sqlite';
+import type { Database } from '../database/postgres.ts';
 import type { Choice, Dish, Receipt } from '../../../frontend/mobile/src/types/models.ts';
 import { createHash, randomUUID } from 'node:crypto';
 import { getCatalog } from './catalog.ts';
@@ -53,7 +53,7 @@ function receipt(row: OrderRow) {
   };
 }
 
-export async function placeOrder(db: DatabaseSync, uid: string, order: Record<string, unknown>) {
+export async function placeOrder(db: Database, uid: string, order: Record<string, unknown>) {
   if (typeof order?.requestId !== 'string' || !/^[a-zA-Z0-9-]{8,100}$/.test(order.requestId)) {
     return { error: 'Missing order reference. Reopen checkout.' };
   }
@@ -61,8 +61,8 @@ export async function placeOrder(db: DatabaseSync, uid: string, order: Record<st
   // If a response was lost, a retry should return the original receipt.
   const { paypalId, ...details } = order;
   const requestHash = createHash('sha256').update(JSON.stringify(details)).digest('hex');
-  const findOrder = db.prepare('SELECT * FROM orders WHERE uid = ? AND requestId = ?');
-  const previous = findOrder.get(uid, order.requestId) as OrderRow | undefined;
+  const findOrder = db.prepare('SELECT * FROM orders WHERE uid = ? AND "requestId" = ?');
+  const previous = await findOrder.get(uid, order.requestId) as OrderRow | undefined;
   if (previous) {
     if (previous.requestHash !== requestHash) {
       return { error: 'This order was already saved with different details.' };
@@ -79,7 +79,7 @@ export async function placeOrder(db: DatabaseSync, uid: string, order: Record<st
   if (!Array.isArray(order.meals) || !order.meals.length) {
     return { error: 'Your cart is empty.' };
   }
-  const { items } = getCatalog(db);
+  const { items } = await getCatalog(db);
   const meals = order.meals.map(line => prepareMeal(line, items));
   if (!meals.every(meal => meal !== null)) return { error: 'A meal or option is unavailable. Remove it and refresh the menu.' };
   const total = getCartTotal(meals);
@@ -87,7 +87,7 @@ export async function placeOrder(db: DatabaseSync, uid: string, order: Record<st
     return { error: 'Prices changed. Refresh the menu and add the updated meals again.' };
   }
 
-  const customer = db.prepare('SELECT name, surname, email, phone FROM users WHERE uid = ?').get(uid);
+  const customer = await db.prepare('SELECT name, surname, email, phone FROM users WHERE uid = ?').get(uid);
   let paymentReference = 'TEST-' + randomUUID();
   let paymentStatus = 'Simulated';
   if (order.cardId === 'paypal') {
@@ -96,18 +96,20 @@ export async function placeOrder(db: DatabaseSync, uid: string, order: Record<st
       if (!result.reference) return result;
       paymentReference = result.reference;
       paymentStatus = 'PayPal Sandbox';
-      const saved = findOrder.get(uid, order.requestId) as OrderRow | undefined;
+      const saved = await findOrder.get(uid, order.requestId) as OrderRow | undefined;
       if (saved) return saved.requestHash === requestHash ? { order: receipt(saved) } : { error: 'Order reference already used.' };
     } catch {
       return { error: 'Cannot verify PayPal. Retry this same order.' };
     }
   }
-  db.prepare(`
-    INSERT INTO orders (uid, requestId, requestHash, customer, address, meals, total,
-      cardId, paymentReference, paymentStatus, status, createdAt)
+  await db.prepare(`
+    INSERT INTO orders (uid, "requestId", "requestHash", customer, address, meals, total,
+      "cardId", "paymentReference", "paymentStatus", status, "createdAt")
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'Received', ?)
+    ON CONFLICT(uid, "requestId") DO NOTHING
   `).run(uid, order.requestId, requestHash, JSON.stringify(customer), order.address.trim(),
     JSON.stringify(meals), total, order.cardId, paymentReference, paymentStatus, new Date().toISOString());
 
-  return { order: receipt(findOrder.get(uid, order.requestId) as OrderRow) };
+  const saved = await findOrder.get(uid, order.requestId) as OrderRow;
+  return saved.requestHash === requestHash ? { order: receipt(saved) } : { error: 'Order reference already used.' };
 }
