@@ -9,7 +9,9 @@
 - [Section-by-section plan](plan.md)
 - [Mobile source](../frontend/mobile/) · [Admin source](../frontend/admin/) · [Server source](../backend/)
 
-The apps run locally. The repository contains the source and instructions. No account, database or shared password is bundled. Use fictional contact details and demo cards only.
+[Staff dashboard](https://velvet-orbit-api.onrender.com/admin) · [Hosted menu](https://velvet-orbit-api.onrender.com/menu) · [Design and wireframes](figma/)
+
+The app uses the Render demo by default. Data can reset when the free service restarts. The repository contains the source and instructions. No account, database or shared password is bundled. Use fictional contact details and demo cards only.
 
 ## Demonstration
 
@@ -19,7 +21,7 @@ Start with the [setup instructions](../README.md). Use a fresh database or the o
 2. **Cart.** Add a R35 iced latte. Check the R249 total. Edit the burger, cancel and check that the total stays R249. Try changing quantity, removing one item and cancelling the clear-cart prompt.
 3. **Accounts.** Start checkout as a guest. Register with a demo email and password, contact details and test card. Check the meals remain. Sign out, sign back in and edit the saved address in My profile.
 4. **Checkout.** Use another address and switch cards. Place the demo order. Note the receipt number and check the cart clears. Reopen the profile and check the original saved address.
-5. **Staff tools.** Grant a separate test account admin access using the README. Change the restaurant hours and the price of a dish. Pull down on the phone menu to see the changes. Add a dish, mark it sold out and delete the test dish.
+5. **Staff tools.** Use the privately supplied staff account on Render or grant a local account access using the README. Change the restaurant hours and the price of a dish. Pull down on the phone menu to see the changes. Add a dish, mark it sold out and delete the test dish.
 6. **Order tracking.** Open Orders & sales. Find the receipt and check its original total. Move it through Preparing, Out for delivery and Delivered. Refresh My orders in the buyer account after each step. The staff account's personal order history should not include the buyer's order.
 
 ## Account inputs

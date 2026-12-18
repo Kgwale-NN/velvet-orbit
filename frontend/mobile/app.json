@@ -3,6 +3,10 @@
     "name": "Velvet Orbit",
     "slug": "velvet-orbit",
     "version": "1.0.0",
-    "userInterfaceStyle": "light"
+    "userInterfaceStyle": "light",
+    "android": {
+      "package": "com.kgwalenn.velvetorbit",
+      "versionCode": 1
+    }
   }
 }

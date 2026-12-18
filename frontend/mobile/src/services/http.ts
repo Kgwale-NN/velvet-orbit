@@ -9,7 +9,8 @@ export async function sendRequest<T extends object>(
   const headers: Record<string, string> = { 'Content-Type': 'application/json' };
   if (token) headers.Authorization = `Bearer ${token}`;
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 15000);
+  // The free demo server needs time to wake up after inactivity.
+  const timer = setTimeout(() => controller.abort(), 90000);
   try {
     const response = await fetch(api + path, {
       method: form ? 'POST' : 'GET',

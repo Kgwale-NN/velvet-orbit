@@ -8,6 +8,20 @@ Browse a menu, customise a meal, place a demo order and follow its delivery. Res
 
 ![Velvet Orbit menu, meal customisation and checkout sketches](docs/design.svg)
 
+## Assessment links
+
+- [Staff dashboard](https://velvet-orbit-api.onrender.com/admin) · [Public menu API](https://velvet-orbit-api.onrender.com/menu)
+- [Design files and prototype screens](docs/figma/) · [Wireframes](docs/figma/07-Wireframes.svg) · [User flow](docs/figma/05-User-flow.svg)
+- [Demo steps and assessment checklist](docs/submission.md)
+
+The Android app connects to Render by default. The free demo can take a minute to wake up. Accounts and orders are stored in SQLite and can reset when the service restarts. Use fictional details. Staff credentials are supplied privately.
+
+### Payment options
+
+Select a test card to simulate an order. To try PayPal, select **PayPal Sandbox**, approve with a sandbox buyer account in the browser, return to the app and tap **Confirm payment**. The app displays the test value in USD at a fixed R20 per USD. No live payments are taken. The server checks the order and captured payment before issuing a receipt.
+
+Set `PAYPAL_CLIENT_ID` and `PAYPAL_CLIENT_SECRET` on the server for sandbox checkout. Render supplies the public return URL. Other hosts need `PUBLIC_URL`. Staff setup reads `ADMIN_EMAIL` and `ADMIN_PASSWORD` from the server environment. Keep all credentials out of the mobile app and Git.
+
 ## Project folders
 
 - [frontend/mobile](frontend/mobile/) contains the React Native app. Start with [App.tsx](frontend/mobile/App.tsx). Files ending in `.tsx` draw the screen. Files ending in `.ts` handle data and calculations.
@@ -54,7 +68,7 @@ Run `node --test backend/tests/connection.test.ts` to check the mobile client ag
 
 ## Run the mobile app
 
-In a terminal at the project root, start the local server and leave it running.
+For the hosted demo, start Expo in frontend/mobile. For a local backend instead, start a terminal at the project root and leave the server running.
 
 ```sh
 node backend/src/server.ts
@@ -70,7 +84,7 @@ npm run typecheck:admin
 npm start
 ```
 
-Use an Android emulator or iOS simulator on the same computer. For a physical phone, follow the steps below first.
+To use the local server, set EXPO_PUBLIC_API_URL in frontend/mobile/.env.local before starting Expo. Use http://10.0.2.2:4000 on the Android emulator or http://127.0.0.1:4000 on the iOS simulator. For a physical phone, follow the steps below.
 
 ### Testing on a phone
 
@@ -79,7 +93,7 @@ Use only made-up information and a unique demo password. This local development 
 1. Connect the phone and computer to the same private Wi-Fi. Run `ipconfig` in PowerShell and find the Wi-Fi IPv4 address.
 2. Stop the server with Ctrl+C. Replace the example address in `$env:HOST = "192.168.1.20"` with your computer's address and run that command in PowerShell. Run `node backend/src/server.ts` again in that terminal.
 3. Create `frontend/mobile/.env.local` with the line `EXPO_PUBLIC_API_URL=http://192.168.1.20:4000` using the same address. Restart Expo and scan the QR code with a compatible Expo Go app.
-4. Stop the development server after testing. Remove the local URL override when switching back to the emulator.
+4. Stop the development server after testing. Remove the local URL override when switching back to Render.
 
 ## Open the admin dashboard
 

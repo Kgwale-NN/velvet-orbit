@@ -32,7 +32,7 @@ type Props = {
 export default function CheckoutScreen({ cart, user, token, pendingOrder, onClose, onExpired, onPlaced, onDone }: Props) {
   // Keep delivery choices for this order separate from the saved profile.
   const [address, setAddress] = useState(user.address);
-  const [card, setCard] = useState(paymentOptions[0]);
+  const [card, setCard] = useState(paymentOptions.find(option => option.id === user.cardId) ?? paymentOptions[0]);
   const [approval, setApproval] = useState<{ id: string; url: string; details: string } | null>(null);
   const isPayPal = card.id === 'paypal';
   const [busy, setBusy] = useState(false);
