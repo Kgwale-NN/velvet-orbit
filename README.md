@@ -2,6 +2,8 @@
 
 **Task 5 · React Native restaurant app**
 
+[Download the Android APK (74.8 MB)](https://github.com/Kgwale-NN/velvet-orbit/releases/download/demo-50225809386/VelvetOrbit.apk) · [Release and checksum](https://github.com/Kgwale-NN/velvet-orbit/releases/tag/demo-50225809386) · [Staff dashboard](https://velvet-orbit-api.onrender.com/admin)
+
 Browse a menu, customise a meal, place a demo order and follow its delivery. Restaurant staff can manage the menu and review sales in a separate browser dashboard.
 
 [Design and navigation](docs/design.md) · [Build plan](docs/plan.md) · [Assessment walkthrough](docs/submission.md)
@@ -51,8 +53,8 @@ npm.cmd --prefix backend test
 
 ## Before you start
 
-- The mobile app uses Expo and TypeScript. The browser dashboard and mobile app share a local Node.js server and SQLite database.
-- Use made-up details and a unique test password. Payments are simulated. No money moves or food is dispatched.
+- The mobile app uses Expo and TypeScript. Both apps share a Node.js server and SQLite database on Render or on your computer.
+- Use made-up details and a unique test password. Test cards and PayPal Sandbox use no real money. No food is dispatched.
 - Install Node.js 24 with npm. Download the repository or run the following commands in a terminal.
 
 ```sh
@@ -122,7 +124,7 @@ The server calculates the report in [history.ts](backend/src/services/history.ts
 
 Add a burger, tap **Cart**, then **Sign in to check out** and **Sign up**. Enter your name, surname, contact number, delivery address, email and a password of at least eight characters. Choose a test card and tap **Sign up**. The same burger should be there when you return. Go back to the menu, sign out and sign in again with the same email and password.
 
-- [AuthScreen.tsx](frontend/mobile/src/screens/AuthScreen.tsx) switches between login and [single-page sign-up](frontend/mobile/src/components/SignUpForm.tsx). [auth.ts](frontend/mobile/src/services/auth.ts) sends the form to the local server.
+- [AuthScreen.tsx](frontend/mobile/src/screens/AuthScreen.tsx) switches between login and [single-page sign-up](frontend/mobile/src/components/SignUpForm.tsx). [auth.ts](frontend/mobile/src/services/auth.ts) sends the form to the configured server.
 - [accounts.ts](backend/src/services/accounts.ts) assigns a unique user ID and stores a salted password hash. The test card is saved as a label ID. Never enter real payment information.
 - [api.ts](backend/src/routes/api.ts) issues a temporary session token. Signing out invalidates it on the server. Restarting the server or waiting an hour ends the session. Reloading the app forgets the token.
 - Accounts stay in `backend/velvet.sqlite`, which Git ignores. A different computer will have its own database.
@@ -195,7 +197,7 @@ Run `node --test frontend/mobile/tests/cart.test.ts frontend/mobile/tests/regist
 
 1. [The mobile order service](frontend/mobile/src/services/orders.ts) sends the meal IDs, quantities, choices, address, test card ID and displayed total.
 2. [The server](backend/src/services/orders.ts) gets the customer ID from the session. It checks the choices against [the current menu](backend/src/services/catalog.ts) and recalculates the price.
-3. SQLite saves the order with its customer details, time, status and simulated payment reference. The app displays the receipt number returned by the server.
+3. SQLite saves the order with its customer details, time, status and either a simulated card reference or a verified PayPal Sandbox capture ID. The app displays the receipt number returned by the server.
 
 If the connection drops, retry with the same details before reloading the app. The app remembers the pending request in memory so the server can return the original receipt. Restarting the app clears the cart and pending request. Saved orders stay in the local database.
 
@@ -216,7 +218,7 @@ Each folder has a specific job.
 | frontend/mobile/src/components/ | Reusable pieces such as buttons and food cards |
 | frontend/mobile/src/data/ | Sample menu items |
 | frontend/mobile/src/theme/ | Colours, spacing and text styles |
-| frontend/mobile/src/services/ | Requests to the local server |
+| frontend/mobile/src/services/ | Requests to the hosted or local server |
 | backend/ | Accounts, menu, orders, reports and SQLite database |
 | frontend/mobile/src/utils/ | Small calculations such as order totals |
 | frontend/mobile/assets/ | Local pictures and icons |

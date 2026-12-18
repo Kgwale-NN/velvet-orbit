@@ -4,6 +4,7 @@
 
 ## Submission links
 
+- [Download Velvet Orbit for Android (APK, 74.8 MB)](https://github.com/Kgwale-NN/velvet-orbit/releases/download/demo-50225809386/VelvetOrbit.apk) · [Build and checksum](https://github.com/Kgwale-NN/velvet-orbit/releases/tag/demo-50225809386)
 - [Public repository and setup instructions](https://github.com/Kgwale-NN/velvet-orbit)
 - [Design and navigation](https://github.com/Kgwale-NN/velvet-orbit/blob/main/docs/design.md)
 - [Section-by-section plan](plan.md)
@@ -15,7 +16,7 @@ The app uses the Render demo by default. Data can reset when the free service re
 
 ## Demonstration
 
-Start with the [setup instructions](../README.md). Use a fresh database or the original menu prices for the example below.
+Use the Android demo with an internet connection, or follow the [Expo setup instructions](../README.md) on iPhone. Allow up to a minute for the hosted menu to wake up. The example uses the original menu prices.
 
 1. **Guest browsing.** Filter the menu by Mains, open the R95 burger and choose a side. Add R12 cheddar, remove lettuce, leave the drink at No drink and select two burgers. The button should show R214.
 2. **Cart.** Add a R35 iced latte. Check the R249 total. Edit the burger, cancel and check that the total stays R249. Try changing quantity, removing one item and cancelling the clear-cart prompt.
@@ -46,6 +47,7 @@ Sign out and sign back in with just the email and password. Open My profile to c
 | Customisation, extras and quantity | [Item editor](../frontend/mobile/src/screens/ItemScreen.tsx), [pricing](../frontend/mobile/src/utils/pricing.ts) |
 | View, edit, remove and clear meals | [Cart](../frontend/mobile/src/screens/CartScreen.tsx) |
 | Checkout and orders linked to a customer ID | [Checkout](../frontend/mobile/src/screens/CheckoutScreen.tsx), [order records](../backend/src/services/orders.ts) |
+| Payments | [PayPal Sandbox approval and capture](../backend/src/services/paypal.ts), [test cards](../frontend/mobile/src/data/testCards.ts) |
 | Restaurant and food management | [Dashboard](../frontend/admin/index.html), [catalogue](../backend/src/services/catalog.ts) |
 | Order history, status changes and charts | [Sales report](../frontend/admin/orders.ts), [calculations](../backend/src/services/history.ts), [customer receipts](../frontend/mobile/src/screens/OrderHistoryScreen.tsx) |
 
@@ -59,4 +61,6 @@ node --test backend/tests/*.test.ts frontend/mobile/tests/cart.test.ts frontend/
 
 The tests cover order totals, account access, profile changes, duplicate submissions, persistence, menu edits, admin permissions, cancellation, chart calculations and delivery. The browser dashboard has also been exercised with temporary demo orders.
 
-**Device checks still needed.** On a physical phone, check the keyboard on registration and checkout, the glass effect and text sizes, scrolling, the back button, and the connection to the server over private Wi-Fi. Payments are simulated. This is a local classroom demo.
+**Device checks still needed.** On a physical phone, check the keyboard on registration and checkout, text sizes, scrolling, the back button and the connection to Render.
+
+**Payments.** The walkthrough uses a simulated test card. The automated tests use mock PayPal responses. To test with a sandbox buyer, first configure the [server credentials](../README.md#payment-options). Choose **PayPal Sandbox**, approve in the browser, return to checkout and tap **Confirm payment**. Check that the receipt appears once in the dashboard.
