@@ -233,7 +233,7 @@ export default function HomeScreen() {
         }} />
       )}
       {session && showOrders && (
-        <OrderHistoryScreen token={session.token} onClose={() => setShowOrders(false)} onExpired={sessionExpired} />
+        <OrderHistoryScreen menu={menu} token={session.token} onClose={() => setShowOrders(false)} onExpired={sessionExpired} />
       )}
       {session && showSettings && (
         <SettingsScreen user={session.user} preferences={preferences} onChange={updatePreferences}

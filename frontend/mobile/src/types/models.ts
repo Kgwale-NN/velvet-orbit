@@ -64,5 +64,5 @@ export type Receipt = {
 };
 
 export type PastOrder = Receipt & {
-  meals: (Choices & { name: string; quantity: number; unitPrice: number })[];
+  meals: (Choices & { itemId: string; name: string; quantity: number; unitPrice: number })[];
 };
