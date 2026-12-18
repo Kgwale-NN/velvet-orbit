@@ -2,7 +2,7 @@
 
 **Task 5 · React Native restaurant app**
 
-[Download the Android APK (74.8 MB)](https://github.com/Kgwale-NN/velvet-orbit/releases/download/demo-50305078328/VelvetOrbit.apk) · [Release and checksum](https://github.com/Kgwale-NN/velvet-orbit/releases/tag/demo-50305078328) · [Staff dashboard](https://velvet-orbit-api.onrender.com/admin)
+[Download the Android APK (74.8 MB)](https://github.com/Kgwale-NN/velvet-orbit/releases/download/demo-50341681636/VelvetOrbit.apk) · [Release and checksum](https://github.com/Kgwale-NN/velvet-orbit/releases/tag/demo-50341681636) · [Staff dashboard](https://velvet-orbit-api.onrender.com/admin)
 
 Browse a menu, customise a meal, place a demo order and follow its delivery. Restaurant staff can manage the menu and review sales in a separate browser dashboard.
 
@@ -116,7 +116,8 @@ The [admin folder](frontend/admin/) holds the page, styling and button actions. 
 1. Restart the server after updating the project. Place a demo order in the mobile app. Keep the receipt number.
 2. In the admin dashboard, select **Orders & sales**. Use **Refresh orders** to load new orders. Search by receipt number, customer name or email, or filter by status.
 3. Select **View order** to check the meals, extras, contact details and delivery address. Use **Update status** to move from Received to Preparing, then Out for delivery and Delivered. Staff can also cancel an active order after confirmation. Delivered and Cancelled are final.
-4. In the mobile app, sign in as the customer and tap **Orders**. Pull down to refresh. Customers only see their own receipts.
+4. In the mobile app, sign in as the customer and tap **Orders**. Pull down to refresh. **Upcoming orders** shows active deliveries. **Past orders** shows delivered and cancelled orders.
+5. Tap an order card to see all meals, extras and the delivery address. The photo represents the first meal and the count includes every portion. Customers only see their own receipts.
 
 The daily sales chart covers today and the previous six days in South African time. Total sales and the top five dishes cover all dates. Two burgers on one receipt count as two portions. Cancelled orders stay in history and the order count but contribute nothing to sales or dish rankings. Search and status filters affect only the history list.
 

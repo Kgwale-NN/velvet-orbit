@@ -4,7 +4,7 @@
 
 ## Submission links
 
-- [Download Velvet Orbit for Android (APK, 74.8 MB)](https://github.com/Kgwale-NN/velvet-orbit/releases/download/demo-50305078328/VelvetOrbit.apk) · [Build and checksum](https://github.com/Kgwale-NN/velvet-orbit/releases/tag/demo-50305078328)
+- [Download Velvet Orbit for Android (APK, 74.8 MB)](https://github.com/Kgwale-NN/velvet-orbit/releases/download/demo-50341681636/VelvetOrbit.apk) · [Build and checksum](https://github.com/Kgwale-NN/velvet-orbit/releases/tag/demo-50341681636)
 - [Public repository and setup instructions](https://github.com/Kgwale-NN/velvet-orbit)
 - [Design and navigation](https://github.com/Kgwale-NN/velvet-orbit/blob/main/docs/design.md)
 - [Section-by-section plan](plan.md)
@@ -23,7 +23,8 @@ Use the Android demo with an internet connection, or follow the [Expo setup inst
 3. **Accounts.** Start checkout as a guest. Register with a demo email and password, contact details and test card. Check the meals remain. Open **Settings**, tap your name and edit the saved address. Choose the Pearl theme, enable notifications, log out and sign back in to check the saved preferences.
 4. **Checkout.** Use another address and switch cards. Place the demo order. Note the receipt number and check the cart clears. Reopen the profile and check the original saved address.
 5. **Staff tools.** Use the privately supplied staff account on Render or grant a local account access using the README. Change the restaurant hours and the price of a dish. Pull down on the phone menu to see the changes. Add a dish, mark it sold out and delete the test dish.
-6. **Order tracking.** Open Orders & sales. Select **View order** and check the original total and payment reference. Search for that reference to find the same receipt. Move it through Preparing, Out for delivery and Delivered. Keep the app open for the next order check (every 30 seconds) to see the status alert. Pull down in **My orders** to refresh the list. The staff account's personal order history should not include the buyer's order.
+6. **Order tracking.** Open Orders & sales. Select **View order** and check the original total and payment reference. Search for that reference to find the same receipt. Move it through Preparing, Out for delivery and Delivered. Keep the app open for the next order check (every 30 seconds) to see the status alert.
+7. **Customer receipts.** Pull down in **My orders** after each change. Check that the order moves from **Upcoming orders** to **Past orders** after delivery. Tap the card and check the meal choices and address. The staff account's personal order history should not include the buyer's order.
 
 ## Account inputs
 
