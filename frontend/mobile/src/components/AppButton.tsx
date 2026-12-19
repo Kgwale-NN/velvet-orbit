@@ -4,6 +4,7 @@ import { colors } from '../theme/colors';
 
 type Props = {
   title: string;
+  icon?: React.ReactNode;
   onPress: () => void;
   disabled?: boolean;
   secondary?: boolean;
@@ -13,7 +14,7 @@ type Props = {
 };
 
 export default function AppButton({
-  title, onPress, disabled = false, secondary = false, accessibilityLabel, selected, style,
+  title, icon, onPress, disabled = false, secondary = false, accessibilityLabel, selected, style,
 }: Props) {
   return (
     <Pressable
@@ -24,12 +25,14 @@ export default function AppButton({
       disabled={disabled}
       style={({ pressed }) => [
         styles.button,
+        !!icon && styles.withIcon,
         secondary && styles.secondary,
         style,
         pressed && styles.pressed,
         disabled && styles.disabled,
       ]}
     >
+      {icon}
       <Text style={styles.label}>{title}</Text>
     </Pressable>
   );
@@ -44,6 +47,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 8,
   },
+  withIcon: { flexDirection: 'row', gap: 8 },
   secondary: { backgroundColor: colors.white, borderWidth: 1, borderColor: colors.border },
   pressed: { opacity: 0.75 },
   disabled: { opacity: 0.45 },

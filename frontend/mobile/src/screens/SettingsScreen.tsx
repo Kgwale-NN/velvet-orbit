@@ -4,6 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { SymbolView } from 'expo-symbols';
 import { expo } from '../../app.json';
 import BackButton from '../components/BackButton';
+import AppButton from '../components/AppButton';
 import SettingsRow from '../components/SettingsRow';
 import { displayFont } from '../theme/fonts';
 import { colors } from '../theme/colors';
@@ -90,12 +91,12 @@ export default function SettingsScreen({
             <View style={styles.line} />
             <SettingsRow icon="help" title="How to order" onPress={() => setShowHelp(true)} />
           </View>
-          <Pressable accessibilityRole="button" disabled={busy} onPress={confirmLogout}
-            style={({ pressed }) => [styles.logout, pressed && styles.selected]}>
-            <SymbolView name={{ ios: 'rectangle.portrait.and.arrow.right', android: 'logout', web: 'logout' }}
-              size={19} tintColor={colors.text} />
-            <Text style={styles.label}>Sign out</Text>
-          </Pressable>
+          <AppButton title="Sign out" disabled={busy} onPress={confirmLogout} style={styles.logout}
+            icon={
+              <SymbolView name={{ ios: 'rectangle.portrait.and.arrow.right', android: 'logout', web: 'logout' }}
+                size={19} tintColor={colors.text} />
+            }
+          />
           <Text style={styles.version}>{expo.name} · Version {expo.version}</Text>
           <Pressable accessibilityRole="button" style={styles.privacy} onPress={explainPrivacy}>
             <Text style={styles.link}>Data &amp; privacy</Text>
@@ -124,8 +125,7 @@ const styles = StyleSheet.create({
   dot: { width: 16, height: 16, borderRadius: 8, borderWidth: 1, borderColor: colors.border },
   selected: { backgroundColor: '#FCEEF2', borderColor: colors.pink },
   label: { fontSize: 15, fontWeight: '600', color: colors.text },
-  logout: { flexDirection: 'row', gap: 8, alignItems: 'center', alignSelf: 'center', minHeight: 48,
-    marginTop: 26, paddingHorizontal: 18, borderRadius: 12 },
+  logout: { marginTop: 26 },
   version: { marginTop: 30, color: '#686467', fontSize: 13, textAlign: 'center' },
   privacy: { alignSelf: 'center', padding: 14 },
   link: { fontSize: 13, textDecorationLine: 'underline', color: '#585458' },
