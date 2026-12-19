@@ -2,7 +2,7 @@
 
 **Task 5 · React Native restaurant app**
 
-[Download the Android APK (74.8 MB)](https://github.com/Kgwale-NN/velvet-orbit/releases/download/demo-50341681636/VelvetOrbit.apk) · [Release and checksum](https://github.com/Kgwale-NN/velvet-orbit/releases/tag/demo-50341681636) · [Staff dashboard](https://velvet-orbit-api.onrender.com/admin)
+[Download the Android APK (74.8 MB)](https://github.com/Kgwale-NN/velvet-orbit/releases/download/demo-50507384068/VelvetOrbit.apk) · [Release and checksum](https://github.com/Kgwale-NN/velvet-orbit/releases/tag/demo-50507384068) · [Staff dashboard](https://velvet-orbit-api.onrender.com/admin)
 
 Browse a menu, customise a meal, place a demo order and follow its delivery. Restaurant staff can manage the menu and review sales in a separate browser dashboard.
 
@@ -138,7 +138,7 @@ The server calculates the report in [history.ts](backend/src/services/history.ts
 
 ## Try registration and login
 
-Add a burger, tap **Cart**, then **Sign in to check out** and **Sign up**. Enter your name, surname, contact number, delivery address, email and a password of at least eight characters. Choose a test card and tap **Sign up**. The same burger should be there when you return. Open **Settings**, tap **Log out** and sign in again with the same email and password.
+Add a burger, tap **Cart**, then **Sign in to check out** and **Sign up**. Enter your name, surname, contact number, delivery address, email and a password of at least eight characters. Choose a test card and tap **Sign up**. The same burger should be there when you return. Open **Settings**, tap **Sign out** and sign in again with the same email and password.
 
 - [AuthScreen.tsx](frontend/mobile/src/screens/AuthScreen.tsx) switches between login and [single-page sign-up](frontend/mobile/src/components/SignUpForm.tsx). [auth.ts](frontend/mobile/src/services/auth.ts) sends the form to the configured server.
 - [accounts.ts](backend/src/services/accounts.ts) assigns a unique user ID and stores a salted password hash. The test card is saved as a label ID. Never enter real payment information.
@@ -149,13 +149,13 @@ Run `node backend/tests/accounts.test.ts` from the project root to test registra
 
 ## Try Settings and edit your profile
 
-1. Guests see **Menu**, **Cart** and **Settings**. Tap **Settings** to sign in or register. Once signed in, open **Settings** and tap your name to edit your profile.
+1. Guests see **Menu**, **Cart** and **Settings**. Tap **Settings** to sign in or register. Once signed in, open **Settings** and tap **My profile** to edit your details.
 2. Change your name and tap the back arrow. The greeting should stay the same.
-3. Open the profile again. Edit your name, surname, email, phone, delivery address or test card and tap **Save changes**.
-4. Choose **Blush** or **Pearl** and switch on **Notifications** for in-app order updates. These preferences are saved per account on this device.
-5. Select **Log out**, confirm and sign back in. If you changed your email, use the new one with the same password.
+3. Edit your name, surname, email or phone in **My profile** and tap **Save changes**. Use **Delivery address** and **Payment methods** to update your checkout defaults.
+4. Open **Theme** to choose Blush or Pearl. Open **Notifications** and turn on the switch for in-app order updates. These preferences are saved per account on this device.
+5. Select **Sign out**, confirm and sign back in. If you changed your email, use the new one with the same password.
 
-[ProfileScreen.tsx](frontend/mobile/src/screens/ProfileScreen.tsx) keeps a draft while you type. Registration and profile editing share [ProfileFields.tsx](frontend/mobile/src/components/ProfileFields.tsx). The server uses the signed-in session to find your account. Changing your email keeps your user ID the same.
+[ProfileScreen.tsx](frontend/mobile/src/screens/ProfileScreen.tsx) keeps a draft while you type. The [profile editors](frontend/mobile/src/components/ProfileFields.tsx) use the same validation rules as registration. The server uses the signed-in session to find your account. Changing your email keeps your user ID the same.
 
 ## Try the first screen
 

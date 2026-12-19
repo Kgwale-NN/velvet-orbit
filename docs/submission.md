@@ -4,7 +4,7 @@
 
 ## Submission links
 
-- [Download Velvet Orbit for Android (APK, 74.8 MB)](https://github.com/Kgwale-NN/velvet-orbit/releases/download/demo-50341681636/VelvetOrbit.apk) · [Build and checksum](https://github.com/Kgwale-NN/velvet-orbit/releases/tag/demo-50341681636)
+- [Download Velvet Orbit for Android (APK, 74.8 MB)](https://github.com/Kgwale-NN/velvet-orbit/releases/download/demo-50507384068/VelvetOrbit.apk) · [Build and checksum](https://github.com/Kgwale-NN/velvet-orbit/releases/tag/demo-50507384068)
 - [Public repository and setup instructions](https://github.com/Kgwale-NN/velvet-orbit)
 - [Design and navigation](https://github.com/Kgwale-NN/velvet-orbit/blob/main/docs/design.md)
 - [Section-by-section plan](plan.md)
@@ -20,8 +20,8 @@ Use the Android demo with an internet connection, or follow the [Expo setup inst
 
 1. **Guest browsing.** Filter the menu by Mains, open the R95 burger and choose a side. Add R12 cheddar, remove lettuce, leave the drink at No drink and select two burgers. The button should show R214.
 2. **Cart.** Add a R35 iced latte. Check the R249 total. Edit the burger, cancel and check that the total stays R249. Change a quantity and check the total. Remove a meal with the trash icon and tap **Undo** within seven seconds. Check the toppings and total are restored. Tap **Clear** and cancel.
-3. **Accounts.** Start checkout as a guest. Register with a demo email and password, contact details and test card. Check the meals remain. Open **Settings**, tap your name and edit the saved address. Choose the Pearl theme, enable notifications, log out and sign back in to check the saved preferences.
-4. **Checkout.** Use another address and switch cards. Place the demo order. Note the receipt number and check the cart clears. Reopen the profile and check the original saved address.
+3. **Accounts.** Start checkout as a guest. Register with a demo email and password, contact details and test card. Check the meals remain. Open **Settings**, tap **Delivery address** and edit the saved address. Choose the Pearl theme, enable notifications, log out and sign back in to check the saved preferences.
+4. **Checkout.** Use another address and switch cards. Place the demo order. Note the receipt number and check the cart clears. Reopen **Settings → Delivery address** and check the original saved address.
 5. **Staff tools.** Use the privately supplied staff account on Render or grant a local account access using the README. Change the restaurant hours and the price of a dish. Pull down on the phone menu to see the changes. Add a dish, mark it sold out and delete the test dish.
 6. **Order tracking.** Open Orders & sales. Select **View order** and check the original total and payment reference. Search for that reference to find the same receipt. Move it through Preparing, Out for delivery and Delivered. Keep the app open for the next order check (every 30 seconds) to see the status alert.
 7. **Customer receipts.** Pull down in **My orders** after each change. Check that the order moves from **Upcoming orders** to **Past orders** after delivery. Tap the card and check the meal choices and address. The staff account's personal order history should not include the buyer's order.
@@ -37,7 +37,7 @@ The assignment requires at least one working sign-in method. Velvet Orbit uses e
 
 The app requires at least eight characters for a new password and 9 to 15 digits for the phone number. These are app validation choices. The assignment allows fake cards, so the app saves the selected test card ID. Use fictional details only.
 
-Sign out and sign back in with just the email and password. Open **Settings → Edit profile** to check the saved contact details and card. Guests can browse and build a cart, but only signed-in customers can place orders.
+Sign out and sign back in with just the email and password. In **Settings**, check your saved contact details under **My profile** and the test card under **Payment methods**. Guests can browse and build a cart, but only signed-in customers can place orders.
 
 ## Where to inspect the requirements
 
