@@ -2,7 +2,7 @@
 
 **Task 5 · React Native restaurant app**
 
-[Download the Android APK (74.8 MB)](https://github.com/Kgwale-NN/velvet-orbit/releases/download/demo-50507384068/VelvetOrbit.apk) · [Release and checksum](https://github.com/Kgwale-NN/velvet-orbit/releases/tag/demo-50507384068) · [Staff dashboard](https://velvet-orbit-api.onrender.com/admin)
+[Download the Android APK (74.8 MB)](https://github.com/Kgwale-NN/velvet-orbit/releases/download/demo-50508866605/VelvetOrbit.apk) · [Release and checksum](https://github.com/Kgwale-NN/velvet-orbit/releases/tag/demo-50508866605) · [Staff dashboard](https://velvet-orbit-api.onrender.com/admin)
 
 Browse a menu, customise a meal, place a demo order and follow its delivery. Restaurant staff can manage the menu and review sales in a separate browser dashboard.
 
