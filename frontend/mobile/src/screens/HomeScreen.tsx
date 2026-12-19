@@ -21,7 +21,7 @@ import AuthScreen from './AuthScreen';
 import CartScreen from './CartScreen';
 import ItemScreen from './ItemScreen';
 import OrderHistoryScreen from './OrderHistoryScreen';
-import ProfileScreen from './ProfileScreen';
+import ProfileScreen, { type ProfileSection } from './ProfileScreen';
 import WelcomeScreen from './WelcomeScreen';
 import LandingScreen from './LandingScreen';
 
@@ -36,6 +36,7 @@ export default function HomeScreen() {
   const [session, setSession] = useState<Session | null>(null);
   const [showAuth, setShowAuth] = useState(false);
   const [profileToken, setProfileToken] = useState<string | null>(null);
+  const [profileSection, setProfileSection] = useState<ProfileSection>('My profile');
   const [loadingProfile, setLoadingProfile] = useState(false);
   const token = session?.token;
   const [showSettings, setShowSettings] = useState(false);
@@ -98,7 +99,7 @@ export default function HomeScreen() {
     Alert.alert('Session ended', 'Please sign in again.');
   }
 
-  async function openProfile() {
+  async function openProfile(section: ProfileSection) {
     if (!token) return;
     setLoadingProfile(true);
     const result = await getProfile(token);
@@ -106,6 +107,7 @@ export default function HomeScreen() {
     if (result.expired) return sessionExpired();
     if (!('user' in result)) return Alert.alert('Cannot open profile', result.error);
     setSession(current => current && current.token === token ? { ...current, user: result.user } : current);
+    setProfileSection(section);
     setProfileToken(token);
   }
 
@@ -239,7 +241,7 @@ export default function HomeScreen() {
         <SettingsScreen user={session.user} preferences={preferences} onChange={updatePreferences}
           busy={loadingProfile} onClose={() => setShowSettings(false)} onProfile={openProfile} onLogout={handleAccount}>
           {profileToken === token && (
-            <ProfileScreen session={session} onClose={() => setProfileToken(null)}
+            <ProfileScreen session={session} section={profileSection} onClose={() => setProfileToken(null)}
               onSaved={profileSaved} onExpired={sessionExpired} />
           )}
         </SettingsScreen>

@@ -8,19 +8,22 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import AppButton from '../components/AppButton';
 import FormField from '../components/FormField';
 import GlassCard from '../components/GlassCard';
-import ProfileFields from '../components/ProfileFields';
+import { AddressField, CardField, ContactFields } from '../components/ProfileFields';
 import { saveProfile } from '../services/auth';
 import { colors } from '../theme/colors';
 import { validateProfile } from '../utils/validateAccount';
 
+export type ProfileSection = 'My profile' | 'Delivery address' | 'Payment methods';
+
 type Props = {
+  section: ProfileSection;
   session: Session;
   onClose: () => void;
   onSaved: (user: User) => void;
   onExpired: () => void;
 };
 
-export default function ProfileScreen({ session, onClose, onSaved, onExpired }: Props) {
+export default function ProfileScreen({ session, section, onClose, onSaved, onExpired }: Props) {
   // Keep edits separate until the server confirms the save.
   const [form, setForm] = useState(session.user);
   const [error, setError] = useState('');
@@ -56,7 +59,7 @@ export default function ProfileScreen({ session, onClose, onSaved, onExpired }: 
           <KeyboardAvoidingView style={styles.screen} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
             <BackButton label="Cancel changes and return to settings" onPress={onClose} disabled={busy} />
             <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-              <Text style={styles.heading}>My profile</Text>
+              <Text style={styles.heading}>{section}</Text>
               <View style={styles.identity}>
                 <Text style={styles.initials}>{session.user.name[0]}{session.user.surname[0]}</Text>
                 <View style={styles.details}>
@@ -65,12 +68,28 @@ export default function ProfileScreen({ session, onClose, onSaved, onExpired }: 
                 </View>
               </View>
               <GlassCard>
-                <Text style={styles.section}>Contact details</Text>
                 <View style={styles.fields} pointerEvents={busy ? 'none' : 'auto'}>
-                  <FormField label="Email" value={form.email} keyboardType="email-address"
-                    autoCapitalize="none" onChangeText={text => change('email', text)} />
-                  <Text style={styles.note}>Use this email the next time you sign in.</Text>
-                  <ProfileFields form={form} onChange={change} />
+                  {section === 'My profile' && (
+                    <>
+                      <Text style={styles.section}>Contact details</Text>
+                      <FormField label="Email" value={form.email} keyboardType="email-address"
+                        autoCapitalize="none" autoCorrect={false} onChangeText={text => change('email', text)} />
+                      <Text style={styles.note}>Use this email the next time you sign in.</Text>
+                      <ContactFields form={form} onChange={change} />
+                    </>
+                  )}
+                  {section === 'Delivery address' && (
+                    <>
+                      <AddressField form={form} onChange={change} />
+                      <Text style={styles.note}>You can change this for a single order at checkout.</Text>
+                    </>
+                  )}
+                  {section === 'Payment methods' && (
+                    <>
+                      <CardField form={form} onChange={change} />
+                      <Text style={styles.note}>You can also choose PayPal Sandbox at checkout. No real money is charged.</Text>
+                    </>
+                  )}
                 </View>
                 {error !== '' && <Text accessibilityRole="alert" style={styles.error}>{error}</Text>}
                 <AppButton title={busy ? 'Saving…' : 'Save changes'} disabled={busy} onPress={save} />

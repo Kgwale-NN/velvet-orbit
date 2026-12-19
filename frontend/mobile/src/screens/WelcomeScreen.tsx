@@ -9,14 +9,15 @@ import { colors } from '../theme/colors';
 
 type Props = {
   onClose: () => void;
+  backLabel?: string;
 };
 
-export default function WelcomeScreen({ onClose }: Props) {
+export default function WelcomeScreen({ onClose, backLabel }: Props) {
   return (
     <Modal animationType="fade" onRequestClose={onClose}>
       <ThemedBackground>
         <SafeAreaView style={styles.screen}>
-          <BackButton onPress={onClose} />
+          <BackButton onPress={onClose} label={backLabel} />
           <ScrollView contentContainerStyle={styles.content}>
             <Wordmark size={26} />
             <GlassCard>

@@ -71,4 +71,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           sha256sum VelvetOrbit.apk > SHA256SUMS.txt
-          gh release create "demo-$GITHUB_RUN_ID" VelvetOrbit.apk SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Velvet Orbit · Android demo #$GITHUB_RUN_NUMBER" --notes "Assessment build. Use fictional details and test payments only. Uninstall any older demo before installing a new build."
+          gh release create "demo-$GITHUB_RUN_ID" VelvetOrbit.apk SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Velvet Orbit · Android demo #$GITHUB_RUN_NUMBER" --notes "Assessment build from commit $GITHUB_SHA. Use fictional details and test payments only. Uninstall any older demo before installing a new build."
